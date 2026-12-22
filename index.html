@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffbf1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; font-src blob:; img-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>이름 동화책</title>
+<link rel="icon" href="data:,">
+<style id="welcome">
+*{box-sizing:border-box}
+body{margin:0;background:#fffbf1;color:#213d58;font:17px/1.6 "Apple SD Gothic Neo",system-ui,sans-serif;text-align:center;word-break:keep-all}
+main{display:grid;min-height:100dvh;justify-items:center;align-content:center;padding:32px 22px}
+svg{width:136px;margin-bottom:18px}
+h1{font-size:clamp(30px,7vw,40px);letter-spacing:-.055em;margin:0}
+p{margin:8px auto 24px;max-width:22em}
+form,section{width:min(100%,340px)}
+#choose{position:relative}
+#choose label{display:block;background:#bc3c21;color:#fff;padding:14px 18px;border-radius:27px;font-weight:700;box-shadow:0 3px 0 #872c1b;cursor:pointer}
+#choose input{position:absolute;inset:0;width:100%;height:58px;cursor:pointer;opacity:0}
+#choose:focus-within label{outline:3px solid #26768a;outline-offset:4px}
+small{display:block;color:#746656;line-height:1.5;margin-top:20px}
+input,button{display:block;width:100%;padding:13px 18px;font:inherit;border:1px solid #dccfb8;border-radius:16px}
+button{margin-top:12px;cursor:pointer;background:#bc3c21;color:white;font-weight:700;border:0;border-radius:32px;box-shadow:0 3px 0 #872c1b}
+:focus-visible{outline:3px solid #26768a;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<svg class="logo" viewBox="0 0 128 104" fill="none" aria-hidden="true">
+ <path d="M21 28l3-10 3 10 8 3-8 3-3 9-3-9-8-3z M96 14l3-10 3 10 8 3-8 3-3 10-3-10-8-3z M110 40l2-6 2 6 5 2-5 2-2 6-2-6-5-2z" fill="#ffbe20"/>
+ <path d="M32 60q-9-20 10-24C43 9 83 8 85 33q25 4 12 31" stroke="#d4ab7f" stroke-width="2" fill="#fff"/>
+ <path d="M48 43v3m29-3v3M57 47q6 9 12 0" stroke="#5d3c29" stroke-width="4" stroke-linecap="round"/>
+ <path d="M40 50l-2 3m7-3-2 3m42-3-2 3m7-3-2 3" stroke="#ff9979" stroke-width="3" stroke-linecap="round"/>
+ <path d="M5 55q35-4 59 12 24-16 59-12l-9 35q-26-1-50 11-24-12-50-11z" fill="#cd4325"/>
+ <path d="M14 54l4-8q25 2 46 20 21-18 46-20l4 8q-25 0-50 16-25-16-50-16z" fill="#ffd45c"/>
+ <path d="M64 69v29" stroke="#a6321b" stroke-width="4"/>
+ <path d="M88 56l2 24 6-6 6 4-3-26z" fill="#26768a"/>
+</svg>
+<h1>이름 동화책</h1>
+<p id="message" role="status">책장을 열고 있어요.</p>
+<form id="unlock" hidden>
+<input type="password" autocomplete="off" spellcheck="false" aria-label="가족용 링크" placeholder="가족용 링크 붙여넣기" required>
+<button>다음</button>
+</form>
+<section id="choose" hidden>
+<label for="bookfile">책장 파일 선택</label>
+<input id="bookfile" type="file">
+<small>파일은 이 브라우저에서만 열려요.<br>기기에 공간이 있으면 다음에 바로 열려요.</small>
+</section>
+<noscript>책장을 열려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script>
+(()=>{
+ const publisher={"kty":"EC","x":"1dqXoG0Eqbvs8ClzuQyRGo0FGTYQLyg2KM6Xe3Lsr4s","y":"ppRvbKTkr-dKgGy8qUZ3T-EqfIhG5ma62-efyNojKcg","crv":"P-256"}, storage='shelf:'+location.pathname
+ const form=document.getElementById('unlock'), message=document.getElementById('message')
+ const choose=document.getElementById('choose'),picker=document.getElementById('bookfile')
+ // Only cache the encrypted file. The opening link stays in this tab.
+ // WebKit can reject File objects in IndexedDB. Read only the blocks that
+ // contain the current illustration or audio clip, even after a reload.
+ const block=4*1024*1024
+ function openStore(){
+  return new Promise((resolve,reject)=>{
+   const open=indexedDB.open(storage,1)
+   open.onupgradeneeded=()=>open.result.createObjectStore('books')
+   open.onerror=()=>reject(open.error)
+   open.onsuccess=()=>resolve(open.result)
+  })
+ }
+ function run(db,op,...args){
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('books',op==='get'?'readonly':'readwrite')
+   const request=tx.objectStore('books')[op](...args)
+   tx.oncomplete=()=>resolve(request.result)
+   tx.onabort=()=>reject(tx.error)
+  })
+ }
+ async function saveCopy(file){
+  const db=await openStore()
+  try{
+   await run(db,'clear')
+   for(let start=0;start<file.size;start+=block){
+    const data=await file.slice(start,start+block).arrayBuffer()
+    await run(db,'put',data,start)
+    message.textContent='이 기기에 책장을 보관하고 있어요. '+Math.round((start+data.byteLength)/file.size*100)+'%'
+   }
+   await run(db,'put',file.size,'size')
+  }catch(e){await run(db,'clear').catch(()=>{});throw e}
+  finally{db.close()}
+ }
+ async function savedCopy(){
+  const db=await openStore()
+  const size=await run(db,'get','size')
+  if(!size){db.close();return null}
+  return {size,slice(start,end){
+   return {async arrayBuffer(){
+    const result=new Uint8Array(end-start)
+    for(let pos=start-start%block;pos<end;pos+=block){
+     const chunk=await run(db,'get',pos)
+     if(!chunk)throw Error('Incomplete cache')
+     result.set(new Uint8Array(chunk).subarray(Math.max(0,start-pos),end-pos),Math.max(0,pos-start))
+    }
+    return result.buffer
+   }}
+  }}
+ }
+ function select(text){
+  form.hidden=true
+  message.textContent=text
+  choose.hidden=false
+  picker.value=''
+  picker.onchange=()=>{if(picker.files.length)openShelf(secret,picker.files[0])}
+ }
+ const fromLink=value=>value.match(/(?:^|#open=)([A-Za-z0-9_-]{43})$/)?.[1]
+ function ask(text){
+  message.textContent=text
+  choose.hidden=true
+  form.hidden=false
+  form.reset()
+ }
+ async function openShelf(secret,selected){
+  if(!secret)return ask('가족용 링크를 열거나 아래에 붙여넣어 주세요.')
+  form.hidden=true
+  choose.hidden=true
+  message.textContent='책장을 열고 있어요.'
+  try{
+   const raw=Uint8Array.from(atob(secret.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
+   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+   const archive=selected||await savedCopy().catch(()=>null)
+   if(!archive)return select('다운로드 폴더에서 Books.taley 파일을 선택해 주세요.')
+   const header=new Uint8Array(await archive.slice(0,76).arrayBuffer())
+   if(header.length!==76||new TextDecoder().decode(header.subarray(0,8))!=='TALEY001')return select('Books.taley 파일을 선택해 주세요.')
+   const length=new DataView(header.buffer).getUint32(8,true)
+   if(length>8*1024*1024||76+length>=archive.size)return select('파일을 끝까지 내려받은 뒤 다시 열어 주세요.')
+   const entry=new Uint8Array(await archive.slice(76,76+length).arrayBuffer())
+   const verifyKey=await crypto.subtle.importKey('jwk',publisher,{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+   if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},verifyKey,header.subarray(12),entry))return select('책장 파일을 확인할 수 없어요. 원래 파일을 다시 선택해 주세요.')
+   const decrypt=(data,name)=>crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,data.subarray(12))
+   const {html,assets,silence,total}=JSON.parse(new TextDecoder().decode(await decrypt(entry,'index.html')))
+   if(archive.size!==76+length+total)return select('파일을 끝까지 내려받은 뒤 다시 열어 주세요.')
+   if(selected)await saveCopy(selected).catch(()=>{})
+   async function read(asset,name){
+    const start=76+length+asset.start
+    return decrypt(new Uint8Array(await archive.slice(start,start+asset.length).arrayBuffer()),name)
+   }
+   const cache=new Map()
+   const get=async path=>{
+    const asset=assets[path]
+    if(!asset)throw Error('Missing asset')
+    if(!cache.has(path)){
+     const job=read(asset,path).then(bytes=>URL.createObjectURL(new Blob([bytes],{type:asset.type})))
+     cache.set(path,job)
+     job.catch(()=>cache.delete(path))
+    }
+    const entry=cache.get(path)
+    cache.delete(path);cache.set(path,entry)
+    return entry
+   }
+   function releaseUnused(){
+    if(cache.size<36)return
+    const keep=new Set(['title.woff2','text.woff2','brand.webp'])
+    for(const el of document.querySelectorAll('img[data-picture]'))keep.add(el.dataset.picture)
+    keep.add(document.querySelector('audio')?.dataset.path)
+    for(const [path,job] of cache){
+     if(keep.has(path))continue
+     cache.delete(path)
+     job.then(url=>URL.revokeObjectURL(url),()=>{})
+    }
+   }
+   const [title,text,icon]=await Promise.all(['title.woff2','text.woff2','brand.webp'].map(get))
+   const doc=new DOMParser().parseFromString(html.replace('url(title.woff2)','url('+title+')').replace('url(text.woff2)','url('+text+')').replace('href="brand.webp"','href="'+icon+'"'),'text/html')
+   const scripts=Array.from(doc.scripts)
+   scripts.forEach(s=>s.remove())
+   const paint=async img=>{
+    const path=img.dataset.picture
+    try{
+     const url=await get(path)
+     if(img.isConnected)img.src=url
+    }catch{
+     if(!img.isConnected)return
+     img.alt='그림을 다시 받으려면 눌러 주세요.'
+     img.onclick=()=>{img.onclick=null;paint(img)}
+    }
+   }
+   const lazy=new IntersectionObserver(entries=>{
+    for(const {isIntersecting,target} of entries)if(isIntersecting){lazy.unobserve(target);paint(target)}
+   },{rootMargin:'260px'})
+   const watch=img=>{
+    if(img.loading==='lazy')lazy.observe(img)
+    else paint(img)
+   }
+   function pictures(node,fn){
+    if(node.nodeType!==1)return
+    if(node.matches('img[data-picture]'))fn(node)
+    node.querySelectorAll('img[data-picture]').forEach(fn)
+   }
+   const changes=new MutationObserver(records=>{
+    for(const record of records){
+     record.removedNodes.forEach(node=>pictures(node,img=>lazy.unobserve(img)))
+     record.addedNodes.forEach(node=>pictures(node,watch))
+    }
+   })
+   window.shelfMedia={url:get,silence}
+   try{sessionStorage.setItem(storage,secret)}catch{}
+   document.getElementById('welcome').remove()
+   document.head.append(...doc.head.querySelectorAll('style,link'))
+   document.body.replaceChildren(...doc.body.childNodes)
+   changes.observe(document.body,{childList:true,subtree:true})
+   pictures(document.body,watch)
+   document.addEventListener('click',async event=>{
+    const link=event.target.closest('a[data-save]')
+    if(!link)return
+    event.preventDefault()
+    if(link.ariaBusy==='true')return
+    const label=link.innerHTML
+    link.ariaBusy='true'
+    link.textContent='저장 준비 중…'
+    try{
+     const file=document.createElement('a')
+     file.href=await get(link.dataset.save)
+     file.download=link.download
+     document.body.append(file);file.click();file.remove()
+     link.innerHTML=label
+    }catch{link.textContent='다시 눌러서 저장해 주세요.'}
+    link.ariaBusy='false'
+   })
+   for(const source of scripts){
+    const tag=document.createElement('script')
+    tag.textContent=source.textContent
+    document.body.append(tag)
+   }
+   setInterval(releaseUnused,30000)
+  }catch(error){
+   if(error.name==='OperationError')ask('링크가 맞지 않아요. 가족용 링크 전체를 다시 붙여넣어 주세요.')
+   else select('책장 파일을 읽을 수 없어요. 다시 선택해 주세요.')
+  }
+ }
+ form.onsubmit=event=>{event.preventDefault();secret=fromLink(form.elements[0].value.trim());openShelf(secret)}
+ let secret=fromLink(location.hash)
+ if(location.hash.startsWith('#open='))history.replaceState(null,'',location.pathname)
+ else try{secret=sessionStorage.getItem(storage)}catch{}
+ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#open='))location.reload()})
+ openShelf(secret)
+})()
+</script>
+</body>
+</html>
