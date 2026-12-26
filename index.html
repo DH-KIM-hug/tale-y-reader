@@ -606,6 +606,10 @@ main{grid-area:body;min-width:0}
  padding-block:var(--space-1);scroll-snap-type:x proximity
 }
 .bookRow::-webkit-scrollbar{display:none}
+/* Short rows have no horizontal content to scroll. Keep their unused
+   space in the shelf's scroll area, including the empty fourth column. */
+.phone .shelfTitle:has(.rowArrows[hidden])+.bookRow{overflow:visible;scroll-snap-type:none}
+.phone .home{-webkit-user-select:none;user-select:none}
 .bookRow .card{
  --cover-ratio:1.42;scroll-snap-align:start;
  flex:0 0 calc((100% + var(--grid-gap)) / var(--covers) - var(--grid-gap))
@@ -8861,6 +8865,63 @@ function updateArrows(row){
 // determines the number of covers, so avoid observing the height we change.
 new ResizeObserver(()=>main.querySelectorAll('.bookRow').forEach(updateArrows)).observe($('#viewport'))
 main.addEventListener('scroll',e=>{if(e.target.matches('.bookRow'))updateArrows(e.target)},true)
+// On an upright phone the shelf is turned clockwise. In empty space there
+// is no book to move sideways, so accept a drag up the screen or up the shelf.
+function enableShelfBackgroundPan(){
+ const turned=()=>document.documentElement.classList.contains('turned')
+ let drag,frame
+ function stop(){
+  drag=null
+  cancelAnimationFrame(frame)
+ }
+ shelf.addEventListener('touchstart',e=>{
+  stop()
+  if(!main.classList.contains('home')||e.touches.length!==1||window.visualViewport?.scale>1.01)return
+  const {clientX:x,clientY:y}=e.touches[0]
+  // A phone may retarget a touch in a narrow gap to the nearest button.
+  const hit=document.elementFromPoint(x,y)
+  if(!shelf.contains(hit)||hit.closest('button,a,input,select'))return
+  drag={x,y,turned:turned(),top:scroller.scrollTop,time:e.timeStamp,distance:0,speed:0}
+ },{passive:true})
+ shelf.addEventListener('touchmove',e=>{
+  if(!drag)return
+  if(e.touches.length!==1||drag.turned!==turned()||!e.cancelable)return stop()
+  const dx=e.touches[0].clientX-drag.x,up=drag.y-e.touches[0].clientY
+  if(!drag.axis){
+   if(Math.max(Math.abs(dx),Math.abs(up))<5)return
+   // Leave horizontal pans between covers to the row in native landscape.
+   if(!drag.turned&&Math.abs(dx)>Math.abs(up))return stop()
+   drag.axis=drag.turned&&Math.abs(dx)>=Math.abs(up)?'x':'y'
+  }
+  e.preventDefault()
+  const distance=drag.axis==='x'?dx:up
+  const speed=(distance-drag.distance)/Math.max(8,e.timeStamp-drag.time)
+  drag.speed=.4*drag.speed+.6*speed
+  drag.distance=distance
+  drag.time=e.timeStamp
+  scroller.scrollTop=drag.top+distance
+ },{passive:false})
+ shelf.addEventListener('touchend',e=>{
+  const last=drag
+  stop()
+  if(!last?.axis||e.timeStamp-last.time>80||Math.abs(last.speed)<.1||
+     matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const start=performance.now(),top=scroller.scrollTop
+  const extra=Math.max(-scroller.clientHeight,Math.min(scroller.clientHeight,last.speed*160))
+  function coast(now){
+   const t=Math.min(1,Math.max(0,now-start)/480)
+   scroller.scrollTop=top+extra*(1-(1-t)**3)
+   if(t<1)frame=requestAnimationFrame(coast)
+  }
+  frame=requestAnimationFrame(coast)
+ },{passive:true})
+ shelf.addEventListener('touchcancel',stop,{passive:true})
+ shelf.addEventListener('click',stop,true)
+ window.addEventListener('resize',stop)
+ window.addEventListener('pagehide',stop)
+ return stop
+}
+const stopShelfPan=phone?enableShelfBackgroundPan():()=>{}
 function resumeButton(){
  const last=get(state.last),button=$('.resume')
  button.hidden=tab!=='home'||!!filter||!last||!position(last)
@@ -8906,6 +8967,7 @@ function bedtime(){
  '<section><div class="row"><h2>오늘 밤 들을 이야기</h2></div><div class="grid all">'+books.map(card).join('')+'</div></section>'
 }
 function render(){
+ stopShelfPan()
  document.documentElement.classList.toggle('night',tab==='night')
  document.title=(filter?'동화 찾기':tabs[tab])+' · 톡톡 생활동화'
  $('[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()
@@ -8979,6 +9041,7 @@ function reading(p){
  return {text:childLine(line.template,child.name),personal:true}
 }
 function openBook(b,listen,replace=false){
+ stopShelfPan()
  // A restored history entry or an old card may point at a retired book.
  if(!b||get(b.id)!==b)return
  if(b.native){bridge.postMessage({action:'open',id:b.id,listen,bedtime:tab==='night',timer:tab==='night'?state.timer:0});return}
