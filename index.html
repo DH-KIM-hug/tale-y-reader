@@ -32,6 +32,7 @@
  --font-story:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+ --cover-outline:2px;
  --radius-sm:12px;--radius-cover:16px;--radius-panel:24px;--radius-pill:999px;
  --text-meta:14px;--text-label:16px;--text-body:17px;--text-page:24px;--text-section:clamp(22px,2cqw,28px);
  --touch:44px;--control:48px;--bar:88px;--icon-size:48px;--brand-width:clamp(148px,16cqw,192px);
@@ -112,11 +113,11 @@ section+section,.group{margin-top:var(--space-8)}
 .sampleBook{--cover-ratio:1.15}
 .book{display:block;width:100%;text-align:left;border-radius:var(--radius-cover);font-weight:400}
 .face{display:block;overflow:hidden;border-radius:var(--radius-cover);position:relative;background:var(--soft);box-shadow:0 4px 0 rgba(78,49,9,.10),0 6px 12px #3022110b;aspect-ratio:var(--cover-ratio)}
-.face:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#0002,transparent 2%,#3717001f 4%,#fff3 5%,transparent 6%);box-shadow:inset 0 0 0 1px #54350012;border-radius:inherit}
 .face img{width:100%;height:100%;display:block;object-fit:cover}
 .face img.original{object-position:80% 50%}
-.face i{position:absolute;bottom:0;height:5px;left:0;background:#eb5629;box-shadow:0 0 0 1px #fff9;z-index:1}
-.caption{display:block;padding-top:var(--space-3)}
+.book>.caption{display:block;position:relative;padding-top:var(--space-3)}
+.bookProgress{position:absolute;top:var(--space-1);inset-inline:var(--radius-cover);height:var(--space-1);transform:translateY(-50%);border-radius:var(--radius-pill);background:var(--rule)}
+.bookProgress i{display:block;min-width:var(--space-1);height:100%;background:var(--binding);border-radius:inherit}
 .caption strong,.caption small{display:block}
 .caption strong{padding-right:calc(var(--touch) - var(--space-2));font-size:clamp(17px,1.37vw,20px);line-height:1.36;letter-spacing:-.04em}
 .caption small{font-size:var(--text-meta);color:var(--dim);margin-top:var(--space-2);text-wrap:balance}
@@ -368,7 +369,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .card[data-category="놀이"]{--binding:#80aa45}
 .card[data-category="휴식"]{--binding:#8774c8}
 .card[data-category="안전"]{--binding:#e15d47}
-.card[data-category] .face:after{box-shadow:inset 0 0 0 3px var(--binding),inset 6px 0 var(--binding)}
+.card[data-category] .face{border:var(--cover-outline) solid var(--binding)}
 .category{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:700;color:var(--ink);margin-right:var(--space-2)}
 .category:before{content:'';background:var(--binding);width:var(--space-1);height:1em;border-radius:var(--radius-pill)}
 .extent{white-space:nowrap}
@@ -470,16 +471,16 @@ select.categories{appearance:none;-webkit-appearance:none;cursor:pointer;width:a
 #spread.lettered .caption>div{width:100%;min-width:0}
 #spread.lettered .caption .speech{color:inherit}
 #spread.lettered.balloons .caption{line-height:1.24}
-#spread.lettered.balloons .caption:not(:only-child)>div{padding-bottom:var(--space-1)}
+#spread.lettered.balloons #words p+p{margin-top:.2em}
 /* The round story panels in The Little Chef have an open margin. Let the
    text panel grow into it before moving the text off the painting. */
 #spread.lettered.balloons.wider .caption{
- left:57%!important;top:13%!important;width:33%!important;height:62%!important;
+ left:64%!important;top:23%!important;width:26%!important;height:52%!important;
  isolation:isolate;
 }
 #spread.lettered.balloons.wider .caption:before{
- content:'';position:absolute;inset:-12% -10%;border-radius:26%;
- z-index:-1;background:#fff;box-shadow:0 0 0 2px #ffffff8c;
+ content:'';position:absolute;inset:-25%;border-radius:50%;
+ z-index:-1;background:#fff;
 }
 #spread.redrawn.lettered.lightInk #words{
  color:white;text-shadow:0 1px 2px #201a55,0 0 .18em #201a55;
@@ -601,7 +602,8 @@ main{grid-area:body;min-width:0}
 .rowArrows svg{width:var(--space-5);height:var(--space-5)}
 .bookRow{
  display:flex;gap:var(--grid-gap);align-items:flex-start;overflow-x:auto;scrollbar-width:none;
- padding-block:var(--space-1);scroll-snap-type:x proximity;overscroll-behavior-x:contain
+ /* A rotated phone hands screen-x drags to the shelf’s vertical scroller. */
+ padding-block:var(--space-1);scroll-snap-type:x proximity
 }
 .bookRow::-webkit-scrollbar{display:none}
 .bookRow .card{
@@ -655,7 +657,6 @@ main{grid-area:body;min-width:0}
  .shelfGroup+.shelfGroup{margin-top:0}
  .shelfTitle:has(.rowArrows[hidden]){min-height:var(--space-8)}
  .bookRow{padding-top:0}
- .bookRow .caption{padding-top:var(--space-1)}
  .bookRow .card{--cover-ratio:1.48}
  .bookRow .caption strong{font-size:clamp(var(--text-meta),9cqw,var(--text-label));line-height:1.25}
  .bed{padding:var(--space-3) var(--space-4);gap:var(--space-3);border-radius:var(--radius-cover)}
@@ -668,17 +669,17 @@ main{grid-area:body;min-width:0}
 }
 /* Keep both topic rows readable when the second row also has tall covers. */
 @container screen (orientation:landscape) and (min-height:301px) and (max-height:520px){
- .home{--caption-room:calc(1.25 * var(--text-label) + var(--space-2))}
+ .home{--caption-room:calc(1.25 * var(--text-label) + var(--space-3))}
  .bookRow .face{
   width:100%;
   max-height:max(52px,calc((100cqh - var(--bar) - var(--top) - var(--foot) - var(--touch) - var(--space-8)) / 2 - var(--caption-room)))
  }
 }
 @container screen (orientation:landscape) and (width < 830px){
- .home{--caption-room:calc(var(--space-8) + var(--space-1))}
+ .home{--caption-room:var(--space-10)}
 }
 @container screen (orientation:landscape) and (width < 620px){
- .home{--caption-room:var(--touch)}
+ .home{--caption-room:var(--control)}
 }
 @container screen (orientation:landscape) and (width < 700px){
  #shell{--grid-gap:var(--space-3);--gutter:var(--space-3)}
@@ -1968,10 +1969,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "“꿀떡아, 놀자!” {아이}가 벌떡 일어났어요. 누나가 칫솔을 흔들어요. “그전에 뭐부터?”",
     "lettering": [
      [
-      5,
-      60,
-      90,
-      34
+      3,
+      69,
+      94,
+      28
      ]
     ],
     "ratio": 1.4132701421800948
@@ -2077,9 +2078,9 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/06-8.mp3",
     "lettering": [
      [
-      63,
+      69,
       6,
-      33,
+      29,
       88
      ]
     ],
@@ -2546,10 +2547,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/08-9.mp3",
     "lettering": [
      [
-      72,
-      42,
-      22,
-      20
+      68,
+      12,
+      24,
+      21
      ]
     ],
     "ratio": 2
@@ -2665,10 +2666,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "“{부름}, 오늘은 당근도 한 입 먹어 볼까?”",
     "lettering": [
      [
-      57,
-      26,
-      24,
-      51
+      54,
+      34,
+      23,
+      42
      ]
     ],
     "ratio": 2
@@ -2740,10 +2741,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/09-8.mp3",
     "lettering": [
      [
-      13,
-      23,
-      24,
-      43
+      18,
+      19,
+      20,
+      40
      ]
     ],
     "ratio": 2
@@ -2801,10 +2802,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/09-12.mp3",
     "lettering": [
      [
-      3,
-      7,
-      23,
-      37
+      2,
+      2,
+      25,
+      20
      ]
     ],
     "ratio": 2
@@ -2897,10 +2898,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/10-4.mp3",
     "lettering": [
      [
-      62,
-      26,
+      65,
       23,
-      42
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -2913,10 +2914,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/10-5.mp3",
     "lettering": [
      [
-      62,
-      26,
-      23,
-      42
+      65,
+      30,
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -2977,10 +2978,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/10-9.mp3",
     "lettering": [
      [
-      62,
-      26,
-      23,
-      42
+      65,
+      30,
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -3008,10 +3009,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/10-11.mp3",
     "lettering": [
      [
-      62,
-      26,
-      23,
-      42
+      65,
+      30,
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -3039,10 +3040,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/10-13.mp3",
     "lettering": [
      [
-      62,
-      26,
-      23,
-      42
+      65,
+      30,
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -3056,10 +3057,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "“엄마, 우리가 만든 카레예요!”\n잠에서 깬 {아이}가 웃었어요. “엄마랑도 만들래요.”",
     "lettering": [
      [
-      62,
-      26,
-      23,
-      42
+      65,
+      30,
+      19,
+      38
      ]
     ],
     "balloons": true,
@@ -3241,10 +3242,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "나도 할래!\n이 책의 주인공은 {아이}.",
     "lettering": [
      [
-      9,
-      12,
-      82,
-      47
+      4,
+      6,
+      92,
+      37
      ]
     ],
     "ratio": 1
@@ -3338,10 +3339,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/12-8.mp3",
     "lettering": [
      [
-      6,
-      16,
-      37,
-      68
+      5,
+      4,
+      45,
+      29
      ]
     ],
     "ratio": 2
@@ -3443,10 +3444,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/12-15.mp3",
     "lettering": [
      [
-      55,
-      12,
-      39,
-      76
+      74,
+      9,
+      24,
+      54
      ]
     ],
     "ratio": 2
@@ -3787,10 +3788,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/14-9.mp3",
     "lettering": [
      [
-      18,
+      4,
       2,
-      53,
-      18
+      40,
+      21
      ]
     ],
     "ratio": 2
@@ -3810,10 +3811,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "“{부름}, 다들 그다음 이야기가 궁금한가 봐. 같이 읽으면 어때?”",
     "lettering": [
      [
-      6,
+      4,
       1,
-      52,
-      20
+      43,
+      18
      ]
     ],
     "ratio": 2
@@ -3925,16 +3926,16 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/15-6.mp3",
     "lettering": [
      [
-      27.5,
-      53,
-      16,
-      32
+      28.5,
+      54.5,
+      14.5,
+      29
      ],
      [
-      63,
-      10,
-      17,
-      34
+      64.25,
+      12.5,
+      14.5,
+      29
      ]
     ],
     "balloons": true,
@@ -4014,10 +4015,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/15-12.mp3",
     "lettering": [
      [
-      73,
-      58,
-      19,
-      34
+      75.25,
+      53,
+      17.5,
+      35
      ]
     ],
     "ratio": 2
@@ -4141,10 +4142,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-6.mp3",
     "lettering": [
      [
-      55,
-      69,
-      39,
-      18
+      62,
+      74,
+      32,
+      15
      ]
     ],
     "ratio": 2
@@ -4156,10 +4157,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-7.mp3",
     "lettering": [
      [
-      4,
-      40,
-      25,
-      30
+      2,
+      10,
+      20,
+      66
      ]
     ],
     "ratio": 2
@@ -4171,10 +4172,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-8.mp3",
     "lettering": [
      [
-      5,
-      10,
-      30,
-      18
+      2,
+      4,
+      22,
+      32
      ]
     ],
     "ratio": 2
@@ -4186,10 +4187,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-9.mp3",
     "lettering": [
      [
-      10,
-      69,
+      7,
+      63,
       30,
-      20
+      22
      ]
     ],
     "ratio": 2
@@ -4201,10 +4202,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-10.mp3",
     "lettering": [
      [
-      6,
-      17,
-      45,
-      25
+      5,
+      39,
+      44,
+      23
      ]
     ],
     "ratio": 2
@@ -4216,10 +4217,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/16-11.mp3",
     "lettering": [
      [
-      38,
-      6,
-      32,
-      20
+      27,
+      15,
+      33,
+      18
      ]
     ],
     "ratio": 2
@@ -4459,10 +4460,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/18-3.mp3",
     "lettering": [
      [
-      29,
+      28,
       15,
-      37,
-      55
+      23,
+      63
      ]
     ],
     "ratio": 2
@@ -4489,10 +4490,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/18-5.mp3",
     "lettering": [
      [
-      34,
-      28,
-      32,
-      52
+      5,
+      4,
+      49,
+      28
      ]
     ],
     "ratio": 2
@@ -4504,10 +4505,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/18-6.mp3",
     "lettering": [
      [
-      34,
-      17,
-      30,
-      54
+      43,
+      16,
+      26,
+      49
      ]
     ],
     "ratio": 2
@@ -4595,10 +4596,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "“{부름}, 쉿!”\n“어? 내가 제일 시끄러웠어?”\n아기가 까르르 웃었어요.",
     "lettering": [
      [
-      52,
-      6,
-      40,
-      49
+      36,
+      4,
+      49,
+      50
      ]
     ],
     "ratio": 2
@@ -4766,10 +4767,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "template": "아직 안 잘래요!\n오늘 밤의 선장은 {아이}.",
     "lettering": [
      [
-      10,
-      12,
-      80,
-      41
+      4,
+      5,
+      92,
+      37
      ]
     ],
     "ratio": 1
@@ -8835,7 +8836,8 @@ function card(b){
  const hint=pct?(pos.page+1)+'쪽부터 이어 읽기':state.complete.includes(progressKey(b))?'다 읽었어요':meta(b)
  return '<div class="card'+(habit(b)?' sampleBook':'')+'"'+binding+'><button class="book" data-read="'+esc(b.id)+'"><span class="face">'+
   '<img loading="lazy" class="'+(original(b)?'original':'')+'" alt="" src="'+cover(b)+'">'+
-  (pct?'<i style="width:'+pct+'%"></i>':'')+'</span><span class="caption"><strong>'+esc(displayTitle(b))+'</strong>'+
+  '</span><span class="caption">'+(pct?'<span class="bookProgress" aria-hidden="true"><i style="width:'+pct+'%"></i></span>':'')+
+  '<strong>'+esc(displayTitle(b))+'</strong>'+
   (preview?'':'<small>'+group+hint+'</small>')+'</span></button>'+(preview?'':heart(b))+'</div>'
 }
 function home(){
