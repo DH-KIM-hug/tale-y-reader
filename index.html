@@ -130,9 +130,11 @@ h2{font-size:var(--text-section)}
 }
 @container screen (width < 600px){.pager [data-do=choose]{padding-inline:var(--space-1)}}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--space-2)}
-dialog:has(.choices){padding:0 var(--space-4) var(--space-4);width:min(760px,92cqw);scroll-padding-top:calc(var(--touch) + var(--space-6));overscroll-behavior:contain}
+dialog:has(.choices,.attribution){padding:0 var(--space-4) var(--space-4);scroll-padding-top:calc(var(--touch) + var(--space-6));overscroll-behavior:contain}
+dialog:has(.choices){width:min(760px,92cqw)}
 .phone.turned dialog:has(.choices){width:min(760px,var(--long-edge)*.92)}
-dialog:has(.choices) .row{position:sticky;top:0;padding-top:var(--space-2);z-index:1;background:var(--warm)}
+dialog:has(.choices,.attribution)>.row{position:sticky;top:0;padding-top:var(--space-2);z-index:1;background:var(--warm)}
+dialog:has(.attribution)>.row{padding-bottom:var(--space-2);border-bottom:1px solid var(--rule);margin-bottom:var(--space-3)}
 .choices button{justify-content:flex-start;padding:var(--space-2);gap:var(--space-3);text-align:left;background:var(--card);border:1px solid var(--rule);line-height:1.3;font-size:var(--text-label);word-break:keep-all}
 .choices [aria-current]{background:var(--leaf-paper);color:var(--leaf);border-color:var(--leaf)}
 .choices img{width:calc(var(--control)*1.25);height:var(--control);border-radius:var(--space-2);object-fit:cover}
@@ -628,6 +630,14 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
 .sourceBook:not(.expanded) .plate{isolation:auto}
 .sourceBook .plate:active{transform:none}
 .rhead .language{background:var(--leaf-paper);color:var(--leaf);font-size:var(--text-meta);border-radius:var(--radius-pill)}
+.rhead .readingTips{font-size:var(--text-meta);white-space:nowrap;gap:var(--space-1);padding-inline:var(--space-2);border-radius:var(--radius-pill)}
+.rhead .readingTips.hasTip{background:var(--leaf-paper);color:var(--leaf)}
+.attribution [data-tip]{line-height:1.65;padding:var(--space-4);overflow-wrap:normal;white-space:pre-line}
+.attribution [data-tip] b{color:var(--leaf)}
+@container screen (width < 700px){
+ .rhead .readingTips{padding:0;font-size:var(--text-body)}
+ .rhead .readingTips span{display:none}
+}
 .readerName{color:var(--leaf);font-size:var(--text-label);max-width:7em;padding-inline:var(--space-2);white-space:nowrap}
 .readerName:disabled{opacity:1}
 .readerName:enabled:after{content:'';width:var(--space-1);height:var(--space-1);border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -933,7 +943,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 </div>
 </div>
 </div>
-<script>window.habitPrints=["habit-38","habit-39","potty-steps"];window.familyBooks=[{"id":"cloud-factory","story":"cloud-factory","pdf":true,"title":"구름 공장","cast":"은우와 꿀떡이","origin":"original","question":"아기 먹구름이 다시 망설인다면 뭐라고 말해 줄래?","pages":[{"index":1,"text":"해가 쨍쨍한 날, 은우는 꿀떡이랑 산책을 나가요.\n하늘에 구름이 둥실둥실.\n은우가 하늘을 가리켜요. \"구름!\"\n꿀떡이는 땅에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"산책길 위로 토끼 모양 구름이 떠 있어요.","image":"media/cloud-factory/01.webp","audio":"media/cloud-factory/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":52,"h":25,"kind":"left","end":2},{"x":6,"y":36,"w":36,"h":32,"kind":"center","end":4}]}},{"index":2,"text":"킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.\n냄새를 따라 쪼르르 달려가요.\n\"멍멍!\" 은우가 따라 외쳐요.\n은우도 영차, 영차 언덕을 올라요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"분홍빛 냄새를 따라 언덕을 뛰어올라요.","image":"media/cloud-factory/02.webp","audio":"media/cloud-factory/02.mp3","composition":{"mirror":true,"blocks":[{"x":16,"y":4,"w":77,"h":22,"kind":"center","end":2},{"x":58,"y":28,"w":38,"h":28,"kind":"right","end":4}]}},{"index":3,"text":"언덕 너머에 커다란 굴뚝 하나.\n굴뚝에서 하얀 김이 폴폴.\n김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.\n\"퐁!\" 은우도 따라 해요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"굴뚝에서 뭉게구름이 솟아올라요.","image":"media/cloud-factory/03.webp","audio":"media/cloud-factory/03.mp3","composition":{"blocks":[{"x":5,"y":5,"w":51,"h":20,"kind":"left","end":2},{"x":5,"y":26,"w":53,"h":15,"kind":"center","end":3},{"x":5,"y":43,"w":29,"h":23,"kind":"call","end":4}]}},{"index":4,"text":"굴뚝 아래 커다란 문.\n여기는… 어떤 공장일까요?\n꿀떡이가 문틈에 코를 쏙 밀어 넣어요.\n스르르… 문이 열려요.\n은우는 살금살금 따라 들어가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지가 파란 문틈에 코를 밀어 넣어요.","image":"media/cloud-factory/04.webp","audio":"media/cloud-factory/04.mp3","composition":{"blocks":[{"x":13,"y":5,"w":68,"h":26,"kind":"center","end":3},{"x":50,"y":34,"w":32,"h":29,"kind":"right","end":5}]}},{"index":5,"text":"기다란 벨트 위로 물방울이 똑, 똑, 똑.\n은우가 물방울에 손을 살짝 대 봐요.\n후우— 바람도 불어 줘요.\n뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!\n여기는 구름 공장이에요!","textBox":{"x":0.55,"y":0.027,"w":0.4,"h":0.282},"alt":"물방울과 바람이 구름으로 변해요.","image":"media/cloud-factory/05.webp","audio":"media/cloud-factory/05.mp3","composition":{"blocks":[{"x":35,"y":4,"w":60,"h":23,"kind":"right","end":3},{"x":33,"y":28,"w":63,"h":14,"kind":"call","end":4},{"x":54,"y":43,"w":42,"h":12,"kind":"center","end":5}]}},{"index":6,"text":"은우가 모양 틀을 꾹! 눌러요.\n퐁! 토끼 구름. 퐁! 고래 구름.\n퐁! 이번엔 강아지 구름.\n꿀떡이가 강아지 구름과 코를 맞대요.\n에취! 구름 조각이 사르르 날려요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지와 하얀 강아지 구름이 코를 맞대요.","image":"media/cloud-factory/06.webp","audio":"media/cloud-factory/06.mp3","composition":{"blocks":[{"x":37,"y":4,"w":58,"h":24,"kind":"center","end":3},{"x":41,"y":31,"w":55,"h":18,"kind":"left","end":5}]}},{"index":7,"text":"구석에 커다란 빨간 단추가 있어요.\n\"퐁?\" 은우가 단추를 봐요.\n은우가 꾹! 눌렀어요.\n슈웅— 강아지 구름이 굴뚝으로 올라가요.\n퐁! 하늘로 나갔어요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"까치발을 들고 커다란 빨간 단추를 눌러요.","image":"media/cloud-factory/07.webp","audio":"media/cloud-factory/07.mp3","composition":{"blocks":[{"x":32,"y":7,"w":51,"h":30,"kind":"left","end":3},{"x":30,"y":39,"w":42,"h":25,"kind":"center","end":5}]}},{"index":8,"text":"옆방은 어두컴컴한 먹구름 방.\n먹구름들이 커다란 물통에서 물을 마셔요.\n꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.\n은우는 눈이 동그래져요.\n꿀떡이는 축축한 바닥을 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"먹구름들이 빨대로 물을 마셔요.","image":"media/cloud-factory/08.webp","audio":"media/cloud-factory/08.mp3","composition":{"mirror":true,"blocks":[{"x":30,"y":5,"w":56,"h":25,"kind":"center","end":3},{"x":39,"y":31,"w":50,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"땡, 땡, 땡! 종이 울려요.\n먹구름들이 줄을 서서 밖으로 나가요.\n구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.\n\"나는 안 나갈래. 다들 비를 싫어하잖아.\"\n꿀떡이가 살금살금 다가가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"아기 먹구름이 혼자 웅크리고 있어요.","image":"media/cloud-factory/09.webp","audio":"media/cloud-factory/09.mp3","composition":{"blocks":[{"x":4,"y":5,"w":60,"h":26,"kind":"left","end":3},{"x":5,"y":34,"w":37,"h":18,"kind":"call","end":4},{"x":9,"y":53,"w":35,"h":12,"kind":"left","end":5}]}},{"index":10,"text":"은우가 아기 먹구름을 살살 쓰다듬어요.\n비 좋아! 장화 신고 첨벙첨벙!\n\"첨벙! 첨벙!\"\n꿀떡이는 아기 먹구름 볼을 할짝.\n아기 먹구름이 잠깐 머뭇거려요.\n\"정말? 내가 비를 내려도?\"","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"작은 손이 눈물 맺힌 먹구름을 감싸고 강아지가 볼을 핥아요.","image":"media/cloud-factory/10.webp","audio":"media/cloud-factory/10.mp3","composition":{"blocks":[{"x":5,"y":4,"w":50,"h":30,"kind":"left","end":3},{"x":5,"y":35,"w":33,"h":32,"kind":"center","end":5},{"x":55,"y":24,"w":42,"h":19,"kind":"call","end":6}]}},{"index":11,"text":"\"응! 첨벙첨벙!\" 은우가 폴짝 뛰어요.\n아기 먹구름이 살짝 웃어요. \"그럼 나, 갈게!\"\n슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!\n은우도 손을 흔들며 밖으로 달려 나가요.\n꿀떡이는 하늘을 보고 멍! 멍!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"아기 먹구름이 하늘로 날아올라요.","image":"media/cloud-factory/11.webp","audio":"media/cloud-factory/11.mp3","composition":{"blocks":[{"x":7,"y":4,"w":59,"h":19,"kind":"center","end":2},{"x":5,"y":25,"w":64,"h":23,"kind":"left","end":5}]}},{"index":12,"text":"하늘에서 아기 먹구름이 큰 먹구름과 쿵!\n번쩍! 우르릉 쾅!\n\"으악!\" 은우는 꿀떡이를 꼭 껴안아요.\n\"미안, 미안! 인사한 거야!\"\n꿀떡이는 꼬리를 살랑살랑 흔들어요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"번개가 번쩍이자 아이가 꿀떡이 옆에 웅크려요.","image":"media/cloud-factory/12.webp","audio":"media/cloud-factory/12.mp3","composition":{"blocks":[{"x":4,"y":5,"w":43,"h":12,"kind":"left","end":1},{"x":4,"y":18,"w":38,"h":16,"kind":"sound","end":2},{"x":4,"y":35,"w":36,"h":37,"kind":"left","end":5}]}},{"index":13,"text":"톡.\n토독.\n토도독.\n비가 내려요!\n은우는 꿀떡이랑 물웅덩이에서 첨벙첨벙!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"물웅덩이에 뛰어드니 푸른 물방울이 사방으로 튀어요.","image":"media/cloud-factory/13.webp","audio":"media/cloud-factory/13.mp3","composition":{"blocks":[{"x":6,"y":4,"w":32,"h":65,"kind":"rain","end":3},{"x":39,"y":14,"w":37,"h":18,"kind":"sound","end":4},{"x":33,"y":33,"w":46,"h":17,"kind":"center","end":5}]}},{"index":14,"text":"비 맞은 땅에서 새싹이 쑥!\n꽃이 활짝!\n딸기가 빨갛게!\n꿀떡이는 딸기 냄새를 킁킁.\n아기 먹구름이 내려다봐요. \"어? 다들 웃고 있네!\"","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"꽃과 딸기가 가득한 들판을 보며 아기 먹구름이 웃어요.","image":"media/cloud-factory/14.webp","audio":"media/cloud-factory/14.mp3","composition":{"blocks":[{"x":29,"y":6,"w":30,"h":39,"kind":"call","end":3},{"x":57,"y":25,"w":39,"h":33,"kind":"right","end":5}]}},{"index":15,"text":"하늘에 커다란 무지개! \"우와!\"\n비를 다 내린 아기 먹구름은 하얗게 변했어요.\n다음에 우르릉 하면, 은우도 인사할 거예요.\n\"안녕!\" 은우가 손을 흔들어요.\n하얀 아기 구름이 방긋 웃어요. 퐁!\n꿀떡이는 젖은 흙에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"하얀 아기 구름 곁에 무지개가 떴어요.","image":"media/cloud-factory/15.webp","audio":"media/cloud-factory/15.mp3","composition":{"blocks":[{"x":5,"y":4,"w":58,"h":28,"kind":"center","end":3},{"x":5,"y":33,"w":34,"h":30,"kind":"left","end":6}]}},{"index":16,"text":"은우는 꿀떡이랑 왔던 길로 집에 가요.\n멀리 굴뚝에서 작은 구름이 퐁! 퐁!\n은우가 뒤를 돌아보며 손을 흔들어요. \"퐁!\"\n꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"노을 속 무지개 아래 강아지 구름이 떠 있고 은우가 인사해요.","image":"media/cloud-factory/16.webp","audio":"media/cloud-factory/16.mp3","composition":{"mirror":true,"blocks":[{"x":53,"y":6,"w":43,"h":42,"kind":"center","end":4}]}}],"duration":240594.37600000002},{"id":"red-car","story":"red-car","pdf":true,"title":"나의 빨간 자동차","cast":"이현이와 꿀떡이","origin":"original","question":"빨간 자동차가 잠든 뒤에 어디로 달려가는 꿈을 꿀까?","pages":[{"index":1,"text":"아침에도 부릉, 저녁에도 부릉.\n이현이는 빨간 자동차와 꼭 붙어 지내요.\n\"넌 여기서 자. 손바닥 차고야.\"\n손가락 다섯 개가 스르르 닫혀요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이방의 빨간 자동차와 비어 있는 차고","image":"media/red-car/01.webp","audio":"media/red-car/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":53,"h":16,"kind":"call","end":1},{"x":7,"y":25,"w":49,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"풀밭에 노란 나비가 팔랑!\n\"나비야, 잠깐만!\"\n이현이가 두 손을 활짝 펴고 달려요.\n손바닥 차고에서 빨간 자동차가 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"나비를 따라가는 사이 풀밭에 남은 빨간 자동차","image":"media/red-car/02.webp","audio":"media/red-car/02.mp3","composition":{"mirror":true,"blocks":[{"x":18,"y":3,"w":65,"h":19,"kind":"center","end":2},{"x":44,"y":23,"w":51,"h":22,"kind":"right","end":4}]}},{"index":3,"text":"나비는 훨훨. 손바닥은… 텅!\n\"내 빨간 자동차 어디 갔지?\"\n꿀떡이는 풀숲을 킁킁.\n이현이는 빈손을 꼭 쥐고 훌쩍.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빈손을 보며 눈물을 닦는 아이","image":"media/red-car/03.webp","audio":"media/red-car/03.mp3","composition":{"blocks":[{"x":10,"y":4,"w":55,"h":11,"kind":"left","end":1},{"x":8,"y":16,"w":61,"h":14,"kind":"call","end":2},{"x":5,"y":31,"w":35,"h":18,"kind":"center","end":4}]}},{"index":4,"text":"풀잎 뒤에 혼자 남은 빨간 자동차.\n\"내가 이현이를 찾으러 가야지.\"\n바퀴가 조금 덜덜 떨렸어요.\n그래도 한 바퀴, 또 한 바퀴.\n끼이익, 장난감 나라 문이 열려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"블록 문을 지나는 작은 자동차","image":"media/red-car/04.webp","audio":"media/red-car/04.mp3","composition":{"blocks":[{"x":5,"y":7,"w":45,"h":55,"kind":"left","end":5}]}},{"index":5,"text":"삐뽀삐뽀! \"거기 서라!\"\n태엽 도둑들이 두 손을 번쩍!\n\"경찰차 형아, 길 좀 찾아 줄래?\n이현이에게 돌아가고 싶어.\"\n\"그럼! 같이 가자.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"경찰차 앞에서 손을 든 태엽 장난감","image":"media/red-car/05.webp","audio":"media/red-car/05.mp3","composition":{"blocks":[{"x":8,"y":5,"w":59,"h":13,"kind":"sound","end":1},{"x":6,"y":19,"w":50,"h":36,"kind":"left","end":5}]}},{"index":6,"text":"위이잉! 블록 집에 불이 났어요.\n\"소방차 이모, 우리 같이 가요!\"\n\"잠깐만, 불꽃 하나만 더!\"\n쉬이익, 치익. 마지막 불꽃도 쏙.\n\"자, 이제 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"소방차가 지붕에 물을 뿌려요","image":"media/red-car/06.webp","audio":"media/red-car/06.mp3","composition":{"blocks":[{"x":4,"y":3,"w":50,"h":12,"kind":"call","end":1},{"x":5,"y":16,"w":40,"h":33,"kind":"center","end":5}]}},{"index":7,"text":"삐용삐용! 구급차 삼촌이에요.\n\"삼촌도 이현이에게 같이 가요!\"\n\"마지막 친구까지 데려다주고!\"\n토끼 인형이 병원 문을 통과하자,\n\"됐다! 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구급차에서 내려 병원에 들어가는 인형들","image":"media/red-car/07.webp","audio":"media/red-car/07.mp3","composition":{"mirror":true,"blocks":[{"x":44,"y":5,"w":51,"h":50,"kind":"right","end":5}]}},{"index":8,"text":"삐뽀삐뽀. 위이잉. 삐용삐용.\n\"어라, 한 소리가 모자라는데?\"\n빨간 자동차가 숨을 한껏 들이쉬고\n\"부르르르릉!\"\n네 친구가 나란히 달려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 대의 자동차가 나란히 달려요","image":"media/red-car/08.webp","audio":"media/red-car/08.mp3","composition":{"blocks":[{"x":7,"y":2,"w":72,"h":12,"kind":"call","end":1},{"x":4,"y":15,"w":44,"h":22,"kind":"left","end":3},{"x":49,"y":13,"w":35,"h":15,"kind":"sound","end":4},{"x":47,"y":28,"w":38,"h":10,"kind":"center","end":5}]}},{"index":9,"text":"그런데 언덕길에서…\n부르르, 부르, 부…\n툭.\n\"조금만 더 가면 되는데.\"\n아무리 애를 써도 바퀴가 안 굴러요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕 비탈에서 멈춘 빨간 자동차","image":"media/red-car/09.webp","audio":"media/red-car/09.mp3","composition":{"blocks":[{"x":5,"y":7,"w":42,"h":16,"kind":"left","end":1},{"x":9,"y":23,"w":37,"h":23,"kind":"fade","end":3},{"x":4,"y":47,"w":45,"h":21,"kind":"left","end":5}]}},{"index":10,"text":"언덕 너머에서 덜컹, 덜컹.\n주황색 견인차가 내려와요.\n\"어디까지 가니?\"\n\"세상에서 제일 작은 차고까지요.\"\n\"그게 어딘데?\" \"따뜻한 손바닥이요.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 견인차가 마중 나와요","image":"media/red-car/10.webp","audio":"media/red-car/10.mp3","composition":{"blocks":[{"x":12,"y":4,"w":54,"h":20,"kind":"center","end":2},{"x":6,"y":25,"w":46,"h":36,"kind":"left","end":5}]}},{"index":11,"text":"빨간 자동차가 잠깐 망설여요.\n\"저기… 나 좀 끌어 줄래요?\"\n견인차가 고리를 찰칵!\n\"그럼! 같이 가자.\"\n\"뒤에서 우리도 밀어 줄게!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 차를 잇는 작은 고리","image":"media/red-car/11.webp","audio":"media/red-car/11.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":4,"w":59,"h":22,"kind":"center","end":2},{"x":56,"y":27,"w":39,"h":23,"kind":"right","end":5}]}},{"index":12,"text":"맨 앞엔 견인차, 바로 뒤엔 빨간 자동차.\n그 뒤로 친구들이 줄줄이.\n꼭 기다란 기차 같아요.\n덜컹덜컹, 삐뽀삐뽀!\n놀이터까지 소리가 닿았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"다리 위를 줄지어 달리는 다섯 친구","image":"media/red-car/12.webp","audio":"media/red-car/12.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":24,"kind":"left","end":3},{"x":7,"y":26,"w":37,"h":11,"kind":"call","end":4},{"x":5,"y":37,"w":35,"h":8,"kind":"center","end":5}]}},{"index":13,"text":"꿀떡이의 귀가 쫑긋.\n이현이도 귀에 손을 대요.\n삐뽀삐뽀, 위이잉, 삐용삐용.\n그 사이로 아주 작은 소리 하나.\n\"부릉!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이터로 돌아오는 자동차가 보여요","image":"media/red-car/13.webp","audio":"media/red-car/13.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":3,"w":58,"h":17,"kind":"center","end":2},{"x":46,"y":20,"w":49,"h":19,"kind":"right","end":4},{"x":58,"y":40,"w":28,"h":13,"kind":"sound","end":5}]}},{"index":14,"text":"\"내 빨간 자동차다!\"\n이현이가 두 팔을 활짝 벌려요.\n\"너, 날 찾으러 온 거야?\"\n빨간 자동차가 대답해요. \"부릉!\"\n뒤에서 네 친구도 다 같이, 빵빵!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 팔을 벌려 맞아 주는 아이","image":"media/red-car/14.webp","audio":"media/red-car/14.mp3","composition":{"blocks":[{"x":10,"y":3,"w":53,"h":13,"kind":"call","end":1},{"x":5,"y":17,"w":45,"h":38,"kind":"left","end":5}]}},{"index":15,"text":"집에 오니 빈 차고가 네 칸.\n한 칸에 하나씩, 쏙쏙쏙쏙.\n\"그럼 빨간 자동차는 어디서 자지?\"\n꿀떡이가 이현이의 손을 코로 콕.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 칸 차고에 불이 반짝여요","image":"media/red-car/15.webp","audio":"media/red-car/15.mp3","composition":{"blocks":[{"x":6,"y":5,"w":52,"h":42,"kind":"center","end":4}]}},{"index":16,"text":"\"여기, 손바닥 차고!\"\n이현이가 이불 속에서 손을 꼭 오므려요.\n\"잘 자. 내일도 같이 가자.\"\n손바닥 안에서 아주 작게,\n부릉.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 손으로 빨간 자동차를 감싸 안고 있어요","image":"media/red-car/16.webp","audio":"media/red-car/16.mp3","composition":{"blocks":[{"x":5,"y":4,"w":45,"h":34,"kind":"left","end":3},{"x":7,"y":39,"w":38,"h":11,"kind":"center","end":4},{"x":17,"y":51,"w":21,"h":15,"kind":"whisper","end":5}]}}],"duration":208881.406},{"id":"unicorn","story":"unicorn","pdf":true,"title":"유니콘을 찾아서","cast":"다현이와 꿀떡이","origin":"original","question":"네가 찾은 작은 발자국은 어디로 이어졌을까?","pages":[{"index":1,"text":"\"진짜 유니콘을 한 번만 만나 봤으면!\"\n다현이가 언덕 위에서 하늘을 봐요.\n발밑으로 빨간 꽃 한 송이가 팔랑.\n\"너도 같이 가자.\" 바구니에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕길에 빨간 꽃과 소풍 바구니가 있어요","image":"media/unicorn/01.webp","audio":"media/unicorn/01.mp3","composition":{"blocks":[{"x":6,"y":5,"w":57,"h":16,"kind":"call","end":1},{"x":9,"y":22,"w":46,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"언덕 끝에 구름이 한 층, 또 한 층.\n꿀떡이가 앞발로 톡.\n구름이 통! 발을 밀어 올려요.\n\"나도!\" 다현이가 발을 디디자 통통!\n구름 나라로 가는 길이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름이 계단처럼 이어져요","image":"media/unicorn/02.webp","audio":"media/unicorn/02.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":3,"w":53,"h":22,"kind":"right","end":3},{"x":53,"y":25,"w":44,"h":14,"kind":"call","end":4},{"x":70,"y":41,"w":26,"h":20,"kind":"center","end":5}]}},{"index":3,"text":"어디선가 훌쩍훌쩍.\n작은 구름 섬에 어린 양이 혼자예요.\n\"집에 가야 하는데… 너무 높아.\"\n양의 발끝이 꼼지락거려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름 위에서 울고 있는 양","image":"media/unicorn/03.webp","audio":"media/unicorn/03.mp3","composition":{"blocks":[{"x":7,"y":6,"w":45,"h":20,"kind":"left","end":2},{"x":8,"y":28,"w":43,"h":17,"kind":"call","end":3},{"x":4,"y":48,"w":29,"h":15,"kind":"center","end":4}]}},{"index":4,"text":"다현이가 두 팔을 활짝 벌려요.\n\"괜찮아. 내가 받아 줄게!\"\n양이 눈을 꼭 감고, 폴짝!\n미끄르르르… 폭!\n구름보다 더 폭신한 게 안겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"양이 아이 품으로 미끄러져 와요","image":"media/unicorn/04.webp","audio":"media/unicorn/04.mp3","composition":{"blocks":[{"x":10,"y":5,"w":53,"h":28,"kind":"center","end":3},{"x":17,"y":34,"w":37,"h":16,"kind":"sound","end":4},{"x":5,"y":52,"w":32,"h":16,"kind":"left","end":5}]}},{"index":5,"text":"양은 폴짝, 꿀떡이는 통통!\n\"저기 빨간 지붕! 우리 집이야!\"\n양이 돌아보며 인사해요. \"고마워!\"\n양이 지나간 구름 위에\n발자국이 한 줄 더 생겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 지붕을 보고 달려가는 양","image":"media/unicorn/05.webp","audio":"media/unicorn/05.mp3","composition":{"blocks":[{"x":5,"y":4,"w":52,"h":25,"kind":"left","end":3},{"x":7,"y":31,"w":48,"h":18,"kind":"center","end":5}]}},{"index":6,"text":"어느새 밤. 별빛 숲이에요.\n반짝이는 나뭇가지 아래서\n뿔이 쏙.\n\"혹시…?\"\n\"아야!\" 작은 사슴이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"별빛 숲에 작은 사슴이 앉아 있어요","image":"media/unicorn/06.webp","audio":"media/unicorn/06.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":6,"w":58,"h":21,"kind":"right","end":2},{"x":49,"y":27,"w":35,"h":18,"kind":"call","end":4},{"x":69,"y":46,"w":28,"h":20,"kind":"center","end":5}]}},{"index":7,"text":"앞발에 가시가 박혀 있어요.\n다현이가 사슴 옆에 무릎을 꿇어요.\n\"아프면 잠깐 멈출게.\"\n살살, 하나씩. 쏙, 쏙, 쏙!\n\"어? 이제 안 아파!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"가시 박힌 앞발을 향해 손을 내밀어요","image":"media/unicorn/07.webp","audio":"media/unicorn/07.mp3","composition":{"blocks":[{"x":5,"y":6,"w":50,"h":22,"kind":"left","end":2},{"x":14,"y":30,"w":42,"h":14,"kind":"call","end":3},{"x":4,"y":46,"w":36,"h":23,"kind":"left","end":5}]}},{"index":8,"text":"사슴이 두 뿔을 까딱, 인사해요.\n\"넌 유니콘이 아니구나.\"\n다현이도 손을 흔들어요.\n그런데 사슴이 떠난 뒤에도\n한동안 사박사박 소리가 났어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 뿔을 쫑긋 세우고 뛰는 사슴","image":"media/unicorn/08.webp","audio":"media/unicorn/08.mp3","composition":{"blocks":[{"x":5,"y":4,"w":48,"h":25,"kind":"left","end":3},{"x":6,"y":29,"w":41,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"아침 햇살에 폭포가 쏴아아.\n무지개 밑에 말 한 마리!\n그런데 어디서 꼬르륵?\n말의 눈길이 자꾸만\n다현이의 간식 바구니로 가요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"무지개 아래의 갈색 말","image":"media/unicorn/09.webp","audio":"media/unicorn/09.mp3","composition":{"blocks":[{"x":6,"y":3,"w":49,"h":19,"kind":"center","end":2},{"x":7,"y":23,"w":42,"h":22,"kind":"left","end":5}]}},{"index":10,"text":"\"우리 반씩 먹을까?\"\n빨간 사과를 반으로 똑.\n말이 아삭. 다현이도 아삭.\n말이 고개를 숙이자 이마가 보여요.\n매끈매끈. 뿔이 없어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사과를 반으로 나누어 먹어요","image":"media/unicorn/10.webp","audio":"media/unicorn/10.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":5,"w":52,"h":14,"kind":"call","end":1},{"x":50,"y":20,"w":45,"h":33,"kind":"right","end":5}]}},{"index":11,"text":"\"고마워, 정말 맛있었어!\"\n말이 다그닥다그닥 멀어져요.\n\"너도 유니콘은 아니었네.\"\n다현이의 바구니엔 이제\n빨간 꽃 한 송이만 남았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사라지는 말을 따라 손을 흔들어요","image":"media/unicorn/11.webp","audio":"media/unicorn/11.mp3","composition":{"blocks":[{"x":4,"y":3,"w":45,"h":12,"kind":"call","end":1},{"x":4,"y":16,"w":46,"h":33,"kind":"left","end":5}]}},{"index":12,"text":"길에는 아무도 없어요.\n바람만 휘이잉.\n\"진짜 유니콘은… 없나 봐.\"\n터벅, 터벅. 바구니도 축.\n꿀떡이가 말없이 옆을 걸어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노을 속에 축 늘어진 바구니","image":"media/unicorn/12.webp","audio":"media/unicorn/12.mp3","composition":{"blocks":[{"x":8,"y":8,"w":42,"h":20,"kind":"left","end":2},{"x":6,"y":30,"w":52,"h":12,"kind":"whisper","end":3},{"x":4,"y":44,"w":35,"h":20,"kind":"left","end":5}]}},{"index":13,"text":"어라? 달빛 아래 발자국 한 줄.\n사박, 사박. 다현이가 멈춰요.\n뒤에서도… 딱.\n꿀떡이의 귀가 쫑긋!\n\"구름 위에서도 네 발자국이었니?\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 작은 발자국","image":"media/unicorn/13.webp","audio":"media/unicorn/13.mp3","composition":{"mirror":true,"blocks":[{"x":40,"y":5,"w":55,"h":34,"kind":"center","end":4},{"x":57,"y":41,"w":39,"h":16,"kind":"right","end":5}]}},{"index":14,"text":"돌아보니, 달빛 속에 금빛 뿔 하나.\n\"유니콘! 언제부터 따라왔어?\"\n\"네가 양을 받아 줬을 때부터.\n사슴의 가시를 빼 줄 때도,\n사과를 나눠 먹을 때도 같이 걸었지.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"금빛 뿔을 가진 하얀 유니콘","image":"media/unicorn/14.webp","audio":"media/unicorn/14.mp3","composition":{"blocks":[{"x":6,"y":6,"w":45,"h":21,"kind":"center","end":2},{"x":8,"y":29,"w":39,"h":31,"kind":"left","end":5}]}},{"index":15,"text":"유니콘과 밤새 나란히 걸었어요.\n아침이 되자 우리 집 언덕이에요.\n다현이가 갈기에 빨간 꽃을 꽂아 줘요.\n\"너도 같이 가자고 했거든.\n이 꽃한테, 맨 처음에.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"갈기에 빨간 꽃을 단 유니콘과 손을 벌린 아이","image":"media/unicorn/15.webp","audio":"media/unicorn/15.mp3","composition":{"blocks":[{"x":7,"y":4,"w":51,"h":28,"kind":"left","end":3},{"x":6,"y":33,"w":38,"h":26,"kind":"call","end":5}]}},{"index":16,"text":"그날 밤, 창밖에서 사박, 사박.\n다현이가 작은 목소리로 물어요.\n\"내일도 같이 걸을까?\"\n대답하듯 뿔 끝에서 반짝.\n별 하나가 켜졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"창밖에서 뿔 끝이 별처럼 반짝여요","image":"media/unicorn/16.webp","audio":"media/unicorn/16.mp3","composition":{"blocks":[{"x":4,"y":4,"w":48,"h":20,"kind":"center","end":2},{"x":5,"y":24,"w":42,"h":15,"kind":"whisper","end":3},{"x":5,"y":40,"w":32,"h":19,"kind":"center","end":5}]}}],"duration":211611.791},{"id":"witch-candy","story":"witch-candy","pdf":true,"title":"사탕 마녀의 핼러윈","cast":"다현이와 꿀떡이","origin":"original","question":"주황, 초록, 보라 사탕을 만들 때 어떤 두 색을 섞었지?","pages":[{"index":1,"text":"핼러윈 밤, 초대장이 팔랑!\n꿀떡이가 코끝으로 톡 밀었어요.\n다현이가 소리 내어 읽어요.\n\"오늘 밤, 유령 잔치에 초대합니다!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 사탕 가게에 주황 초대장이 날아와요.","image":"media/witch-candy/01.webp","audio":"media/witch-candy/01.mp3","composition":{"blocks":[{"x":4,"y":3,"w":38,"h":26,"kind":"left","end":3},{"x":5,"y":30,"w":51,"h":12,"kind":"call","end":4}]}},{"index":2,"text":"똑똑! 사탕 가게 문이 열렸어요.\n마녀도 있고, 호박도 있는데…\n\"유령은 어디 있어요?\"\n마녀가 어깨를 으쓱했어요.\n\"아직 하나도 안 왔지 뭐니.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"문을 열고 마녀와 호박이 기다려요.","image":"media/witch-candy/02.webp","audio":"media/witch-candy/02.mp3","composition":{"mirror":true,"blocks":[{"x":45,"y":5,"w":50,"h":49,"kind":"right","end":5}]}},{"index":3,"text":"마녀가 솥을 휘휘 저었어요.\n\"유령 사탕을 만들면 올 텐데…\n무슨 색이었더라?\"\n\"우리도 만들어 볼래요!\"\n다현이가 소매를 걷었어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"마녀가 파란 솥의 거품을 가리켜요.","image":"media/witch-candy/03.webp","audio":"media/witch-candy/03.mp3","composition":{"blocks":[{"x":5,"y":2,"w":50,"h":22,"kind":"left","end":3},{"x":4,"y":24,"w":48,"h":11,"kind":"call","end":4},{"x":5,"y":35,"w":33,"h":8,"kind":"center","end":5}]}},{"index":4,"text":"선반에 색깔 병 세 개가 나란히.\n빨간 무당벌레, 노란 오리, 파란 물고기!\n\"두 색이 만나면 어떻게 돼요?\"\n고양이가 꼬리로 병을 톡, 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레, 노란 오리, 파란 물고기가 나란히 있어요.","image":"media/witch-candy/04.webp","audio":"media/witch-candy/04.mp3","composition":{"blocks":[{"x":4,"y":8,"w":48,"h":39,"kind":"center","end":4}]}},{"index":5,"text":"다현이가 빨강을 한 방울, 톡!\n노랑을 한 방울, 톡!\n빨강과 노랑이 서로를 쫓아\n솥 안을 빙글빙글 돌아요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강과 노랑이 솥 안으로 흘러들어요.","image":"media/witch-candy/05.webp","audio":"media/witch-candy/05.mp3","composition":{"blocks":[{"x":4,"y":3,"w":37,"h":17,"kind":"left","end":2},{"x":5,"y":21,"w":37,"h":16,"kind":"center","end":4}]}},{"index":6,"text":"뽀글뽀글, 퐁!\n\"빨강과 노랑이 만나 주황이 됐어!\"\n주황색 호박 사탕이 톡 튀어나왔어요.\n호박이 눈을 동그랗게 떠요.\n\"어라, 나랑 똑같이 생겼네!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 호박 사탕이 퐁 튀어나와요.","image":"media/witch-candy/06.webp","audio":"media/witch-candy/06.mp3","composition":{"mirror":true,"blocks":[{"x":58,"y":3,"w":38,"h":13,"kind":"sound","end":1},{"x":54,"y":17,"w":42,"h":35,"kind":"right","end":5}]}},{"index":7,"text":"\"이번엔 노랑에 파랑을 넣어 볼래.\"\n다현이가 노란 오리를 톡!\n파란 물고기를 톡!\n솥 안에서 무언가 폴짝폴짝 뛰어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노랑과 파랑이 만나 초록 거품을 만들어요.","image":"media/witch-candy/07.webp","audio":"media/witch-candy/07.mp3","composition":{"blocks":[{"x":4,"y":4,"w":43,"h":12,"kind":"call","end":1},{"x":6,"y":16,"w":39,"h":27,"kind":"left","end":4}]}},{"index":8,"text":"\"노랑과 파랑을 섞으니 초록이야!\"\n초록색 개구리 사탕이 폴짝!\n다현이가 손바닥을 쫙 폈어요.\n사탕은 어디에 앉았을까요?\n야옹! 고양이 코끝에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"초록색 개구리 사탕에 고양이가 앞발을 뻗어요.","image":"media/witch-candy/08.webp","audio":"media/witch-candy/08.mp3","composition":{"blocks":[{"x":6,"y":4,"w":45,"h":22,"kind":"left","end":2},{"x":7,"y":27,"w":42,"h":25,"kind":"center","end":5}]}},{"index":9,"text":"\"아직 안 만난 두 색이 있어.\"\n다현이가 빨간 무당벌레와\n파란 물고기를 골랐어요.\n빨강과 파랑, 이번엔 무슨 색일까요?","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레와 파란 물고기가 솥 위에서 빙글빙글.","image":"media/witch-candy/09.webp","audio":"media/witch-candy/09.mp3","composition":{"mirror":true,"blocks":[{"x":56,"y":2,"w":41,"h":23,"kind":"right","end":3},{"x":54,"y":25,"w":43,"h":14,"kind":"call","end":4}]}},{"index":10,"text":"파닥파닥, 퐁!\n\"빨강과 파랑을 섞으니 보라야!\"\n보라색 박쥐 사탕이에요.\n다현이가 오독 깨물자\n등 한가운데가 간질간질…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보라색 박쥐 사탕이 떠올라요.","image":"media/witch-candy/10.webp","audio":"media/witch-candy/10.mp3","composition":{"blocks":[{"x":4,"y":2,"w":43,"h":11,"kind":"sound","end":1},{"x":5,"y":13,"w":42,"h":22,"kind":"left","end":4},{"x":7,"y":35,"w":34,"h":8,"kind":"whisper","end":5}]}},{"index":11,"text":"박쥐 날개가 쫙!\n다현이가 달을 한 바퀴 빙 돌았어요.\n지붕 위도, 굴뚝 뒤도 살폈지만\n유령은 그림자도 안 보여요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"박쥐 날개를 단 아이가 달까지 날아가요.","image":"media/witch-candy/11.webp","audio":"media/witch-candy/11.mp3","composition":{"blocks":[{"x":7,"y":8,"w":37,"h":15,"kind":"sound","end":1},{"x":6,"y":25,"w":34,"h":34,"kind":"center","end":4}]}},{"index":12,"text":"\"잠깐! 세 가지를 다 넣어 보면?\"\n다현이가 손가락 세 개를 펴요.\n빨강, 노랑, 파랑.\n한 방울씩, 톡, 톡, 톡!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강, 노랑, 파랑 세 방울이 한꺼번에 떨어져요.","image":"media/witch-candy/12.webp","audio":"media/witch-candy/12.mp3","composition":{"blocks":[{"x":5,"y":3,"w":43,"h":19,"kind":"left","end":2},{"x":4,"y":23,"w":44,"h":13,"kind":"call","end":4}]}},{"index":13,"text":"빨강, 노랑, 파랑이 한데 섞였어요.\n솥 안이 점점 어두워지더니…\n퐁! 새까만 유령 사탕!\n\"검정이야. 정말 새까매!\"\n사탕을 입에 넣자, 사르르르…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"완전히 새까만 검정 사탕과 검정 거품이 솥에서 튀어 올라요.","image":"media/witch-candy/13.webp","audio":"media/witch-candy/13.mp3","composition":{"mirror":true,"blocks":[{"x":54,"y":3,"w":41,"h":18,"kind":"center","end":2},{"x":53,"y":21,"w":44,"h":13,"kind":"sound","end":3},{"x":57,"y":35,"w":38,"h":13,"kind":"right","end":5}]}},{"index":14,"text":"하얀 자락이 펄럭!\n\"우우우… 내가 유령이 됐어!\"\n다현이가 두 팔을 활짝 펼쳤어요.\n고양이도 호박도 꼬마 유령!\n꿀떡이도 따라 해요. \"우우우… 멍!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보름달 아래 아이와 꿀떡이가 유령 소리를 내요.","image":"media/witch-candy/14.webp","audio":"media/witch-candy/14.mp3","composition":{"blocks":[{"x":5,"y":3,"w":42,"h":17,"kind":"call","end":2},{"x":4,"y":20,"w":43,"h":18,"kind":"left","end":5}]}},{"index":15,"text":"\"기다리던 손님들이 여기 다 있네!\"\n마녀가 웃으며 숟가락을 흔들었어요.\n주황 호박, 초록 개구리, 보라 박쥐!\n솥에서 알록달록 사탕이 쏟아졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"알록달록한 사탕이 솥에서 쏟아져요.","image":"media/witch-candy/15.webp","audio":"media/witch-candy/15.mp3","composition":{"blocks":[{"x":4,"y":3,"w":46,"h":17,"kind":"left","end":2},{"x":4,"y":20,"w":36,"h":19,"kind":"center","end":4}]}},{"index":16,"text":"집으로 가는 길, 다현이가 속삭였어요.\n\"어? 검정 사탕이 하나 더 있어!\"\n손을 뻗자, 차갑고 촉촉한 게 쏙.\n\"멍!\"\n아하, 꿀떡이의 코였어요!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사탕 가게 앞에서 아이와 꿀떡이가 인사해요.","image":"media/witch-candy/16.webp","audio":"media/witch-candy/16.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":23,"kind":"left","end":3},{"x":12,"y":25,"w":23,"h":10,"kind":"sound","end":4},{"x":6,"y":35,"w":40,"h":9,"kind":"center","end":5}]}}],"duration":205380.95200000002}]</script><script>window.habitBooks=[
+<script>window.habitPrints=["habit-38","habit-39","potty-steps"];window.familyBooks=[{"id":"cloud-factory","story":"cloud-factory","pdf":true,"title":"구름 공장","cast":"은우와 꿀떡이","origin":"original","question":"아기 먹구름이 다시 망설인다면 뭐라고 말해 줄래?","pages":[{"index":1,"text":"해가 쨍쨍한 날, 은우는 꿀떡이랑 산책을 나가요.\n하늘에 구름이 둥실둥실.\n은우가 하늘을 가리켜요. \"구름!\"\n꿀떡이는 땅에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"산책길 위로 토끼 모양 구름이 떠 있어요.","image":"media/cloud-factory/01.webp","audio":"media/cloud-factory/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":52,"h":25,"kind":"left","end":2},{"x":6,"y":36,"w":36,"h":32,"kind":"center","end":4}]}},{"index":2,"text":"킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.\n냄새를 따라 쪼르르 달려가요.\n\"멍멍!\" 은우가 따라 외쳐요.\n은우도 영차, 영차 언덕을 올라요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"분홍빛 냄새를 따라 언덕을 뛰어올라요.","image":"media/cloud-factory/02.webp","audio":"media/cloud-factory/02.mp3","composition":{"mirror":true,"blocks":[{"x":16,"y":4,"w":77,"h":22,"kind":"center","end":2},{"x":58,"y":28,"w":38,"h":28,"kind":"right","end":4}]}},{"index":3,"text":"언덕 너머에 커다란 굴뚝 하나.\n굴뚝에서 하얀 김이 폴폴.\n김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.\n\"퐁!\" 은우도 따라 해요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"굴뚝에서 뭉게구름이 솟아올라요.","image":"media/cloud-factory/03.webp","audio":"media/cloud-factory/03.mp3","composition":{"blocks":[{"x":5,"y":5,"w":51,"h":20,"kind":"left","end":2},{"x":5,"y":26,"w":53,"h":15,"kind":"center","end":3},{"x":5,"y":43,"w":29,"h":23,"kind":"call","end":4}]}},{"index":4,"text":"굴뚝 아래 커다란 문.\n여기는… 어떤 공장일까요?\n꿀떡이가 문틈에 코를 쏙 밀어 넣어요.\n스르르… 문이 열려요.\n은우는 살금살금 따라 들어가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지가 파란 문틈에 코를 밀어 넣어요.","image":"media/cloud-factory/04.webp","audio":"media/cloud-factory/04.mp3","composition":{"blocks":[{"x":13,"y":5,"w":68,"h":26,"kind":"center","end":3},{"x":50,"y":34,"w":32,"h":29,"kind":"right","end":5}]}},{"index":5,"text":"기다란 벨트 위로 물방울이 똑, 똑, 똑.\n은우가 물방울에 손을 살짝 대 봐요.\n후우— 바람도 불어 줘요.\n뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!\n여기는 구름 공장이에요!","textBox":{"x":0.55,"y":0.027,"w":0.4,"h":0.282},"alt":"물방울과 바람이 구름으로 변해요.","image":"media/cloud-factory/05.webp","audio":"media/cloud-factory/05.mp3","composition":{"blocks":[{"x":35,"y":4,"w":60,"h":23,"kind":"right","end":3},{"x":33,"y":28,"w":63,"h":14,"kind":"call","end":4},{"x":54,"y":43,"w":42,"h":12,"kind":"center","end":5}]}},{"index":6,"text":"은우가 모양 틀을 꾹! 눌러요.\n퐁! 토끼 구름. 퐁! 고래 구름.\n퐁! 이번엔 강아지 구름.\n꿀떡이가 강아지 구름과 코를 맞대요.\n에취! 구름 조각이 사르르 날려요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지와 하얀 강아지 구름이 코를 맞대요.","image":"media/cloud-factory/06.webp","audio":"media/cloud-factory/06.mp3","composition":{"blocks":[{"x":37,"y":4,"w":58,"h":24,"kind":"center","end":3},{"x":41,"y":31,"w":55,"h":18,"kind":"left","end":5}]}},{"index":7,"text":"구석에 커다란 빨간 단추가 있어요.\n\"퐁?\" 은우가 단추를 봐요.\n은우가 꾹! 눌렀어요.\n슈웅— 강아지 구름이 굴뚝으로 올라가요.\n퐁! 하늘로 나갔어요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"까치발을 들고 커다란 빨간 단추를 눌러요.","image":"media/cloud-factory/07.webp","audio":"media/cloud-factory/07.mp3","composition":{"blocks":[{"x":32,"y":7,"w":51,"h":30,"kind":"left","end":3},{"x":30,"y":39,"w":42,"h":25,"kind":"center","end":5}]}},{"index":8,"text":"옆방은 어두컴컴한 먹구름 방.\n먹구름들이 커다란 물통에서 물을 마셔요.\n꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.\n은우는 눈이 동그래져요.\n꿀떡이는 축축한 바닥을 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"먹구름들이 빨대로 물을 마셔요.","image":"media/cloud-factory/08.webp","audio":"media/cloud-factory/08.mp3","composition":{"mirror":true,"blocks":[{"x":30,"y":5,"w":56,"h":25,"kind":"center","end":3},{"x":39,"y":31,"w":50,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"땡, 땡, 땡! 종이 울려요.\n먹구름들이 줄을 서서 밖으로 나가요.\n구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.\n\"나는 안 나갈래. 다들 비를 싫어하잖아.\"\n꿀떡이가 살금살금 다가가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"아기 먹구름이 혼자 웅크리고 있어요.","image":"media/cloud-factory/09.webp","audio":"media/cloud-factory/09.mp3","composition":{"blocks":[{"x":4,"y":5,"w":60,"h":26,"kind":"left","end":3},{"x":5,"y":34,"w":37,"h":18,"kind":"call","end":4},{"x":9,"y":53,"w":35,"h":12,"kind":"left","end":5}]}},{"index":10,"text":"은우가 아기 먹구름을 살살 쓰다듬어요.\n비 좋아! 장화 신고 첨벙첨벙!\n\"첨벙! 첨벙!\"\n꿀떡이는 아기 먹구름 볼을 할짝.\n아기 먹구름이 잠깐 머뭇거려요.\n\"정말? 내가 비를 내려도?\"","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"작은 손이 눈물 맺힌 먹구름을 감싸고 강아지가 볼을 핥아요.","image":"media/cloud-factory/10.webp","audio":"media/cloud-factory/10.mp3","composition":{"blocks":[{"x":5,"y":4,"w":50,"h":30,"kind":"left","end":3},{"x":5,"y":35,"w":33,"h":32,"kind":"center","end":5},{"x":55,"y":24,"w":42,"h":19,"kind":"call","end":6}]}},{"index":11,"text":"\"응! 첨벙첨벙!\" 은우가 폴짝 뛰어요.\n아기 먹구름이 살짝 웃어요. \"그럼 나, 갈게!\"\n슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!\n은우도 손을 흔들며 밖으로 달려 나가요.\n꿀떡이는 하늘을 보고 멍! 멍!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"아기 먹구름이 하늘로 날아올라요.","image":"media/cloud-factory/11.webp","audio":"media/cloud-factory/11.mp3","composition":{"blocks":[{"x":7,"y":4,"w":59,"h":19,"kind":"center","end":2},{"x":5,"y":25,"w":64,"h":23,"kind":"left","end":5}]}},{"index":12,"text":"하늘에서 아기 먹구름이 큰 먹구름과 쿵!\n번쩍! 우르릉 쾅!\n\"으악!\" 은우는 꿀떡이를 꼭 껴안아요.\n\"미안, 미안! 인사한 거야!\"\n꿀떡이는 꼬리를 살랑살랑 흔들어요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"번개가 번쩍이자 아이가 꿀떡이 옆에 웅크려요.","image":"media/cloud-factory/12.webp","audio":"media/cloud-factory/12.mp3","composition":{"blocks":[{"x":4,"y":5,"w":43,"h":12,"kind":"left","end":1},{"x":4,"y":18,"w":38,"h":16,"kind":"sound","end":2},{"x":4,"y":35,"w":36,"h":37,"kind":"left","end":5}]}},{"index":13,"text":"톡.\n토독.\n토도독.\n비가 내려요!\n은우는 꿀떡이랑 물웅덩이에서 첨벙첨벙!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"물웅덩이에 뛰어드니 푸른 물방울이 사방으로 튀어요.","image":"media/cloud-factory/13.webp","audio":"media/cloud-factory/13.mp3","composition":{"blocks":[{"x":6,"y":4,"w":32,"h":65,"kind":"rain","end":3},{"x":39,"y":14,"w":37,"h":18,"kind":"sound","end":4},{"x":33,"y":33,"w":46,"h":17,"kind":"center","end":5}]}},{"index":14,"text":"비 맞은 땅에서 새싹이 쑥!\n꽃이 활짝!\n딸기가 빨갛게!\n꿀떡이는 딸기 냄새를 킁킁.\n아기 먹구름이 내려다봐요. \"어? 다들 웃고 있네!\"","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"꽃과 딸기가 가득한 들판을 보며 아기 먹구름이 웃어요.","image":"media/cloud-factory/14.webp","audio":"media/cloud-factory/14.mp3","composition":{"blocks":[{"x":29,"y":6,"w":30,"h":39,"kind":"call","end":3},{"x":57,"y":25,"w":39,"h":33,"kind":"right","end":5}]}},{"index":15,"text":"하늘에 커다란 무지개! \"우와!\"\n비를 다 내린 아기 먹구름은 하얗게 변했어요.\n다음에 우르릉 하면, 은우도 인사할 거예요.\n\"안녕!\" 은우가 손을 흔들어요.\n하얀 아기 구름이 방긋 웃어요. 퐁!\n꿀떡이는 젖은 흙에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"하얀 아기 구름 곁에 무지개가 떴어요.","image":"media/cloud-factory/15.webp","audio":"media/cloud-factory/15.mp3","composition":{"blocks":[{"x":5,"y":4,"w":58,"h":28,"kind":"center","end":3},{"x":5,"y":33,"w":34,"h":30,"kind":"left","end":6}]}},{"index":16,"text":"은우는 꿀떡이랑 왔던 길로 집에 가요.\n멀리 굴뚝에서 작은 구름이 퐁! 퐁!\n은우가 뒤를 돌아보며 손을 흔들어요. \"퐁!\"\n꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"노을 속 무지개 아래 강아지 구름이 떠 있고 은우가 인사해요.","image":"media/cloud-factory/16.webp","audio":"media/cloud-factory/16.mp3","composition":{"mirror":true,"blocks":[{"x":53,"y":6,"w":43,"h":42,"kind":"center","end":4}]}}],"duration":240594.37600000002},{"id":"red-car","story":"red-car","pdf":true,"title":"나의 빨간 자동차","cast":"이현이와 꿀떡이","origin":"original","question":"빨간 자동차가 잠든 뒤에 어디로 달려가는 꿈을 꿀까?","pages":[{"index":1,"text":"아침에도 부릉, 저녁에도 부릉.\n이현이는 빨간 자동차와 꼭 붙어 지내요.\n\"넌 여기서 자. 손바닥 차고야.\"\n손가락 다섯 개가 스르르 닫혀요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이방의 빨간 자동차와 비어 있는 차고","image":"media/red-car/01.webp","audio":"media/red-car/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":53,"h":16,"kind":"call","end":1},{"x":7,"y":25,"w":49,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"풀밭에 노란 나비가 팔랑!\n\"나비야, 잠깐만!\"\n이현이가 두 손을 활짝 펴고 달려요.\n손바닥 차고에서 빨간 자동차가 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"나비를 따라가는 사이 풀밭에 남은 빨간 자동차","image":"media/red-car/02.webp","audio":"media/red-car/02.mp3","composition":{"mirror":true,"blocks":[{"x":18,"y":3,"w":65,"h":19,"kind":"center","end":2},{"x":44,"y":23,"w":51,"h":22,"kind":"right","end":4}]}},{"index":3,"text":"나비는 훨훨. 손바닥은… 텅!\n\"내 빨간 자동차 어디 갔지?\"\n꿀떡이는 풀숲을 킁킁.\n이현이는 빈손을 꼭 쥐고 훌쩍.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빈손을 보며 눈물을 닦는 아이","image":"media/red-car/03.webp","audio":"media/red-car/03.mp3","composition":{"blocks":[{"x":10,"y":4,"w":55,"h":11,"kind":"left","end":1},{"x":8,"y":16,"w":61,"h":14,"kind":"call","end":2},{"x":5,"y":31,"w":35,"h":18,"kind":"center","end":4}]}},{"index":4,"text":"풀잎 뒤에 혼자 남은 빨간 자동차.\n\"내가 이현이를 찾으러 가야지.\"\n바퀴가 조금 덜덜 떨렸어요.\n그래도 한 바퀴, 또 한 바퀴.\n끼이익, 장난감 나라 문이 열려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"블록 문을 지나는 작은 자동차","image":"media/red-car/04.webp","audio":"media/red-car/04.mp3","composition":{"blocks":[{"x":5,"y":7,"w":45,"h":55,"kind":"left","end":5}]}},{"index":5,"text":"삐뽀삐뽀! \"거기 서라!\"\n태엽 도둑들이 두 손을 번쩍!\n\"경찰차 형아, 길 좀 찾아 줄래?\n이현이에게 돌아가고 싶어.\"\n\"그럼! 같이 가자.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"경찰차 앞에서 손을 든 태엽 장난감","image":"media/red-car/05.webp","audio":"media/red-car/05.mp3","composition":{"blocks":[{"x":8,"y":5,"w":59,"h":13,"kind":"sound","end":1},{"x":6,"y":19,"w":50,"h":36,"kind":"left","end":5}]}},{"index":6,"text":"위이잉! 블록 집에 불이 났어요.\n\"소방차 이모, 우리 같이 가요!\"\n\"잠깐만, 불꽃 하나만 더!\"\n쉬이익, 치익. 마지막 불꽃도 쏙.\n\"자, 이제 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"소방차가 지붕에 물을 뿌려요","image":"media/red-car/06.webp","audio":"media/red-car/06.mp3","composition":{"blocks":[{"x":4,"y":3,"w":50,"h":12,"kind":"call","end":1},{"x":5,"y":16,"w":40,"h":33,"kind":"center","end":5}]}},{"index":7,"text":"삐용삐용! 구급차 삼촌이에요.\n\"삼촌도 이현이에게 같이 가요!\"\n\"마지막 친구까지 데려다주고!\"\n토끼 인형이 병원 문을 통과하자,\n\"됐다! 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구급차에서 내려 병원에 들어가는 인형들","image":"media/red-car/07.webp","audio":"media/red-car/07.mp3","composition":{"mirror":true,"blocks":[{"x":44,"y":5,"w":51,"h":50,"kind":"right","end":5}]}},{"index":8,"text":"삐뽀삐뽀. 위이잉. 삐용삐용.\n\"어라, 한 소리가 모자라는데?\"\n빨간 자동차가 숨을 한껏 들이쉬고\n\"부르르르릉!\"\n네 친구가 나란히 달려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 대의 자동차가 나란히 달려요","image":"media/red-car/08.webp","audio":"media/red-car/08.mp3","composition":{"blocks":[{"x":7,"y":2,"w":72,"h":12,"kind":"call","end":1},{"x":4,"y":15,"w":44,"h":22,"kind":"left","end":3},{"x":49,"y":13,"w":35,"h":15,"kind":"sound","end":4},{"x":47,"y":28,"w":38,"h":10,"kind":"center","end":5}]}},{"index":9,"text":"그런데 언덕길에서…\n부르르, 부르, 부…\n툭.\n\"조금만 더 가면 되는데.\"\n아무리 애를 써도 바퀴가 안 굴러요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕 비탈에서 멈춘 빨간 자동차","image":"media/red-car/09.webp","audio":"media/red-car/09.mp3","composition":{"blocks":[{"x":5,"y":7,"w":42,"h":16,"kind":"left","end":1},{"x":9,"y":23,"w":37,"h":23,"kind":"fade","end":3},{"x":4,"y":47,"w":45,"h":21,"kind":"left","end":5}]}},{"index":10,"text":"언덕 너머에서 덜컹, 덜컹.\n주황색 견인차가 내려와요.\n\"어디까지 가니?\"\n\"세상에서 제일 작은 차고까지요.\"\n\"그게 어딘데?\" \"따뜻한 손바닥이요.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 견인차가 마중 나와요","image":"media/red-car/10.webp","audio":"media/red-car/10.mp3","composition":{"blocks":[{"x":12,"y":4,"w":54,"h":20,"kind":"center","end":2},{"x":6,"y":25,"w":46,"h":36,"kind":"left","end":5}]}},{"index":11,"text":"빨간 자동차가 잠깐 망설여요.\n\"저기… 나 좀 끌어 줄래요?\"\n견인차가 고리를 찰칵!\n\"그럼! 같이 가자.\"\n\"뒤에서 우리도 밀어 줄게!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 차를 잇는 작은 고리","image":"media/red-car/11.webp","audio":"media/red-car/11.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":4,"w":59,"h":22,"kind":"center","end":2},{"x":56,"y":27,"w":39,"h":23,"kind":"right","end":5}]}},{"index":12,"text":"맨 앞엔 견인차, 바로 뒤엔 빨간 자동차.\n그 뒤로 친구들이 줄줄이.\n꼭 기다란 기차 같아요.\n덜컹덜컹, 삐뽀삐뽀!\n놀이터까지 소리가 닿았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"다리 위를 줄지어 달리는 다섯 친구","image":"media/red-car/12.webp","audio":"media/red-car/12.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":24,"kind":"left","end":3},{"x":7,"y":26,"w":37,"h":11,"kind":"call","end":4},{"x":5,"y":37,"w":35,"h":8,"kind":"center","end":5}]}},{"index":13,"text":"꿀떡이의 귀가 쫑긋.\n이현이도 귀에 손을 대요.\n삐뽀삐뽀, 위이잉, 삐용삐용.\n그 사이로 아주 작은 소리 하나.\n\"부릉!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이터로 돌아오는 자동차가 보여요","image":"media/red-car/13.webp","audio":"media/red-car/13.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":3,"w":58,"h":17,"kind":"center","end":2},{"x":46,"y":20,"w":49,"h":19,"kind":"right","end":4},{"x":58,"y":40,"w":28,"h":13,"kind":"sound","end":5}]}},{"index":14,"text":"\"내 빨간 자동차다!\"\n이현이가 두 팔을 활짝 벌려요.\n\"너, 날 찾으러 온 거야?\"\n빨간 자동차가 대답해요. \"부릉!\"\n뒤에서 네 친구도 다 같이, 빵빵!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 팔을 벌려 맞아 주는 아이","image":"media/red-car/14.webp","audio":"media/red-car/14.mp3","composition":{"blocks":[{"x":10,"y":3,"w":53,"h":13,"kind":"call","end":1},{"x":5,"y":17,"w":45,"h":38,"kind":"left","end":5}]}},{"index":15,"text":"집에 오니 빈 차고가 네 칸.\n한 칸에 하나씩, 쏙쏙쏙쏙.\n\"그럼 빨간 자동차는 어디서 자지?\"\n꿀떡이가 이현이의 손을 코로 콕.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 칸 차고에 불이 반짝여요","image":"media/red-car/15.webp","audio":"media/red-car/15.mp3","composition":{"blocks":[{"x":6,"y":5,"w":52,"h":42,"kind":"center","end":4}]}},{"index":16,"text":"\"여기, 손바닥 차고!\"\n이현이가 이불 속에서 손을 꼭 오므려요.\n\"잘 자. 내일도 같이 가자.\"\n손바닥 안에서 아주 작게,\n부릉.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 손으로 빨간 자동차를 감싸 안고 있어요","image":"media/red-car/16.webp","audio":"media/red-car/16.mp3","composition":{"blocks":[{"x":5,"y":4,"w":45,"h":34,"kind":"left","end":3},{"x":7,"y":39,"w":38,"h":11,"kind":"center","end":4},{"x":17,"y":51,"w":21,"h":15,"kind":"whisper","end":5}]}}],"duration":208881.406},{"id":"unicorn","story":"unicorn","pdf":true,"title":"유니콘을 찾아서","cast":"다현이와 꿀떡이","origin":"original","question":"네가 찾은 작은 발자국은 어디로 이어졌을까?","pages":[{"index":1,"text":"\"진짜 유니콘을 한 번만 만나 봤으면!\"\n다현이가 언덕 위에서 하늘을 봐요.\n발밑으로 빨간 꽃 한 송이가 팔랑.\n\"너도 같이 가자.\" 바구니에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕길에 빨간 꽃과 소풍 바구니가 있어요","image":"media/unicorn/01.webp","audio":"media/unicorn/01.mp3","composition":{"blocks":[{"x":6,"y":5,"w":57,"h":16,"kind":"call","end":1},{"x":9,"y":22,"w":46,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"언덕 끝에 구름이 한 층, 또 한 층.\n꿀떡이가 앞발로 톡.\n구름이 통! 발을 밀어 올려요.\n\"나도!\" 다현이가 발을 디디자 통통!\n구름 나라로 가는 길이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름이 계단처럼 이어져요","image":"media/unicorn/02.webp","audio":"media/unicorn/02.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":3,"w":53,"h":22,"kind":"right","end":3},{"x":53,"y":25,"w":44,"h":14,"kind":"call","end":4},{"x":70,"y":41,"w":26,"h":20,"kind":"center","end":5}]}},{"index":3,"text":"어디선가 훌쩍훌쩍.\n작은 구름 섬에 어린 양이 혼자예요.\n\"집에 가야 하는데… 너무 높아.\"\n양의 발끝이 꼼지락거려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름 위에서 울고 있는 양","image":"media/unicorn/03.webp","audio":"media/unicorn/03.mp3","composition":{"blocks":[{"x":7,"y":6,"w":45,"h":20,"kind":"left","end":2},{"x":8,"y":28,"w":43,"h":17,"kind":"call","end":3},{"x":4,"y":48,"w":29,"h":15,"kind":"center","end":4}]}},{"index":4,"text":"다현이가 두 팔을 활짝 벌려요.\n\"괜찮아. 내가 받아 줄게!\"\n양이 눈을 꼭 감고, 폴짝!\n미끄르르르… 폭!\n구름보다 더 폭신한 게 안겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"양이 아이 품으로 미끄러져 와요","image":"media/unicorn/04.webp","audio":"media/unicorn/04.mp3","composition":{"blocks":[{"x":10,"y":5,"w":53,"h":28,"kind":"center","end":3},{"x":17,"y":34,"w":37,"h":16,"kind":"sound","end":4},{"x":5,"y":52,"w":32,"h":16,"kind":"left","end":5}]}},{"index":5,"text":"양은 폴짝, 꿀떡이는 통통!\n\"저기 빨간 지붕! 우리 집이야!\"\n양이 돌아보며 인사해요. \"고마워!\"\n양이 지나간 구름 위에\n발자국이 한 줄 더 생겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 지붕을 보고 달려가는 양","image":"media/unicorn/05.webp","audio":"media/unicorn/05.mp3","composition":{"blocks":[{"x":5,"y":4,"w":52,"h":25,"kind":"left","end":3},{"x":7,"y":31,"w":48,"h":18,"kind":"center","end":5}]}},{"index":6,"text":"어느새 밤. 별빛 숲이에요.\n반짝이는 나뭇가지 아래서\n뿔이 쏙.\n\"혹시…?\"\n\"아야!\" 작은 사슴이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"별빛 숲에 작은 사슴이 앉아 있어요","image":"media/unicorn/06.webp","audio":"media/unicorn/06.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":6,"w":58,"h":21,"kind":"right","end":2},{"x":49,"y":27,"w":35,"h":18,"kind":"call","end":4},{"x":69,"y":46,"w":28,"h":20,"kind":"center","end":5}]}},{"index":7,"text":"앞발에 가시가 박혀 있어요.\n다현이가 사슴 옆에 무릎을 꿇어요.\n\"아프면 잠깐 멈출게.\"\n살살, 하나씩. 쏙, 쏙, 쏙!\n\"어? 이제 안 아파!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"가시 박힌 앞발을 향해 손을 내밀어요","image":"media/unicorn/07.webp","audio":"media/unicorn/07.mp3","composition":{"blocks":[{"x":5,"y":6,"w":50,"h":22,"kind":"left","end":2},{"x":14,"y":30,"w":42,"h":14,"kind":"call","end":3},{"x":4,"y":46,"w":36,"h":23,"kind":"left","end":5}]}},{"index":8,"text":"사슴이 두 뿔을 까딱, 인사해요.\n\"넌 유니콘이 아니구나.\"\n다현이도 손을 흔들어요.\n그런데 사슴이 떠난 뒤에도\n한동안 사박사박 소리가 났어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 뿔을 쫑긋 세우고 뛰는 사슴","image":"media/unicorn/08.webp","audio":"media/unicorn/08.mp3","composition":{"blocks":[{"x":5,"y":4,"w":48,"h":25,"kind":"left","end":3},{"x":6,"y":29,"w":41,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"아침 햇살에 폭포가 쏴아아.\n무지개 밑에 말 한 마리!\n그런데 어디서 꼬르륵?\n말의 눈길이 자꾸만\n다현이의 간식 바구니로 가요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"무지개 아래의 갈색 말","image":"media/unicorn/09.webp","audio":"media/unicorn/09.mp3","composition":{"blocks":[{"x":6,"y":3,"w":49,"h":19,"kind":"center","end":2},{"x":7,"y":23,"w":42,"h":22,"kind":"left","end":5}]}},{"index":10,"text":"\"우리 반씩 먹을까?\"\n빨간 사과를 반으로 똑.\n말이 아삭. 다현이도 아삭.\n말이 고개를 숙이자 이마가 보여요.\n매끈매끈. 뿔이 없어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사과를 반으로 나누어 먹어요","image":"media/unicorn/10.webp","audio":"media/unicorn/10.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":5,"w":52,"h":14,"kind":"call","end":1},{"x":50,"y":20,"w":45,"h":33,"kind":"right","end":5}]}},{"index":11,"text":"\"고마워, 정말 맛있었어!\"\n말이 다그닥다그닥 멀어져요.\n\"너도 유니콘은 아니었네.\"\n다현이의 바구니엔 이제\n빨간 꽃 한 송이만 남았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사라지는 말을 따라 손을 흔들어요","image":"media/unicorn/11.webp","audio":"media/unicorn/11.mp3","composition":{"blocks":[{"x":4,"y":3,"w":45,"h":12,"kind":"call","end":1},{"x":4,"y":16,"w":46,"h":33,"kind":"left","end":5}]}},{"index":12,"text":"길에는 아무도 없어요.\n바람만 휘이잉.\n\"진짜 유니콘은… 없나 봐.\"\n터벅, 터벅. 바구니도 축.\n꿀떡이가 말없이 옆을 걸어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노을 속에 축 늘어진 바구니","image":"media/unicorn/12.webp","audio":"media/unicorn/12.mp3","composition":{"blocks":[{"x":8,"y":8,"w":42,"h":20,"kind":"left","end":2},{"x":6,"y":30,"w":52,"h":12,"kind":"whisper","end":3},{"x":4,"y":44,"w":35,"h":20,"kind":"left","end":5}]}},{"index":13,"text":"어라? 달빛 아래 발자국 한 줄.\n사박, 사박. 다현이가 멈춰요.\n뒤에서도… 딱.\n꿀떡이의 귀가 쫑긋!\n\"구름 위에서도 네 발자국이었니?\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 작은 발자국","image":"media/unicorn/13.webp","audio":"media/unicorn/13.mp3","composition":{"mirror":true,"blocks":[{"x":40,"y":5,"w":55,"h":34,"kind":"center","end":4},{"x":57,"y":41,"w":39,"h":16,"kind":"right","end":5}]}},{"index":14,"text":"돌아보니, 달빛 속에 금빛 뿔 하나.\n\"유니콘! 언제부터 따라왔어?\"\n\"네가 양을 받아 줬을 때부터.\n사슴의 가시를 빼 줄 때도,\n사과를 나눠 먹을 때도 같이 걸었지.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"금빛 뿔을 가진 하얀 유니콘","image":"media/unicorn/14.webp","audio":"media/unicorn/14.mp3","composition":{"blocks":[{"x":6,"y":6,"w":45,"h":21,"kind":"center","end":2},{"x":8,"y":29,"w":39,"h":31,"kind":"left","end":5}]}},{"index":15,"text":"유니콘과 밤새 나란히 걸었어요.\n아침이 되자 우리 집 언덕이에요.\n다현이가 갈기에 빨간 꽃을 꽂아 줘요.\n\"너도 같이 가자고 했거든.\n이 꽃한테, 맨 처음에.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"갈기에 빨간 꽃을 단 유니콘과 손을 벌린 아이","image":"media/unicorn/15.webp","audio":"media/unicorn/15.mp3","composition":{"blocks":[{"x":7,"y":4,"w":51,"h":28,"kind":"left","end":3},{"x":6,"y":33,"w":38,"h":26,"kind":"call","end":5}]}},{"index":16,"text":"그날 밤, 창밖에서 사박, 사박.\n다현이가 작은 목소리로 물어요.\n\"내일도 같이 걸을까?\"\n대답하듯 뿔 끝에서 반짝.\n별 하나가 켜졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"창밖에서 뿔 끝이 별처럼 반짝여요","image":"media/unicorn/16.webp","audio":"media/unicorn/16.mp3","composition":{"blocks":[{"x":4,"y":4,"w":48,"h":20,"kind":"center","end":2},{"x":5,"y":24,"w":42,"h":15,"kind":"whisper","end":3},{"x":5,"y":40,"w":32,"h":19,"kind":"center","end":5}]}}],"duration":211611.791},{"id":"witch-candy","story":"witch-candy","pdf":true,"title":"사탕 마녀의 핼러윈","cast":"다현이와 꿀떡이","origin":"original","question":"너는 무슨 색 사탕을 만들고 싶어?","pages":[{"index":1,"text":"핼러윈 밤, 초대장이 팔랑!\n꿀떡이가 코끝으로 톡 밀었어요.\n다현이가 소리 내어 읽어요.\n\"오늘 밤, 유령 잔치에 초대합니다!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 사탕 가게에 주황 초대장이 날아와요.","image":"media/witch-candy/01.webp","audio":"media/witch-candy/01.mp3","composition":{"blocks":[{"x":4,"y":3,"w":38,"h":26,"kind":"left","end":3},{"x":5,"y":30,"w":51,"h":12,"kind":"call","end":4}]}},{"index":2,"text":"똑똑! 사탕 가게 문이 열렸어요.\n마녀도 있고, 호박도 있는데…\n\"유령은 어디 있어요?\"\n마녀가 어깨를 으쓱했어요.\n\"아직 하나도 안 왔지 뭐니.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"문을 열고 마녀와 호박이 기다려요.","image":"media/witch-candy/02.webp","audio":"media/witch-candy/02.mp3","composition":{"mirror":true,"blocks":[{"x":45,"y":5,"w":50,"h":49,"kind":"right","end":5}]}},{"index":3,"text":"마녀가 솥을 휘휘 저었어요.\n\"유령 사탕을 만들면 올 텐데…\n무슨 색이었더라?\"\n\"우리도 만들어 볼래요!\"\n다현이가 소매를 걷었어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"마녀가 파란 솥의 거품을 가리켜요.","image":"media/witch-candy/03.webp","audio":"media/witch-candy/03.mp3","composition":{"blocks":[{"x":5,"y":2,"w":50,"h":22,"kind":"left","end":3},{"x":4,"y":24,"w":48,"h":11,"kind":"call","end":4},{"x":5,"y":35,"w":33,"h":8,"kind":"center","end":5}]}},{"index":4,"text":"선반에 색깔 병 세 개가 나란히.\n빨간 무당벌레, 노란 오리, 파란 물고기!\n\"두 색이 만나면 어떻게 돼요?\"\n고양이가 꼬리로 병을 톡, 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레, 노란 오리, 파란 물고기가 나란히 있어요.","image":"media/witch-candy/04.webp","audio":"media/witch-candy/04.mp3","composition":{"blocks":[{"x":4,"y":8,"w":48,"h":39,"kind":"center","end":4}]}},{"index":5,"text":"다현이가 빨강을 한 방울, 톡!\n노랑을 한 방울, 톡!\n빨강과 노랑이 서로를 쫓아\n솥 안을 빙글빙글 돌아요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강과 노랑이 솥 안으로 흘러들어요.","image":"media/witch-candy/05.webp","audio":"media/witch-candy/05.mp3","composition":{"blocks":[{"x":4,"y":3,"w":37,"h":17,"kind":"left","end":2},{"x":5,"y":21,"w":37,"h":16,"kind":"center","end":4}]}},{"index":6,"text":"뽀글뽀글, 퐁!\n\"빨강과 노랑이 만나 주황이 됐어!\"\n주황색 호박 사탕이 톡 튀어나왔어요.\n호박이 눈을 동그랗게 떠요.\n\"어라, 나랑 똑같이 생겼네!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 호박 사탕이 퐁 튀어나와요.","image":"media/witch-candy/06.webp","audio":"media/witch-candy/06.mp3","composition":{"mirror":true,"blocks":[{"x":58,"y":3,"w":38,"h":13,"kind":"sound","end":1},{"x":54,"y":17,"w":42,"h":35,"kind":"right","end":5}]}},{"index":7,"text":"\"이번엔 노랑에 파랑을 넣어 볼래.\"\n다현이가 노란 오리를 톡!\n파란 물고기를 톡!\n솥 안에서 무언가 폴짝폴짝 뛰어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노랑과 파랑이 만나 초록 거품을 만들어요.","image":"media/witch-candy/07.webp","audio":"media/witch-candy/07.mp3","composition":{"blocks":[{"x":4,"y":4,"w":43,"h":12,"kind":"call","end":1},{"x":6,"y":16,"w":39,"h":27,"kind":"left","end":4}]}},{"index":8,"text":"\"노랑과 파랑을 섞으니 초록이야!\"\n초록색 개구리 사탕이 폴짝!\n다현이가 손바닥을 쫙 폈어요.\n사탕은 어디에 앉았을까요?\n야옹! 고양이 코끝에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"초록색 개구리 사탕에 고양이가 앞발을 뻗어요.","image":"media/witch-candy/08.webp","audio":"media/witch-candy/08.mp3","composition":{"blocks":[{"x":6,"y":4,"w":45,"h":22,"kind":"left","end":2},{"x":7,"y":27,"w":42,"h":25,"kind":"center","end":5}]}},{"index":9,"text":"\"아직 안 만난 두 색이 있어.\"\n다현이가 빨간 무당벌레와\n파란 물고기를 골랐어요.\n빨강과 파랑, 이번엔 무슨 색일까요?","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레와 파란 물고기가 솥 위에서 빙글빙글.","image":"media/witch-candy/09.webp","audio":"media/witch-candy/09.mp3","composition":{"mirror":true,"blocks":[{"x":56,"y":2,"w":41,"h":23,"kind":"right","end":3},{"x":54,"y":25,"w":43,"h":14,"kind":"call","end":4}]}},{"index":10,"text":"파닥파닥, 퐁!\n\"빨강과 파랑을 섞으니 보라야!\"\n보라색 박쥐 사탕이에요.\n다현이가 오독 깨물자\n등 한가운데가 간질간질…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보라색 박쥐 사탕이 떠올라요.","image":"media/witch-candy/10.webp","audio":"media/witch-candy/10.mp3","composition":{"blocks":[{"x":4,"y":2,"w":43,"h":11,"kind":"sound","end":1},{"x":5,"y":13,"w":42,"h":22,"kind":"left","end":4},{"x":7,"y":35,"w":34,"h":8,"kind":"whisper","end":5}]}},{"index":11,"text":"박쥐 날개가 쫙!\n다현이가 달을 한 바퀴 빙 돌았어요.\n지붕 위도, 굴뚝 뒤도 살폈지만\n유령은 그림자도 안 보여요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"박쥐 날개를 단 아이가 달까지 날아가요.","image":"media/witch-candy/11.webp","audio":"media/witch-candy/11.mp3","composition":{"blocks":[{"x":7,"y":8,"w":37,"h":15,"kind":"sound","end":1},{"x":6,"y":25,"w":34,"h":34,"kind":"center","end":4}]}},{"index":12,"text":"\"잠깐! 세 가지를 다 넣어 보면?\"\n다현이가 손가락 세 개를 펴요.\n빨강, 노랑, 파랑.\n한 방울씩, 톡, 톡, 톡!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강, 노랑, 파랑 세 방울이 한꺼번에 떨어져요.","image":"media/witch-candy/12.webp","audio":"media/witch-candy/12.mp3","composition":{"blocks":[{"x":5,"y":3,"w":43,"h":19,"kind":"left","end":2},{"x":4,"y":23,"w":44,"h":13,"kind":"call","end":4}]}},{"index":13,"text":"빨강, 노랑, 파랑이 한데 섞였어요.\n솥 안이 점점 어두워지더니…\n퐁! 새까만 유령 사탕!\n\"검정이야. 정말 새까매!\"\n사탕을 입에 넣자, 사르르르…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"완전히 새까만 검정 사탕과 검정 거품이 솥에서 튀어 올라요.","image":"media/witch-candy/13.webp","audio":"media/witch-candy/13.mp3","composition":{"mirror":true,"blocks":[{"x":54,"y":3,"w":41,"h":18,"kind":"center","end":2},{"x":53,"y":21,"w":44,"h":13,"kind":"sound","end":3},{"x":57,"y":35,"w":38,"h":13,"kind":"right","end":5}]}},{"index":14,"text":"하얀 자락이 펄럭!\n\"우우우… 내가 유령이 됐어!\"\n다현이가 두 팔을 활짝 펼쳤어요.\n고양이도 호박도 꼬마 유령!\n꿀떡이도 따라 해요. \"우우우… 멍!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보름달 아래 아이와 꿀떡이가 유령 소리를 내요.","image":"media/witch-candy/14.webp","audio":"media/witch-candy/14.mp3","composition":{"blocks":[{"x":5,"y":3,"w":42,"h":17,"kind":"call","end":2},{"x":4,"y":20,"w":43,"h":18,"kind":"left","end":5}]}},{"index":15,"text":"\"기다리던 손님들이 여기 다 있네!\"\n마녀가 웃으며 숟가락을 흔들었어요.\n주황 호박, 초록 개구리, 보라 박쥐!\n솥에서 알록달록 사탕이 쏟아졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"알록달록한 사탕이 솥에서 쏟아져요.","image":"media/witch-candy/15.webp","audio":"media/witch-candy/15.mp3","composition":{"blocks":[{"x":4,"y":3,"w":46,"h":17,"kind":"left","end":2},{"x":4,"y":20,"w":36,"h":19,"kind":"center","end":4}]}},{"index":16,"text":"집으로 가는 길, 다현이가 속삭였어요.\n\"어? 검정 사탕이 하나 더 있어!\"\n손을 뻗자, 차갑고 촉촉한 게 쏙.\n\"멍!\"\n아하, 꿀떡이의 코였어요!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사탕 가게 앞에서 아이와 꿀떡이가 인사해요.","image":"media/witch-candy/16.webp","audio":"media/witch-candy/16.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":23,"kind":"left","end":3},{"x":12,"y":25,"w":23,"h":10,"kind":"sound","end":4},{"x":6,"y":35,"w":40,"h":9,"kind":"center","end":5}]}}],"duration":205380.95200000002}]</script><script>window.habitBooks=[
  {
   "id": "habit-01",
   "origin": "habit",
@@ -1060,40 +1070,40 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "학교 가는 길엔 동생한테 살짝 알려 줘요. “우리 반엔 말이야, 내가 좋아하는 시간이 있어.”",
+    "text": "엄마랑 유치원 가는 길에 동생이 물었어요. “누나는 무슨 시간이 제일 좋아?”",
     "ref": "11.jpg",
     "image": "habits/01-10.webp",
     "audio": "habits/01-10.mp3",
     "en": {
-     "text": "On the way to school, I tell my brother a secret. “There’s one part of the school day I love best.”",
+     "text": "On our way to preschool with Mom, my brother asks, “What’s your favorite time of day?”",
      "audio": "habits/01-10-en.mp3"
     }
    },
    {
-    "text": "“누가 읽어 볼까?” 선생님이 묻자마자 내가 손을 번쩍! 책 읽는 시간이냐고요?",
+    "text": "“멍멍! 이건 누구 소리게?” 내가 그림책을 쫙 펼쳤어요. “알겠다! 그림책 보는 시간!”",
     "ref": "12.jpg",
     "image": "habits/01-11.webp",
     "audio": "habits/01-11.mp3",
     "en": {
-     "text": "“Who wants to read?” My hand shoots up. Do you think it’s reading time?",
+     "text": "“Woof! Guess who?” I open my book wide. “I know! Story time!”",
      "audio": "habits/01-11-en.mp3"
     }
    },
    {
-    "text": "딩동댕동! 내가 제일 좋아하는 건 바로 쉬는 시간이에요. “다현아, 같이 놀자!” “나도 끼워 줘!”",
+    "text": "“땡! 바로 지금이야!” 마당에서 친구들이 불러요. “다현아, 같이 뛰자!”",
     "ref": "13.jpg",
     "image": "habits/01-12.webp",
     "audio": "habits/01-12.mp3",
-    "template": "딩동댕동! 내가 제일 좋아하는 건 바로 쉬는 시간이에요. “{부름}, 같이 놀자!” “나도 끼워 줘!”",
+    "template": "“땡! 바로 지금이야!” 마당에서 친구들이 불러요. “{부름}, 같이 뛰자!”",
     "en": {
-     "text": "Ring, ring! It’s recess! “Dahyeon, come play!” “Wait for me!”",
+     "text": "“Nope! It’s right now!” My friends call from the yard. “Dahyeon, come run with us!”",
      "audio": "habits/01-12-en.mp3",
-     "template": "Ring, ring! It’s recess! “{name}, come play!” “Wait for me!”"
+     "template": "“Nope! It’s right now!” My friends call from the yard. “{name}, come run with us!”"
     }
    }
   ],
   "coverImage": "habits/01-cover.webp",
-  "duration": 86256,
+  "duration": 84192,
   "recording": "habits/01.mp3"
  },
  {
@@ -2010,11 +2020,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "이현이가 꿀떡이와 놀려고 벌떡 일어났어요. 누나가 칫솔을 흔들었어요. “이현아, 그전에 뭐부터?” “에이, 또 이 닦기?”",
+    "text": "“꿀떡아, 놀자!” 이현이가 벌떡 일어났어요. 누나가 칫솔을 흔들어요. “그전에 뭐부터?”",
     "ref": "pdf:2",
     "image": "habits/06-1.webp",
     "audio": "habits/06-1.mp3",
-    "template": "{아이}가 꿀떡이와 놀려고 벌떡 일어났어요. 누나가 칫솔을 흔들었어요. “{부름}, 그전에 뭐부터?” “에이, 또 이 닦기?”",
+    "template": "“꿀떡아, 놀자!” {아이}가 벌떡 일어났어요. 누나가 칫솔을 흔들어요. “그전에 뭐부터?”",
     "lettering": [
      [
       5,
@@ -2026,7 +2036,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“꿀떡이는 벌써 놀잖아!”\n“꿀떡이도 저녁마다 아빠가 이를 닦아 줘. 넌 어디가 제일 닦기 힘들어?”\n“맨 뒤에 숨어 있는 어금니. 입을 이만큼 벌려야 하잖아!”",
+    "text": "“치카치카! 근데 맨 뒤에 숨은 이는 어쩌지?”\n“아까보다 더 크게 아아아!”",
     "ref": "pdf:3",
     "image": "habits/06-2.webp",
     "audio": "habits/06-2.mp3",
@@ -2042,11 +2052,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“아침 먹자!” 엄마가 불렀어요. 이번엔 이현이가 손을 번쩍 들었어요. “그전에 뭐부터?” “멍멍!” “맞아, 손 씻기!”",
+    "text": "“아침 먹자!” 엄마가 불렀어요. 이번엔 이현이가 물어요. “그전에 뭐부터?”",
     "ref": "pdf:4",
     "image": "habits/06-3.webp",
     "audio": "habits/06-3.mp3",
-    "template": "“아침 먹자!” 엄마가 불렀어요. 이번엔 {아이}가 손을 번쩍 들었어요. “그전에 뭐부터?” “멍멍!” “맞아, 손 씻기!”",
+    "template": "“아침 먹자!” 엄마가 불렀어요. 이번엔 {아이}가 물어요. “그전에 뭐부터?”",
     "lettering": [
      [
       8,
@@ -2058,7 +2068,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“어? 근데 내 손은 깨끗한데?”\n“방금 꿀떡이랑 뒹굴었잖아. 손에 뭐가 묻어도 눈에 안 보일 수 있어.”\n누나가 손가락 열 개를 꼬물꼬물 움직였어요.",
+    "text": "“손 씻기!”\n“내 손은 깨끗한데?”\n“세균은 너무 작아서 안 보여. 요렇게 숨어 있지.”",
     "ref": "pdf:5",
     "image": "habits/06-4.webp",
     "audio": "habits/06-4.mp3",
@@ -2074,7 +2084,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“잡으러 간다, 꼬물꼬물 세균 손!” “으악, 세면대로 도망가자!” 왈왈!",
+    "text": "누나 손가락이 꼬물꼬물. “잡으러 간다!”\n“으악, 세면대로 도망가자!”",
     "ref": "pdf:6",
     "image": "habits/06-5.webp",
     "audio": "habits/06-5.mp3",
@@ -2089,10 +2099,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“손바닥에 비누 거품, 손등에도 보글보글.”\n누나가 노래를 시작했어요. “손가락 사이사이, 엄지도 빙글빙글!”\n둘은 손톱 밑까지 삼십 초 넘게 문지르고 흐르는 물에 헹궜어요.",
+    "text": "“손바닥 쓱쓱, 손등도 쓱쓱. 손가락 사이로 거품이 뽀글!”\n물로 헹구니 거품이 쏙!",
     "ref": "pdf:7",
     "image": "habits/06-6.webp",
     "audio": "habits/06-6.mp3",
+    "note": "흐르는 물에 비누로 30초 이상 씻어요. 손바닥과 손등, 손가락 사이를 문질러요. 두 손을 마주 잡고 씻은 뒤 엄지와 손톱 밑도 씻고 헹궈 주세요.",
     "lettering": [
      [
       64,
@@ -2104,7 +2115,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "놀이터에 다녀오니 양말에서 모래가 사르르. 엄마가 물었어요. “이번엔 뭐부터?”\n“씻기요! 아까 그 노래 또 하자.”",
+    "text": "놀이터에 다녀오니 양말에서 모래가 사르르.\n“이번엔 뭐부터?”\n“씻기요! 또 노래하자!”",
     "ref": "pdf:8",
     "image": "habits/06-7.webp",
     "audio": "habits/06-7.mp3",
@@ -2119,7 +2130,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "욕실 문틈으로 노랫소리가 새어 나왔어요.\n“팔꿈치도 보글보글, 무릎에도 보글보글. 발가락은 몇 개일까? 하나, 둘, 셋…”\n“간지러워! 열 개 다 있어!”",
+    "text": "“팔꿈치 뽀글, 무릎도 뽀글. 발가락 사이도…”\n“히히, 간지러워!”",
     "ref": "pdf:9",
     "image": "habits/06-8.webp",
     "audio": "habits/06-8.mp3",
@@ -2134,7 +2145,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "저녁에 아빠가 그림책을 들고 왔어요. “자, 오늘은 무슨 책을 읽을까?”",
+    "text": "저녁에 아빠가 그림책을 들고 왔어요. “오늘은 무슨 책을 읽을까?”",
     "ref": "pdf:10",
     "image": "habits/06-9.webp",
     "audio": "habits/06-9.mp3",
@@ -2149,7 +2160,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“그전에 뭐부터?” 누나가 물었어요.\n“하아암, 아직도 할 게 있어?”\n그때 아빠 발밑에서 삑! 장난감이 울었어요.\n“아차, 장난감 집에 데려다주기!”\n블록은 상자에, 자동차는 차고에. 마지막으로 둘은 욕실로 달려갔어요.",
+    "text": "“그전에 뭐부터?”\n삑! 아빠 발밑에서 자동차가 울어요.\n“아차, 자동차부터 재워 줘야지!”",
     "ref": "pdf:11",
     "image": "habits/06-10.webp",
     "audio": "habits/06-10.mp3",
@@ -2172,10 +2183,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/06-11.mp3"
    },
    {
-    "text": "“치카치카, 앞니야. 꼭꼭 숨은 어금니야!”\n아빠가 문밖에서 따라 불렀어요. “아하, 이게 너희 비밀이구나.”\n“아빠, 맨 뒤에 있는 이도 잘 닦였나 봐 주세요!”",
+    "text": "“치카치카, 앞니야. 꼭꼭 숨은 어금니야!”\n“아빠, 맨 뒤는 도와주세요. 아아아!”",
     "ref": "pdf:13",
     "image": "habits/06-12.webp",
     "audio": "habits/06-12.mp3",
+    "note": "아이가 먼저 닦아 본 뒤 어른이 마무리해 주세요. 노래에 맞춰 앞니와 어금니를 번갈아 가리켜 봐요.",
     "lettering": [
      [
       11,
@@ -2188,7 +2200,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“치카치카, 앞니야. 꼭꼭 숨은 어금니야. 안쪽 바깥쪽, 씹는 데까지! 내일 아침 또 만나자.”\n“멍!” 꿀떡이도 한 소절 보탰어요.",
+    "text": "“안쪽도 쓱쓱, 바깥쪽도 쓱쓱. 씹는 데도 쓱쓱!”\n“멍!” 꿀떡이도 따라 불러요.",
     "ref": "pdf:14",
     "image": "habits/06-13.webp",
     "audio": "habits/06-13.mp3",
@@ -2205,7 +2217,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/06-cover.webp",
-  "duration": 147936,
+  "duration": 92376,
   "recording": "habits/06.mp3"
  },
  {
@@ -2223,7 +2235,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}의 깨끗한 하루",
   "category": "청결",
   "topic": "위생과 예방",
-  "question": "손 씻을 때 자꾸 빼먹는 데가 어디야?",
+  "question": "손가락을 쫙 펴 봐. 거품이 어디 숨었을까?",
   "source": {
    "title": "Hygiene Helps",
    "url": "https://freekidsbooks.org/wp-content/uploads/2022/05/hygiene-helps-FKB.pdf",
@@ -2233,11 +2245,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "오늘 이현이는 탐정이에요. 잡아야 할 건 눈에 보이지도 않는 작은 세균! 대체 어디에 숨어 있을까요?",
+    "text": "오늘은 이현이가 탐정이에요. “눈에 안 보이는 세균, 어디 숨었을까?”",
     "ref": "pdf:2",
     "image": "habits/07-1.webp",
     "audio": "habits/07-1.mp3",
-    "template": "오늘 {아이}는 탐정이에요. 잡아야 할 건 눈에 보이지도 않는 작은 세균! 대체 어디에 숨어 있을까요?",
+    "template": "오늘은 {아이}가 탐정이에요. “눈에 안 보이는 세균, 어디 숨었을까?”",
     "lettering": [
      [
       7,
@@ -2249,7 +2261,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 0.7064343163538874
    },
    {
-    "text": "엘리베이터 단추를 꾹, 현관 손잡이를 덜컥. “아하! 여러 사람이 만지는 곳에 내 손도 닿았네.”",
+    "text": "엘리베이터 단추를 꾹. 문고리를 덜컥. “여기에도 손이 닿네!”",
     "ref": "pdf:3",
     "image": "habits/07-2.webp",
     "audio": "habits/07-2.mp3",
@@ -2279,10 +2291,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 0.7064343163538874
    },
    {
-    "text": "흐르는 물에 비누로 삼십 초 이상! 손바닥, 손등, 손가락 사이, 두 손을 마주 잡고 쓱쓱. 엄지랑 손톱 밑도 꼼꼼히 씻어요.",
+    "text": "비누 거품이 보글보글. 손바닥 쓱쓱, 엄지도 빙글빙글! “손톱 밑도 찾아봐야지.”",
     "ref": "pdf:5",
     "image": "habits/07-4.webp",
     "audio": "habits/07-4.mp3",
+    "note": "흐르는 물에 비누로 30초 이상 씻어요. 손바닥과 손등, 손가락 사이를 문질러요. 두 손을 마주 잡고 씻은 뒤 엄지와 손톱 밑도 씻고 헹궈 주세요.",
     "lettering": [
      [
       7,
@@ -2294,7 +2307,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 0.7075788061703555
    },
    {
-    "text": "거울 앞에서 입을 아 하고 벌려요. “찾았다, 어금니에 붙은 김!” 칫솔로 안쪽과 바깥쪽, 씹는 곳까지 닦아요.",
+    "text": "입을 아! “찾았다, 어금니에 붙은 김!” 칫솔이 구석구석 쓱쓱.",
     "ref": "pdf:6",
     "image": "habits/07-5.webp",
     "audio": "habits/07-5.mp3",
@@ -2354,7 +2367,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 0.7064343163538874
    },
    {
-    "text": "“에, 에, 에취!” 옷소매로 코와 입을 가려요. 코를 푼 휴지는 휴지통에 쏙. 손도 다시 씻어요.",
+    "text": "“에취!” 옷소매로 코와 입을 가려요. 쓴 휴지는 휴지통에 쏙. 손도 씻어요.",
     "ref": "pdf:10",
     "image": "habits/07-9.webp",
     "audio": "habits/07-9.mp3",
@@ -2446,7 +2459,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/07-cover.webp",
-  "duration": 114816,
+  "duration": 100584,
   "recording": "habits/07.mp3"
  },
  {
@@ -2489,7 +2502,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "그런데 운동장에 바람이 휘이잉! 휴지가 홀라당 날아갔어요.",
+    "text": "농장에 놀러 간 날, 바람이 휘이잉! 휴지가 휙 날아갔어요.",
     "ref": "02.jpg",
     "image": "habits/08-2.webp",
     "audio": "habits/08-2.mp3",
@@ -2519,7 +2532,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "학교 옆 농장 염소가 고개를 푸르르. “메에, 내 간식 아니야!”",
+    "text": "염소가 고개를 푸르르. “메에, 내 간식 아니야!”",
     "ref": "04.jpg",
     "image": "habits/08-4.webp",
     "audio": "habits/08-4.mp3",
@@ -2646,7 +2659,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/08-cover.webp",
-  "duration": 49416,
+  "duration": 48384,
   "recording": "habits/08.mp3"
  },
  {
@@ -2664,7 +2677,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}의 무지개 핫케이크",
   "category": "식사",
   "topic": "음식에 관심 갖기",
-  "question": "반죽을 초록색으로 만들려면 뭘 넣어 볼까?",
+  "question": "손바닥에 무지개 핫케이크를 한 장씩 쌓아 볼까?",
   "source": {
    "title": "The boy who only ate pancakes",
    "url": "https://bookdash.org/books/the-boy-who-only-ate-pancakes/",
@@ -2750,7 +2763,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "엄마는 주황빛 재료를 갈아 반죽에 쓱쓱 섞었어요.",
+    "text": "엄마가 주황빛 반죽을 휘휘 저어 핫케이크를 구웠어요.",
     "ref": "06.jpg",
     "image": "habits/09-6.webp",
     "audio": "habits/09-6.mp3",
@@ -2765,7 +2778,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“한 입 먹어 봐도 돼요? 어, 달다!”",
+    "text": "“다 익었다! 조금 식혀서 먹어 보자.”\n“냠! 어, 달다!”",
     "ref": "07.jpg",
     "image": "habits/09-7.webp",
     "audio": "habits/09-7.mp3",
@@ -2780,7 +2793,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“무슨 맛일까?” 엄마는 웃음을 꾹 참았어요.",
+    "text": "“무슨 맛일까?” 엄마가 웃음을 꾹 참았어요.",
     "ref": "08.jpg",
     "image": "habits/09-8.webp",
     "audio": "habits/09-8.mp3",
@@ -2795,7 +2808,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "부엌에 가 보니 엄마 손에 동그란 단호박이 쏙! “아하, 너였구나!”",
+    "text": "부엌에 가 보니 엄마 손에 단호박이 쏙! “아하, 너였구나!”",
     "ref": "09.jpg",
     "image": "habits/09-9.webp",
     "audio": "habits/09-9.mp3",
@@ -2810,11 +2823,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "그다음 일요일엔 다현이도 반죽을 저었어요. “오늘은 세 가지 색으로 해요!”",
+    "text": "다음 일요일엔 다현이도 옆에서 색을 골랐어요. “오늘은 세 가지 색으로 해요!”",
     "ref": "10.jpg",
     "image": "habits/09-10.webp",
     "audio": "habits/09-10.mp3",
-    "template": "그다음 일요일엔 {아이}도 반죽을 저었어요. “오늘은 세 가지 색으로 해요!”",
+    "template": "다음 일요일엔 {아이}도 옆에서 색을 골랐어요. “오늘은 세 가지 색으로 해요!”",
     "lettering": [
      [
       66,
@@ -2841,7 +2854,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "한 장씩 포개니 식탁에 무지개가 떴어요.",
+    "text": "엄마가 구워 준 핫케이크를 한 장씩 포개니 식탁에 무지개가 떴어요.",
     "ref": "12.jpg",
     "image": "habits/09-12.webp",
     "audio": "habits/09-12.mp3",
@@ -2856,10 +2869,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "우리 집 무지개 핫케이크\n핫케이크 가루와 우유는 봉지에 적힌 만큼 준비해요. 푹 익혀 식힌 단호박과 당근, 깨끗이 씻은 딸기를 따로 으깨요. 반죽을 세 그릇에 나누고 색색의 재료를 조금씩 섞어요. 뜨거운 팬은 어른에게 맡겨요. 어른이 속까지 잘 익혀 주시면 알록달록 쌓아 보세요. 맨 위에는 무슨 색을 올릴까요?",
+    "text": "초록 한 장, 주황 한 장, 분홍 한 장!\n“엄마, 맨 위에 무슨 색을 올릴까요?”",
     "ref": "13.jpg",
     "image": "habits/09-13.webp",
-    "audio": "habits/09-13.mp3"
+    "audio": "habits/09-13.mp3",
+    "note": "핫케이크 가루와 우유는 포장지의 분량을 따르세요. 데친 시금치, 푹 익힌 당근이나 단호박은 식힌 뒤 곱게 갈고, 씻은 딸기는 으깨요.\n반죽을 세 그릇에 나눠 한 가지씩 섞어 보세요.\n생반죽은 맛보지 않아요. 뜨거운 팬은 어른이 다루고 속까지 익혀 식힌 뒤 아이와 함께 쌓아 보세요."
    },
    {
     "text": "",
@@ -2870,7 +2884,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/09-cover.webp",
-  "duration": 94728,
+  "duration": 79800,
   "recording": "habits/09.mp3"
  },
  {
@@ -2888,7 +2902,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "꼬마 요리사 {아이}",
   "category": "식사",
   "topic": "협력과 사과",
-  "question": "요리를 함께한 사람에게 어떤 말을 해 주고 싶어?",
+  "question": "주걱이랑 같이 카레를 휘휘 저어 볼까?",
   "source": {
    "title": "Miss Tiny Chef",
    "url": "https://bookdash.org/books/miss-tiny-chef/",
@@ -2920,11 +2934,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "다현이는 여덟 살이에요. 아침마다 버스에서 요리책을 펼쳐요. 오늘은 엄마가 좋아하는 카레를 만들 거예요.",
+    "text": "버스에서 다현이가 요리책 그림을 봐요. “우와, 엄마가 좋아하는 카레다!”",
     "ref": "03.jpg",
     "image": "habits/10-3.webp",
     "audio": "habits/10-3.mp3",
-    "template": "{아이}는 여덟 살이에요. 아침마다 버스에서 요리책을 펼쳐요. 오늘은 엄마가 좋아하는 카레를 만들 거예요.",
+    "template": "버스에서 {아이}가 요리책 그림을 봐요. “우와, 엄마가 좋아하는 카레다!”",
     "lettering": [
      [
       55,
@@ -2936,7 +2950,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "밤에는 나무 주걱을 안고 자요. 꿈속에선 둘이 한 팀이거든요.",
+    "text": "쿨쿨, 꿈속 부엌에서 나무 주걱이 말을 걸어요. “우리 같이 만들자!”",
     "ref": "04.jpg",
     "image": "habits/10-4.webp",
     "audio": "habits/10-4.mp3",
@@ -2983,11 +2997,12 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“다현아, 카레 좀 저어 줘!” 주걱이 불렀어요. “네가 저으면 되잖아. 넌 주걱이니까!”",
+    "text": "“다현아, 카레를 같이 저을까?”\n“내가 할래!”",
     "ref": "07.jpg",
     "image": "habits/10-7.webp",
     "audio": "habits/10-7.mp3",
-    "template": "“{부름}, 카레 좀 저어 줘!” 주걱이 불렀어요. “네가 저으면 되잖아. 넌 주걱이니까!”",
+    "template": "“{부름}, 카레를 같이 저을까?”\n“내가 할래!”",
+    "note": "꿈속 주걱이랑은 빈 그릇으로 요리 놀이를 해 보세요. 실제로 요리할 때는 아이가 차가운 재료를 섞어 보고, 칼과 불은 어른이 다뤄요.",
     "lettering": [
      [
       55,
@@ -2999,11 +3014,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“맛도 같이 보자.” “아냐. 내가 먼저 볼 거야.” 다현이는 작은 숟가락에 덜어 호호 불었어요.",
+    "text": "“맛도 같이 보자.”\n“내가 먼저!” 다현이가 한 숟갈 떠서 호호 불었어요.",
     "ref": "08.jpg",
     "image": "habits/10-8.webp",
     "audio": "habits/10-8.mp3",
-    "template": "“맛도 같이 보자.” “아냐. 내가 먼저 볼 거야.” {아이}는 작은 숟가락에 덜어 호호 불었어요.",
+    "template": "“맛도 같이 보자.”\n“내가 먼저!” {아이}가 한 숟갈 떠서 호호 불었어요.",
     "lettering": [
      [
       55,
@@ -3031,11 +3046,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“카레 가루 한 숟갈 더!” “잠깐, 내 말도 좀…” 하지만 다현이는 벌써 한 숟갈을 더 넣었어요.",
+    "text": "“카레 가루 한 숟갈 더!”\n“잠깐, 내 말도 좀…”\n어느새 가루가 퐁!",
     "ref": "10.jpg",
     "image": "habits/10-10.webp",
     "audio": "habits/10-10.mp3",
-    "template": "“카레 가루 한 숟갈 더!” “잠깐, 내 말도 좀…” 하지만 {아이}는 벌써 한 숟갈을 더 넣었어요.",
     "lettering": [
      [
       55,
@@ -3063,7 +3077,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "보글보글, 냄비가 끓어올라요. “어쩌지? 우리 둘이 같이 저어야 하는데!”",
+    "text": "보글보글, 카레가 넘쳐요!\n“주걱아, 도와줘!”",
     "ref": "12.jpg",
     "image": "habits/10-12.webp",
     "audio": "habits/10-12.mp3",
@@ -3078,7 +3092,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“미안해. 네 얘기도 들을게.” 주걱이 다시 나무 빛깔로 돌아왔어요.",
+    "text": "“아까는 미안해. 같이 할까?”\n“좋아! 하나, 둘, 휘휘!”",
     "ref": "13.jpg",
     "image": "habits/10-13.webp",
     "audio": "habits/10-13.mp3",
@@ -3094,10 +3108,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“엄마, 내가 만든… 아니, 우리가 만든 카레예요!”",
+    "text": "“엄마, 우리가 만든 카레예요!”\n잠에서 깬 다현이가 웃었어요. “엄마랑도 만들래요.”",
     "ref": "14.jpg",
     "image": "habits/10-14.webp",
     "audio": "habits/10-14.mp3",
+    "template": "“엄마, 우리가 만든 카레예요!”\n잠에서 깬 {아이}가 웃었어요. “엄마랑도 만들래요.”",
     "lettering": [
      [
       62,
@@ -3118,7 +3133,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/10-cover.webp",
-  "duration": 91128,
+  "duration": 83016,
   "recording": "habits/10.mp3"
  },
  {
@@ -3136,7 +3151,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}의 기린이 어디 갔지?",
   "category": "마음",
   "topic": "도움 주고받기",
-  "question": "아끼는 장난감이 안 보일 때 누구에게 어떻게 부탁할까?",
+  "question": "꼭 안고 자고 싶은 장난감이 있어?",
   "source": {
    "title": "Lost Toy",
    "url": "https://bookdash.org/books/lost-toy/",
@@ -3529,7 +3544,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}도 끼워 줘!",
   "category": "놀이",
   "topic": "놀이 규칙",
-  "question": "새로운 놀이를 시작할 때 어떤 약속부터 하면 좋을까?",
+  "question": "공이 데굴데굴 오면 어느 쪽으로 쏙 피할까?",
   "source": {
    "title": "Mazi Learns to Play!",
    "url": "https://bookdash.org/books/mazi-learns-to-play/",
@@ -3582,7 +3597,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/13-3.mp3"
    },
    {
-    "text": "누나가 모래 위에 그림을 그렸어요. “가운데 선 사람이 공을 피하는 거야. 이렇게, 옆으로 쏙!”",
+    "text": "누나가 모래에 그림을 그렸어요. “공이 오면 이렇게, 옆으로 쏙!”",
     "ref": "04.jpg",
     "image": "habits/13-4.webp",
     "audio": "habits/13-4.mp3",
@@ -3613,7 +3628,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“아야! 깜짝 놀랐잖아.”\n누나가 달려왔어요. “미안해. 괜찮아? 이젠 준비됐는지 물어보고 아래로 살살 던질게.”",
+    "text": "“아야!”\n“미안해. 괜찮아? 이젠 준비됐는지 먼저 물어볼게.”",
     "ref": "06.jpg",
     "image": "habits/13-6.webp",
     "audio": "habits/13-6.mp3"
@@ -3635,11 +3650,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“어? 이건 술래잡기네.” 형이 웃었어요. 이번엔 누나가 가운데 서고 이현이가 공을 받았어요.",
+    "text": "“이건 술래잡기잖아!” 형이 웃었어요. 이번엔 누나가 가운데 섰어요.",
     "ref": "08.jpg",
     "image": "habits/13-8.webp",
-    "audio": "habits/13-8.mp3",
-    "template": "“어? 이건 술래잡기네.” 형이 웃었어요. 이번엔 누나가 가운데 서고 {아이}가 공을 받았어요."
+    "audio": "habits/13-8.mp3"
    },
    {
     "text": "그런데 발이 먼저 툭! 공이 나무에 걸렸어요. “앗, 이번엔 축구가 됐어!” 셋이 깔깔 웃었어요.",
@@ -3648,7 +3662,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/13-9.mp3"
    },
    {
-    "text": "“손으로, 무릎 아래로, 살살. 알겠지?”\n“응! 이번엔 내가 가운데 설래.”",
+    "text": "“이번엔 아래로 살살 던질게.”\n“응! 내가 피할게.”",
     "ref": "10.jpg",
     "image": "habits/13-10.webp",
     "audio": "habits/13-10.mp3",
@@ -3699,7 +3713,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/13-cover.webp",
-  "duration": 87312,
+  "duration": 76896,
   "recording": "habits/13.mp3"
  },
  {
@@ -3896,7 +3910,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이} 마음에 괴물이 쿵",
   "category": "마음",
   "topic": "감정과 돌봄",
-  "question": "속에서 으르렁 소리가 날 때 곁에서 뭘 해 주면 좋겠어?",
+  "question": "속에서 으르렁 소리가 나면 내가 뭘 해 줄까?",
   "source": {
    "title": "How to Tame a Monster",
    "url": "https://bookdash.org/books/how-to-tame-a-monster/",
@@ -3958,7 +3972,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/15-4.mp3"
    },
    {
-    "text": "수요일엔 훌쩍, 으르렁! “친구랑 헤어져서 섭섭해? 나랑 손잡고 갈까?”",
+    "text": "수요일엔 훌쩍, 으르렁! “친구랑 더 놀고 싶어? 내일 또 만나자고 할까?”",
     "ref": "05.jpg",
     "image": "habits/15-5.webp",
     "audio": "habits/15-5.mp3"
@@ -3986,7 +4000,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "금요일엔 아무리 귀를 기울여도 모르겠어요. “도대체 왜 그래?”",
+    "text": "금요일엔 아무리 들어도 모르겠어요. “어떻게 해 주면 좋겠어?”",
     "ref": "07.jpg",
     "image": "habits/15-7.webp",
     "audio": "habits/15-7.mp3",
@@ -4046,11 +4060,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "아빠가 둘 사이에 앉았어요. 한참을 기다리다 작은 소리로 물었어요. “다현아, 너도 힘들었구나. 아빠가 안아 줘도 될까?”",
+    "text": "아빠가 둘 사이에 앉아 기다렸어요. “다현아, 너도 힘들었구나. 안아 줘도 될까?”",
     "ref": "11.jpg",
     "image": "habits/15-11.webp",
     "audio": "habits/15-11.mp3",
-    "template": "아빠가 둘 사이에 앉았어요. 한참을 기다리다 작은 소리로 물었어요. “{부름}, 너도 힘들었구나. 아빠가 안아 줘도 될까?”"
+    "template": "아빠가 둘 사이에 앉아 기다렸어요. “{부름}, 너도 힘들었구나. 안아 줘도 될까?”"
    },
    {
     "text": "“응. 나도 꼭 안아 줘.”",
@@ -4076,7 +4090,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/15-cover.webp",
-  "duration": 77784,
+  "duration": 74328,
   "recording": "habits/15.mp3"
  },
  {
@@ -4094,7 +4108,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}의 깜짝 대청소",
   "category": "스스로",
   "topic": "정리하기",
-  "question": "집에서 정리 놀이를 한다면 첫 번째 임무는 뭐야?",
+  "question": "길 잃은 장난감 하나를 집에 데려다줄까?",
   "source": {
    "title": "The Great Tidy Up",
    "url": "https://bookdash.org/books/the-great-tidy-up/",
@@ -4119,7 +4133,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“엄마 아빠가 오시기 전에 집을 싹 바꾸는 거야!”\n“어떻게?” “청소해서!” “에이, 그게 무슨 놀이야.”",
+    "text": "“집을 반짝반짝하게 만드는 거야!”\n“청소가 재미있어?”",
     "ref": "02.jpg",
     "image": "habits/16-2.webp",
     "audio": "habits/16-2.mp3",
@@ -4270,7 +4284,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“할머니, 언제 깨셨어요?”\n“글쎄, 동그라미가 한 개일 때부터였나?”\n이불 속에서 할머니가 빙그레 웃으셨어요.",
+    "text": "“할머니, 언제 깨셨어요?”\n“동그라미가 하나일 때!” 할머니가 빙그레 웃으셨어요.",
     "ref": "12.jpg",
     "image": "habits/16-12.webp",
     "audio": "habits/16-12.mp3",
@@ -4293,7 +4307,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/16-cover.webp",
-  "duration": 69816,
+  "duration": 64296,
   "recording": "habits/16.mp3"
  },
  {
@@ -4675,14 +4689,14 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "wordless": false,
   "child": "이현",
-  "cast": "이현 · 스스로 책 읽기",
+  "cast": "이현 · 그림 보고 이야기하기",
   "previousTitle": "내가 나한테 읽어 줄게",
   "translationTitle": "나는 책 읽기를 좋아해요!",
   "title": "이현이가 읽어 줄게",
   "titleTemplate": "{아이}가 읽어 줄게",
   "category": "스스로",
-  "topic": "스스로 책 읽기",
-  "question": "지금 이 책의 어느 쪽을 네 목소리로 들려주고 싶어?",
+  "topic": "그림 보고 이야기하기",
+  "question": "어떤 그림이 제일 재미있었어? 손으로 짚어 볼까?",
   "source": {
    "title": "나는 책 읽기를 좋아해요!",
    "url": "https://global-asp.github.io/storybooks-korea/stories/ko/0087/",
@@ -4692,15 +4706,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "나는 이현이야. 오늘은 그림책 한 권을 혼자서 끝까지 읽었어!",
+    "text": "나는 이현이야. 이 책은 그림만 봐도 이야기가 술술 나와!",
     "ref": "02.jpg",
     "image": "habits/19-1.webp",
     "audio": "habits/19-1.mp3",
-    "template": "나는 {아이}야. 오늘은 그림책 한 권을 혼자서 끝까지 읽었어!",
+    "template": "나는 {아이}야. 이 책은 그림만 봐도 이야기가 술술 나와!",
     "en": {
-     "text": "I’m Ihyeon. Today I read a whole picture book by myself!",
+     "text": "I’m Ihyeon. I know this book so well! One look at the pictures and I can tell the story.",
      "audio": "habits/19-1-en.mp3",
-     "template": "I’m {name}. Today I read a whole picture book by myself!"
+     "template": "I’m {name}. I know this book so well! One look at the pictures and I can tell the story."
     }
    },
    {
@@ -4764,20 +4778,20 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "아, 제일 듣고 싶은 사람이 여기 있잖아! “이현아, 내가 읽어 줄게. 옛날 옛적에…”",
+    "text": "아, 여기 있네! “이현아, 내가 읽어 줄게. 옛날 옛적에…”",
     "ref": "09.jpg",
     "image": "habits/19-8.webp",
     "audio": "habits/19-8.mp3",
-    "template": "아, 제일 듣고 싶은 사람이 여기 있잖아! “{부름}, 내가 읽어 줄게. 옛날 옛적에…”",
+    "template": "아, 여기 있네! “{부름}, 내가 읽어 줄게. 옛날 옛적에…”",
     "en": {
-     "text": "I know someone who would love to hear it. “Ihyeon, I’ll read to you. Once upon a time…”",
+     "text": "Oh, here’s someone! “Ihyeon, let me read to you. Once upon a time…”",
      "audio": "habits/19-8-en.mp3",
-     "template": "I know someone who would love to hear it. “{name}, I’ll read to you. Once upon a time…”"
+     "template": "Oh, here’s someone! “{name}, let me read to you. Once upon a time…”"
     }
    }
   ],
   "coverImage": "habits/19-cover.webp",
-  "duration": 37632,
+  "duration": 35496,
   "recording": "habits/19.mp3"
  },
  {
@@ -4865,11 +4879,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“아… 직… 안… 잘… 래… 요.”\n“하품이 이렇게 큰데? 잘 자, 다현아.”",
+    "text": "“하아암… 아직 안 잘래요.”\n“커다란 하품이 나왔네. 잘 자, 다현아.”",
     "ref": "05.jpg",
     "image": "habits/20-5.webp",
     "audio": "habits/20-5.mp3",
-    "template": "“아… 직… 안… 잘… 래… 요.”\n“하품이 이렇게 큰데? 잘 자, {부름}.”",
+    "template": "“하아암… 아직 안 잘래요.”\n“커다란 하품이 나왔네. 잘 자, {부름}.”",
     "lettering": [
      [
       29,
@@ -4923,13 +4937,13 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“이불 숲을 살금살금 지나서 세상에 딱 한 마리뿐인 하마악어거북오리를 찾아볼까?”\n“좋아요!”",
+    "text": "“이불 숲에 누가 숨었나 볼까?”\n“쉿! 풀잎 사이에 뾰족뾰족 이빨이 보여요!”",
     "ref": "09.jpg",
     "image": "habits/20-9.webp",
     "audio": "habits/20-9.mp3"
    },
    {
-    "text": "“나는 하늘도 날고 싶어요. 별에서 별까지 폴짝 뛰고, 잠옷 주머니에 별가루도 담고요!”",
+    "text": "“저 별까지 폴짝! 주머니에 별가루도 담아 올래요.”",
     "ref": "10.jpg",
     "image": "habits/20-10.webp",
     "audio": "habits/20-10.mp3",
@@ -4945,7 +4959,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“바닷속에는 내 키에 딱 맞는 잠수함을 타고 갈래요. 대왕오징어랑 팔을 흔들며 춤출 거예요.”",
+    "text": "“이번엔 바닷속으로 풍덩! 문어야, 우리 같이 춤출까?”",
     "ref": "11.jpg",
     "image": "habits/20-11.webp",
     "audio": "habits/20-11.mp3"
@@ -4966,11 +4980,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“다현아, 네 배가 벌써 출발했네. 베개에 머리를 대고 이불 돛을 올려 봐. 눈을 감으면 어디든 갈 수 있어.”",
+    "text": "“다현아, 네 배가 출발한다. 베개에 머리를 쏙, 이불 돛을 활짝!”",
     "ref": "13.jpg",
     "image": "habits/20-13.webp",
     "audio": "habits/20-13.mp3",
-    "template": "“{부름}, 네 배가 벌써 출발했네. 베개에 머리를 대고 이불 돛을 올려 봐. 눈을 감으면 어디든 갈 수 있어.”",
+    "template": "“{부름}, 네 배가 출발한다. 베개에 머리를 쏙, 이불 돛을 활짝!”",
     "lettering": [
      [
       6,
@@ -5029,7 +5043,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/20-cover.webp",
-  "duration": 103224,
+  "duration": 91896,
   "recording": "habits/20.mp3"
  },
  {
@@ -5062,25 +5076,25 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "친구들이 운동장에서 달릴 때면 자꾸 신발만 보였어요. 나도 끈을 묶는 운동화가 갖고 싶었거든요.",
+    "text": "친구가 달리면 운동화 끈이 나비처럼 팔랑팔랑. 나도 저런 신발이 갖고 싶어요.",
     "ref": "02.jpg",
     "image": "habits/21-1.webp",
     "audio": "habits/21-1.mp3",
     "en": {
-     "text": "When my friends ran across the playground, I kept looking at their feet. I wanted shoes with laces, too.",
+     "text": "When my friend runs, two little bows flutter like butterflies. I want shoes like that!",
      "audio": "habits/21-1-en.mp3"
     }
    },
    {
-    "text": "“은우야, 발이 또 컸네.” 엄마가 내 발끝을 꾹 눌러 보셨어요. “이제 새 신발 보러 가자.”",
+    "text": "“은우야, 발이 또 컸네.” 엄마가 내 발끝을 꾹 눌러 봐요. “새 신발 보러 갈까?”",
     "ref": "03.jpg",
     "image": "habits/21-2.webp",
     "audio": "habits/21-2.mp3",
-    "template": "“{부름}, 발이 또 컸네.” 엄마가 내 발끝을 꾹 눌러 보셨어요. “이제 새 신발 보러 가자.”",
+    "template": "“{부름}, 발이 또 컸네.” 엄마가 내 발끝을 꾹 눌러 봐요. “새 신발 보러 갈까?”",
     "en": {
-     "text": "“Eunwoo, your feet have grown again.” Mom pressed the toes of my shoes. “Let’s find you a new pair.”",
+     "text": "“Your feet grew again, Eunwoo!” Mom presses on my toes. “Shall we look for new shoes?”",
      "audio": "habits/21-2-en.mp3",
-     "template": "“{name}, your feet have grown again.” Mom pressed the toes of my shoes. “Let’s find you a new pair.”"
+     "template": "“Your feet grew again, {name}!” Mom presses on my toes. “Shall we look for new shoes?”"
     }
    },
    {
@@ -5094,24 +5108,24 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "아침 일찍 엄마가 나를 깨웠어요. “은우야, 제일 큰 장바구니 좀 가져다줄래?”\n나는 벌떡 일어났어요.",
+    "text": "“은우야, 장바구니 좀 가져다줄래?”\n엄마가 부르자마자 벌떡 일어났어요.",
     "ref": "05.jpg",
     "image": "habits/21-4.webp",
     "audio": "habits/21-4.mp3",
-    "template": "아침 일찍 엄마가 나를 깨웠어요. “{부름}, 제일 큰 장바구니 좀 가져다줄래?”\n나는 벌떡 일어났어요.",
+    "template": "“{부름}, 장바구니 좀 가져다줄래?”\n엄마가 부르자마자 벌떡 일어났어요.",
     "en": {
-     "text": "Mom woke me early. “Eunwoo, will you get our biggest shopping bag?” I jumped out of bed.",
+     "text": "“Eunwoo, can you get the shopping bag?” I jump out of bed.",
      "audio": "habits/21-4-en.mp3",
-     "template": "Mom woke me early. “{name}, will you get our biggest shopping bag?” I jumped out of bed."
+     "template": "“{name}, can you get the shopping bag?” I jump out of bed."
     }
    },
    {
-    "text": "시장 입구부터 달콤한 냄새가 솔솔. 평소 같으면 꽈배기부터 찾았을 텐데 오늘은 달랐어요.",
+    "text": "시장에 들어서니 꽈배기 냄새가 솔솔. 오늘은 그냥 지나갈래요!",
     "ref": "06.jpg",
     "image": "habits/21-5.webp",
     "audio": "habits/21-5.mp3",
     "en": {
-     "text": "Something smelled sweet. Usually I’d head straight for the twisted doughnuts. Today was different.",
+     "text": "Mmm, sweet doughnuts! Today I walk right past them.",
      "audio": "habits/21-5-en.mp3"
     }
    },
@@ -5126,42 +5140,42 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "몇 켤레를 신어 보고 까만 끈 운동화를 골랐어요. 밤이 되어도 내일이 기다려져서 눈이 말똥말똥했어요.",
+    "text": "까만 운동화를 골랐어요. 엄마가 끈을 묶어 주니 나비가 두 마리! 밤에도 잠이 안 와요.",
     "ref": "08.jpg",
     "image": "habits/21-7.webp",
     "audio": "habits/21-7.mp3",
     "en": {
-     "text": "I tried on pair after pair. I picked black shoes with laces. That night I was too excited to sleep.",
+     "text": "I pick black sneakers. Mom ties the laces. Two little butterflies! At bedtime I’m still wide awake.",
      "audio": "habits/21-7-en.mp3"
     }
    },
    {
-    "text": "아직 밖에서 한 번도 안 신었으니까, 딱 한 번만! 새 신발을 신고 방 안을 사뿐사뿐 걷다가 다시 벗어 두었어요.",
+    "text": "딱 한 번만! 새 신발을 신고 방 안을 사뿐사뿐 걷다가 벗어 두었어요.",
     "ref": "09.jpg",
     "image": "habits/21-8.webp",
     "audio": "habits/21-8.mp3",
     "en": {
-     "text": "I hadn’t worn them outside yet. Just once! I tiptoed across my room and took them off.",
+     "text": "Just once! I slip them on, tiptoe around my room and take them off.",
      "audio": "habits/21-8-en.mp3"
     }
    },
    {
-    "text": "딱 한 번만 더! 거울 앞까지 걸어가서 발끝을 이리 보고 저리 보고, 다시 벗어 두었어요.",
+    "text": "딱 한 번만 더! 거울 앞에서 발끝을 이리 보고 저리 봤어요.",
     "ref": "10.jpg",
     "image": "habits/21-9.webp",
     "audio": "habits/21-9.mp3",
     "en": {
-     "text": "Just once more! I walked to the mirror, turned my toes this way and that, and took them off again.",
+     "text": "Just once more! In the mirror I turn my toes this way and that.",
      "audio": "habits/21-9-en.mp3"
     }
    },
    {
-    "text": "정말로 딱 한 번만 더! 끈을 매고 한 발, 두 발… 하아암. 이번엔 눈이 스르르 감겼어요.",
+    "text": "정말 딱 한 번만 더! 한 발, 두 발… 하아암. 눈이 스르르 감겼어요.",
     "ref": "11.jpg",
     "image": "habits/21-10.webp",
     "audio": "habits/21-10.mp3",
     "en": {
-     "text": "One last time! I tied the laces. One step, two steps… Yawn. My eyes drifted shut.",
+     "text": "Just one last time! One step, two steps… Yawn! My eyes close.",
      "audio": "habits/21-10-en.mp3"
     }
    },
@@ -5178,18 +5192,18 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "까만 운동화 두 짝이 내 발에 꼭 붙어서 밤새 같이 잤지 뭐예요!",
+    "text": "내 발에 꼭 붙어서 까만 신발도, 나비 두 마리도 밤새 같이 잤어요!",
     "ref": "13.jpg",
     "image": "habits/21-12.webp",
     "audio": "habits/21-12.mp3",
     "en": {
-     "text": "My new black shoes had slept on my feet all night long!",
+     "text": "My black sneakers and two little butterflies spent the night right on my feet!",
      "audio": "habits/21-12-en.mp3"
     }
    }
   ],
   "coverImage": "habits/21-cover.webp",
-  "duration": 100752,
+  "duration": 84552,
   "recording": "habits/21.mp3"
  },
  {
@@ -5607,22 +5621,22 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "미끄럼틀이 우리 집 이 층만큼 높아 보여요. 계단 하나만 올라가 볼까? 한 칸만 더?",
+    "text": "미끄럼틀이 하늘까지 닿겠어요. 한 칸, 또 한 칸 올라가 볼까?",
     "ref": "03.jpg",
     "image": "habits/23-2.webp",
     "audio": "habits/23-2.mp3",
     "en": {
-     "text": "The slide looks as high as our second floor. Maybe just one step. And one more?",
+     "text": "The slide goes up to the sky! One step up. Maybe one more?",
      "audio": "habits/23-2-en.mp3"
     }
    },
    {
-    "text": "시소에 동생이랑 마주 앉았어요. 내가 올라가면 동생이 내려가고, 동생이 올라가면 내가 내려와요.",
+    "text": "동생이랑 마주 앉아 시소를 타요. 내가 슝 올라가면 동생은 쏙 내려가요.",
     "ref": "04.jpg",
     "image": "habits/23-3.webp",
     "audio": "habits/23-3.mp3",
     "en": {
-     "text": "We sit facing each other on the seesaw. I go up, my little sister goes down. Then we switch.",
+     "text": "We sit face to face on the seesaw. Up I go, down you go!",
      "audio": "habits/23-3-en.mp3"
     }
    },
@@ -5667,38 +5681,38 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“밤이 되면 등대가 반짝반짝 길을 알려 준단다.” 아빠가 말하자 동생이 바다를 향해 손전등 흉내를 내요.",
+    "text": "“깜깜한 밤엔 등대가 배한테 길을 알려 줘.” 동생 손도 반짝반짝!",
     "ref": "09.jpg",
     "image": "habits/23-8.webp",
     "audio": "habits/23-8.mp3",
     "en": {
-     "text": "“At night it flashes to guide the boats,” Dad says. My sister pretends to flash a light at the waves.",
+     "text": "“At night the light shows boats the way.” Little hands flash on and off, too!",
      "audio": "habits/23-8-en.mp3"
     }
    },
    {
-    "text": "이제 버스 정류장까지 딱 한 걸음 남았는데, 내 두 다리는 벌써 집에 가서 쉬고 싶대요.",
+    "text": "정류장까지 한 걸음 남았어요. 내 다리가 말해요. “이제 좀 쉬자!”",
     "ref": "10.jpg",
     "image": "habits/23-9.webp",
     "audio": "habits/23-9.mp3",
     "en": {
-     "text": "The bus stop is only a step away. My legs wish they were home already.",
+     "text": "One more step to the bus stop. My legs say, “Time for a rest!”",
      "audio": "habits/23-9-en.mp3"
     }
    },
    {
-    "text": "버스가 도착했어요. “오늘 뭐가 제일 좋았어?”\n“엄마, 아빠, 다음 일요일에도 오면 안 돼요?” 그게 내 대답이에요.",
+    "text": "버스가 왔어요. “오늘 뭐가 제일 좋았어?”\n“음… 다음 일요일에 또 와요!”",
     "ref": "11.jpg",
     "image": "habits/23-10.webp",
     "audio": "habits/23-10.mp3",
     "en": {
-     "text": "Here comes our bus. “What did you like best?”\n“Can we come again next Sunday?” That’s my answer.",
+     "text": "Here’s the bus. “What did you like best?”\n“Hmm… can we come back next Sunday?”",
      "audio": "habits/23-10-en.mp3"
     }
    }
   ],
   "coverImage": "habits/23-cover.webp",
-  "duration": 78720,
+  "duration": 67200,
   "recording": "habits/23.mp3"
  },
  {
@@ -5721,7 +5735,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}의 새 교실",
   "category": "휴식",
   "topic": "낮에 쉬기",
-  "question": "새 친구한테 어떤 말로 먼저 인사해 볼까?",
+  "question": "우리도 나무가 되어 두 팔을 살랑살랑 흔들어 볼까?",
   "source": {
    "title": "Nakitto at school",
    "url": "https://raw.githubusercontent.com/global-asp/asp-source/master/en/0060_nakitto-at-school.md",
@@ -5731,24 +5745,24 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "월요일 아침, 다현이는 새 교실 문 앞에서 엄마 손을 꼭 잡았어요.",
+    "text": "새 유치원에 처음 가는 날이에요. 다현이는 엄마 손을 꼭 잡았어요.",
     "ref": "02.jpg",
     "image": "habits/24-1.webp",
     "audio": "habits/24-1.mp3",
-    "template": "월요일 아침, {아이}는 새 교실 문 앞에서 엄마 손을 꼭 잡았어요.",
+    "template": "새 유치원에 처음 가는 날이에요. {아이}는 엄마 손을 꼭 잡았어요.",
     "en": {
-     "text": "On Monday, Dahyeon held Mom’s hand tight outside the new classroom.",
+     "text": "It was the first day at a new preschool. Dahyeon held Mom’s hand tight.",
      "audio": "habits/24-1-en.mp3",
-     "template": "On Monday, {name} held Mom’s hand tight outside the new classroom."
+     "template": "It was the first day at a new preschool. {name} held Mom’s hand tight."
     }
    },
    {
-    "text": "옆자리 친구가 의자를 쓱 빼 줬어요. “여기 앉을래?”",
+    "text": "친구가 나뭇잎 그림을 들었어요. “우리 같이 볼래?”",
     "ref": "03.jpg",
     "image": "habits/24-2.webp",
     "audio": "habits/24-2.mp3",
     "en": {
-     "text": "A classmate pulled out a chair. “Want to sit here?”",
+     "text": "A friend held up a picture of a leaf. “Want to look together?”",
      "audio": "habits/24-2-en.mp3"
     }
    },
@@ -5765,36 +5779,37 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "오늘은 마당도 교실이에요. “책 속에 나온 나무랑 닮은 나무가 있을까?”",
+    "text": "마당으로 나갔어요. “그림책에 나온 나무랑 닮았네!”",
     "ref": "05.jpg",
     "image": "habits/24-4.webp",
     "audio": "habits/24-4.mp3",
     "en": {
-     "text": "The yard was a classroom, too. “Can we find a tree like the one in the book?”",
+     "text": "Out in the yard, there it was. “That tree looks just like the one in the book!”",
      "audio": "habits/24-4-en.mp3"
     }
    },
    {
-    "text": "교실에 돌아와 다 같이 소리 내 읽어요. “나, 무. 나무!” 이번엔 다현이 목소리가 제일 커요.",
+    "text": "“바람이 분다!” 선생님이 두 팔을 흔들어요. 다현이도 나무가 되어 살랑살랑.",
     "ref": "06.jpg",
     "image": "habits/24-5.webp",
     "audio": "habits/24-5.mp3",
-    "template": "교실에 돌아와 다 같이 소리 내 읽어요. “나, 무. 나무!” 이번엔 {아이} 목소리가 제일 커요.",
+    "template": "“바람이 분다!” 선생님이 두 팔을 흔들어요. {아이}도 나무가 되어 살랑살랑.",
     "en": {
-     "text": "Back inside, they sounded out the word for tree in Korean. “Na, mu. Namu!” This time, Dahyeon was the loudest.",
+     "text": "“Here comes the wind!” The teacher waved her arms. Dahyeon swayed like a tree, too.",
      "audio": "habits/24-5-en.mp3",
-     "template": "Back inside, they sounded out the word for tree in Korean. “Na, mu. Namu!” This time, {name} was the loudest."
+     "template": "“Here comes the wind!” The teacher waved her arms. {name} swayed like a tree, too."
     }
    },
    {
-    "text": "“선생님, 잠깐 옆에 있어 주세요.” 낮잠 시간엔 선생님 가까이에서 스르르 잠들었어요.",
+    "text": "“선생님, 옆에 있어 주세요.” 낮잠 시간에 다현이는 스르르 잠이 들었어요.",
     "ref": "07.jpg",
     "image": "habits/24-6.webp",
     "audio": "habits/24-6.mp3",
+    "template": "“선생님, 옆에 있어 주세요.” 낮잠 시간에 {아이}는 스르르 잠이 들었어요.",
     "en": {
-     "text": "“Please stay beside me for a little while.” At nap time, Dahyeon fell asleep near the teacher.",
+     "text": "“Please stay with me.” With the teacher close by, Dahyeon drifted off to sleep.",
      "audio": "habits/24-6-en.mp3",
-     "template": "“Please stay beside me for a little while.” At nap time, {name} fell asleep near the teacher."
+     "template": "“Please stay with me.” With the teacher close by, {name} drifted off to sleep."
     }
    },
    {
@@ -5810,18 +5825,18 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "그날 밤, 엄마가 그림책을 펼쳤어요. “엄마, 오늘은 내가 읽어 줄게요. 나, 무!”",
+    "text": "밤에 엄마가 그림책을 펼쳤어요. “엄마, 이렇게 해 봐요. 바람이 분다, 살랑살랑!”",
     "ref": "09.jpg",
     "image": "habits/24-8.webp",
     "audio": "habits/24-8.mp3",
     "en": {
-     "text": "That evening Mom opened the book. “I’ll read to you today, Mom. Na, mu!”",
+     "text": "That night Mom opened the book. “Try this, Mom! Here comes the wind. Swish, swish!”",
      "audio": "habits/24-8-en.mp3"
     }
    }
   ],
   "coverImage": "habits/24-cover.webp",
-  "duration": 55392,
+  "duration": 51744,
   "recording": "habits/24.mp3"
  },
  {
@@ -5839,7 +5854,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}는 이래, 너는?",
   "category": "마음",
   "topic": "차이 존중",
-  "question": "친구랑 달라도 재미있는 건 뭐가 있을까?",
+  "question": "너는 무슨 색이 좋아? 나는 뭘 좋아할까?",
   "source": {
    "title": "How About You?",
    "url": "https://bookdash.org/books/how-about-you/",
@@ -5879,7 +5894,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“우린 두 살이야. 넌 몇 살이야? 설마 육백서른두 살?”",
+    "text": "“하나, 둘! 너도 손가락 두 개를 펴 볼래?”",
     "ref": "03.jpg",
     "image": "habits/25-3.webp",
     "audio": "habits/25-3.mp3",
@@ -5915,7 +5930,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“어라, 그건 말발굽에 다는 편자잖아!”",
+    "text": "“말이 신는 쇠 신발을 눈에 댔네! 꼭 안경 같아!”",
     "ref": "05.jpg",
     "image": "habits/25-5.webp",
     "audio": "habits/25-5.mp3",
@@ -5930,7 +5945,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“난 친구들이랑 철사로 자동차를 만들어.”",
+    "text": "“난 바퀴 달린 자동차랑 놀아. 데굴데굴!”",
     "ref": "06.jpg",
     "image": "habits/25-6.webp",
     "audio": "habits/25-6.mp3",
@@ -6050,7 +6065,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/25-cover.webp",
-  "duration": 65928,
+  "duration": 66432,
   "recording": "habits/25.mp3"
  },
  {
@@ -6068,7 +6083,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{부름}, 길 건너 친구야!",
   "category": "안전",
   "topic": "교통안전",
-  "question": "초록불이 켜져도 출발하기 전에 뭘 확인할까?",
+  "question": "초록불이 켜졌네. 차가 멈췄는지 같이 살펴볼까?",
   "source": {
    "title": "Gagan Visits Kamal",
    "url": "https://data.booksie.org/room-to-read/45457-gagan-visits-kamal.pdf",
@@ -6078,11 +6093,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "이현이는 집에 가는 길이에요. 꿀떡이가 앞에서 종종종 걸어요.",
+    "text": "이현이는 엄마 손을 잡고 집에 가요. 꿀떡이도 종종종.",
     "ref": "pdf:2",
     "image": "habits/26-1.webp",
     "audio": "habits/26-1.mp3",
-    "template": "{아이}는 집에 가는 길이에요. 꿀떡이가 앞에서 종종종 걸어요.",
+    "template": "{아이}는 엄마 손을 잡고 집에 가요. 꿀떡이도 종종종.",
     "lettering": [
      [
       70,
@@ -6094,7 +6109,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "골목 끝 장터는 발 디딜 틈이 없어요. 이쪽에서 빵빵, 저쪽에서 따르릉!",
+    "text": "골목 끝 장터에 사람이 가득해요. 이쪽에서 빵빵, 저쪽에서 따르릉!",
     "ref": "pdf:3",
     "image": "habits/26-2.webp",
     "audio": "habits/26-2.mp3",
@@ -6232,7 +6247,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "이제 발소리가 두 배예요. 또각또각, 종종종. 친구랑 나란히 집으로 가요.",
+    "text": "엄마 손을 꼭 잡고 친구랑 나란히 걸어요. 또각또각, 종종종!",
     "ref": "pdf:12",
     "image": "habits/26-11.webp",
     "audio": "habits/26-11.mp3",
@@ -6248,7 +6263,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/26-cover.webp",
-  "duration": 66936,
+  "duration": 65640,
   "recording": "habits/26.mp3"
  },
  {
@@ -6266,7 +6281,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{부름}, 저 소리는 뭐지?",
   "category": "안전",
   "topic": "화재 대처",
-  "question": "우리 집에서 불이 나면 어떤 길로 나가고, 길이 막히면 어디서 도움을 기다릴지 어른과 찾아볼까?",
+  "question": "우리 집에서 어른과 함께 갈 안전한 곳을 찾아볼까?",
   "source": {
    "title": "Fire! Fire!",
    "url": "https://freekidsbooks.org/wp-content/uploads/2020/05/fire-fire_Pratham-FKB.pdf",
@@ -6276,11 +6291,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "다현이네가 아파트로 이사하는 날이에요. 새 방이 생겨서 신나지만, 할머니 집에 두고 온 게 하나 있어요. 바로…",
+    "text": "다현이네가 아파트로 이사 왔어요. “앗, 할머니 집에서 깜빡한 게 있어!”",
     "ref": "pdf:2",
     "image": "habits/27-1.webp",
     "audio": "habits/27-1.mp3",
-    "template": "{아이}네가 아파트로 이사하는 날이에요. 새 방이 생겨서 신나지만, 할머니 집에 두고 온 게 하나 있어요. 바로…",
+    "template": "{아이}네가 아파트로 이사 왔어요. “앗, 할머니 집에서 깜빡한 게 있어!”",
     "lettering": [
      [
       5,
@@ -6292,7 +6307,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "꿀떡이한테 잘 가라고 인사하는 걸 깜빡한 거예요!\n꿀떡이는 낮잠을 자다가도 삼촌이 바이올린만 켜면 벌떡 일어나요. 코를 치켜들고 아우우우!\n“다음에 만나면 꼭 같이 노래해야지.”",
+    "text": "“꿀떡아, 잘 있어!” 인사를 못 했어요.\n바이올린 소리에 맞춰 아우우우! 꿀떡이 노래가 벌써 그리워요.",
     "ref": "pdf:3",
     "image": "habits/27-2.webp",
     "audio": "habits/27-2.mp3",
@@ -6308,11 +6323,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "새 동네는 온갖 소리로 가득했어요. 빵빵, 부릉부릉, 띵동! 학교에서 돌아올 때면 다현이는 그중 한 소리를 기다렸어요.",
+    "text": "빵빵, 부릉부릉, 띵동! 유치원에서 돌아온 다현이가 귀를 쫑긋 세웠어요.",
     "ref": "pdf:4",
     "image": "habits/27-3.webp",
     "audio": "habits/27-3.mp3",
-    "template": "새 동네는 온갖 소리로 가득했어요. 빵빵, 부릉부릉, 띵동! 학교에서 돌아올 때면 {아이}는 그중 한 소리를 기다렸어요.",
+    "template": "빵빵, 부릉부릉, 띵동! 유치원에서 돌아온 {아이}가 귀를 쫑긋 세웠어요.",
     "lettering": [
      [
       69,
@@ -6324,7 +6339,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“문이 열립니다.” 엘리베이터에서 내리면 보이는 빨간 상자. 그런데 저 상자에서는 한 번도 소리가 안 났어요.",
+    "text": "“문이 열립니다.” 엘리베이터 옆에 빨간 상자가 있어요. “넌 무슨 소리를 내니?”",
     "ref": "pdf:5",
     "image": "habits/27-4.webp",
     "audio": "habits/27-4.mp3",
@@ -6339,7 +6354,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "천장에 붙은 작은 샤워기도 수상했어요. “아빠, 저건 수도꼭지도 없는데 어떻게 물이 나와요?”",
+    "text": "천장에는 작은 샤워기가 달렸어요. “아빠, 수도꼭지는 어디 있어요?”",
     "ref": "pdf:6",
     "image": "habits/27-5.webp",
     "audio": "habits/27-5.mp3",
@@ -6354,11 +6369,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "며칠 뒤 아빠와 이웃 할머니 댁에 갔을 때였어요. 삐이이, 삐이이! “아빠, 저 소리!”\n“화재 경보야. 다현아, 아빠 손 꼭 잡아.”",
+    "text": "이웃 할머니 댁에 놀러 간 날, 삐이삐이!\n“불이 났나 봐. 다현아, 아빠 손 꼭 잡아!”",
     "ref": "pdf:7",
     "image": "habits/27-6.webp",
     "audio": "habits/27-6.mp3",
-    "template": "며칠 뒤 아빠와 이웃 할머니 댁에 갔을 때였어요. 삐이이, 삐이이! “아빠, 저 소리!”\n“화재 경보야. {부름}, 아빠 손 꼭 잡아.”",
+    "template": "이웃 할머니 댁에 놀러 간 날, 삐이삐이!\n“불이 났나 봐. {부름}, 아빠 손 꼭 잡아!”",
     "lettering": [
      [
       69,
@@ -6370,10 +6385,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "아빠가 현관 밖을 살폈어요. 복도 쪽에 연기가 보였어요. 문을 닫고 셋은 집 안 대피 공간으로 옮겼어요. 아빠가 119에 동과 호수, 지금 있는 곳을 알렸어요.",
+    "text": "복도에 연기가 보여요. 아빠가 문을 닫았어요. 셋은 집 안 대피 공간으로 가서 119에 전화했어요.",
     "ref": "pdf:8",
     "image": "habits/27-7.webp",
     "audio": "habits/27-7.mp3",
+    "note": "연기가 찬 복도에 나가거나 동물을 찾으러 되돌아가지 않아요. 안전한 장소에서 119에 주소와 동, 호수, 인원과 현재 위치를 알리고 안내를 따라요. 아이는 어른 곁에 두세요.",
     "lettering": [
      [
       69,
@@ -6385,7 +6401,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "그때 할머니가 깜짝 놀랐어요. “우리 고양이가 안 보여!” 구석에 웅크린 작은 고양이 곁으로 소방관이 다가가고 있었어요.",
+    "text": "“우리 고양이가 안 보여!” 할머니가 두리번거렸어요. 소방관이 구석구석 살폈어요.",
     "ref": "pdf:9",
     "image": "habits/27-8.webp",
     "audio": "habits/27-8.mp3",
@@ -6400,11 +6416,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“고양이가 현관 옆에 자주 숨어요!” 다현이는 아빠 곁에서 전화로 알려 드렸어요. 찾으러 돌아가지 않고 할머니 손을 꼭 잡았어요.",
+    "text": "“현관 옆에 자주 숨어요!” 다현이가 전화로 알려 드리고 할머니 손을 꼭 잡았어요.",
     "ref": "pdf:10",
     "image": "habits/27-9.webp",
     "audio": "habits/27-9.mp3",
-    "template": "“고양이가 현관 옆에 자주 숨어요!” {아이}는 아빠 곁에서 전화로 알려 드렸어요. 찾으러 돌아가지 않고 할머니 손을 꼭 잡았어요.",
+    "template": "“현관 옆에 자주 숨어요!” {아이}가 전화로 알려 드리고 할머니 손을 꼭 잡았어요.",
     "lettering": [
      [
       70,
@@ -6416,7 +6432,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“저기서 물소리가 나요. 천장에 달린 샤워기예요?”\n“응. 불이 났을 때 물을 뿌려 주는 스프링클러란다.”",
+    "text": "쏴아아! “아빠, 저 물소리 들려요?”\n“천장에서 물을 뿌려 주는 스프링클러란다.”",
     "ref": "pdf:11",
     "image": "habits/27-10.webp",
     "audio": "habits/27-10.mp3",
@@ -6431,7 +6447,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“아무도 수도꼭지를 안 돌렸는데요?”\n할머니가 고개를 끄덕였어요. “뜨거워지면 스스로 물을 뿌리는 장치야. 아까 본 빨간 상자도 우리한테 위험을 알려 줬지.”",
+    "text": "“수도꼭지도 없는데요?”\n“뜨거워지면 저절로 물이 나와. 빨간 상자도 삐이삐이 알려 줬지?”",
     "ref": "pdf:12",
     "image": "habits/27-11.webp",
     "audio": "habits/27-11.mp3",
@@ -6453,7 +6469,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/27-12.mp3"
    },
    {
-    "text": "밖에서 소리가 들렸어요. “소방관입니다!” 창밖으로 긴 사다리가 올라왔어요. 셋은 소방관의 설명에 귀를 기울였어요.",
+    "text": "“소방관입니다!”\n창밖으로 긴 사다리가 쑥 올라왔어요. 셋은 소방관의 말에 귀를 기울였어요.",
     "ref": "pdf:14",
     "image": "habits/27-13.webp",
     "audio": "habits/27-13.mp3",
@@ -6469,11 +6485,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "소방관이 한 사람씩 안전하게 내려가도록 도와주셨어요. 할머니가 다현이 손을 꼭 잡았어요.\n“다현아, 네가 곁에 있어 줘서 든든했단다.”\n그때 아래에서 아주 작은 소리가 들렸어요. “야옹!”",
+    "text": "소방관이 한 명씩 내려오게 도와줬어요.\n“다현아, 저 소리 들리니?”\n“야옹!”",
     "ref": "pdf:15",
     "image": "habits/27-14.webp",
     "audio": "habits/27-14.mp3",
-    "template": "소방관이 한 사람씩 안전하게 내려가도록 도와주셨어요. 할머니가 {아이} 손을 꼭 잡았어요.\n“{부름}, 네가 곁에 있어 줘서 든든했단다.”\n그때 아래에서 아주 작은 소리가 들렸어요. “야옹!”",
+    "template": "소방관이 한 명씩 내려오게 도와줬어요.\n“{부름}, 저 소리 들리니?”\n“야옹!”",
     "lettering": [
      [
       5,
@@ -6486,10 +6502,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "우리 집에서도 미리 찾아봐요\n불이 나면 큰 소리로 주변에 알려요. 어른과 함께 불과 연기가 어디 있는지 살펴요. 우리 집에 불이 났고 나가는 길이 안전하다면 문을 닫고 계단으로 대피해요. 엘리베이터는 타지 않아요. 안전한 곳에서 119에 신고해요.",
+    "text": "“우리 집에서 불이 나면요?”\n“불이야! 하고 알리자. 나갈 길이 안전하면 어른 손 잡고 계단으로 가자.”",
     "ref": "pdf:16",
     "image": "habits/27-15.webp",
     "audio": "habits/27-15.mp3",
+    "note": "우리 집에서 불이 나고 나가는 길이 안전하다면 아이와 함께 낮은 자세로 대피해요. 현관문은 닫고 엘리베이터 대신 계단을 이용해요. 안전한 곳에서 119에 신고해요. 길이 막혔다면 16쪽의 대피 방법을 확인하세요.",
     "lettering": [
      [
       8,
@@ -6502,10 +6519,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "다른 집에 불이 났다면요?\n불이나 연기가 우리 집에 들어오지 않으면 문과 창문을 닫고 안내 방송을 들어요. 불이나 연기가 들어오면 어른과 함께 안전한 길로 대피해요. 길이 막혔다면 연기를 뚫고 나가지 않아요. 대피 공간 등 안전한 곳에서 문을 닫고 119에 위치를 알린 뒤 구조를 기다려요. 우리 집 대피 시설은 오늘 어른과 함께 확인해 두어요.",
+    "text": "“복도에 연기가 가득하면요?”\n“연기 속으로 나가지 않아. 어른이랑 안전한 곳에서 119에 전화하자.”",
     "ref": "pdf:17",
     "image": "habits/27-16.webp",
     "audio": "habits/27-16.mp3",
+    "note": "다른 집에서 불이 나고 집 안에 불이나 연기가 들어오지 않는다면 문과 창문을 닫고 안내 방송을 들으며 119에 알려요.\n불이나 연기가 들어오고 길이 안전할 때는 계단으로 대피해요.\n길이 막혔다면 연기를 뚫고 나가지 말고 대피 공간 등 안전한 곳으로 옮겨 문을 닫고 119에 위치를 알리세요.\n집의 대피 시설과 사용법은 미리 확인해 두세요.",
     "lettering": [
      [
       5,
@@ -6519,7 +6537,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/27-cover.webp",
-  "duration": 202104,
+  "duration": 120432,
   "recording": "habits/27.mp3"
  },
  {
@@ -6537,7 +6555,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}와 쿵쿵 노래꾼",
   "category": "안전",
   "topic": "지진 대처",
-  "question": "땅이 흔들릴 때 몸을 보호할 튼튼한 탁자가 어디 있는지 같이 찾아볼까?",
+  "question": "집에서 몸을 지켜 줄 튼튼한 탁자를 같이 찾아볼까?",
   "source": {
    "title": "Apu’s Giant Earthquake",
    "url": "https://data.booksie.org/pratham-books/10395-apu-s-giant-earthquake.pdf",
@@ -6547,11 +6565,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "“할머니, 산이 잠에서 깬 얘기 해 줄까?”\n비 오는 오후, 이현이가 이불을 끌어당겼어요. 동생이 얼른 할머니 옆에 붙어 앉았어요.\n“옛날에 아주 커다란 노래꾼이 살았대. 목소리가 어찌나 컸는지, 자장가를 부르면 온 마을 아기들이 눈을 번쩍 떴다니까!”",
+    "text": "이현이가 이불을 끌어당겼어요.\n“할머니, 옛날에 노래꾼이 살았대요. 자장가만 부르면 아기들이 눈을 번쩍 떴대요!”",
     "ref": "pdf:2",
     "image": "habits/28-1.webp",
     "audio": "habits/28-1.mp3",
-    "template": "“할머니, 산이 잠에서 깬 얘기 해 줄까?”\n비 오는 오후, {아이}가 이불을 끌어당겼어요. 동생이 얼른 할머니 옆에 붙어 앉았어요.\n“옛날에 아주 커다란 노래꾼이 살았대. 목소리가 어찌나 컸는지, 자장가를 부르면 온 마을 아기들이 눈을 번쩍 떴다니까!”",
+    "template": "{아이}가 이불을 끌어당겼어요.\n“할머니, 옛날에 노래꾼이 살았대요. 자장가만 부르면 아기들이 눈을 번쩍 떴대요!”",
     "lettering": [
      [
       10,
@@ -6571,11 +6589,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/28-2.mp3"
    },
    {
-    "text": "이현이는 이불을 산처럼 쌓았어요.\n“노래꾼이 산꼭대기에 올라가서 숨을 이따아아만큼 들이쉬고, 드디어 첫 소리를 냈어. 도오오오!”\n동생이 귀를 막고 웃었어요. “그다음은? 레야?”",
+    "text": "이불을 산처럼 쌓았어요.\n“노래꾼이 산꼭대기에서 숨을 크게 들이쉬고, 도오오!”\n“그다음은 레야?”",
     "ref": "pdf:4",
     "image": "habits/28-3.webp",
     "audio": "habits/28-3.mp3",
-    "template": "{아이}는 이불을 산처럼 쌓았어요.\n“노래꾼이 산꼭대기에 올라가서 숨을 이따아아만큼 들이쉬고, 드디어 첫 소리를 냈어. 도오오오!”\n동생이 귀를 막고 웃었어요. “그다음은? 레야?”",
     "lettering": [
      [
       21,
@@ -6595,7 +6612,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/28-4.mp3"
    },
    {
-    "text": "“아니, 그다음은 발 구르기야! 쿵, 쿵, 덩기덕쿵. 빙글 돌면서 미이이, 파아아!”\n잠자던 산이 한쪽 눈을 떴어요. 어깨를 으쓱하자 바위가 데굴데굴 굴러갔지요.",
+    "text": "“그다음은 발 구르기지! 쿵, 쿵, 덩기덕쿵!”\n잠자던 산이 어깨를 으쓱하자 바위가 데굴데굴.",
     "ref": "pdf:6",
     "image": "habits/28-5.webp",
     "audio": "habits/28-5.mp3",
@@ -6618,7 +6635,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/28-6.mp3"
    },
    {
-    "text": "“바위가 어디에 떨어졌게?”\n할머니가 고개를 갸웃했어요. “노래꾼 발등에?”\n“바다에 풍덩! 물이 솟구쳐서 노래꾼 코에 쏙 들어갔대. 그래서 재채기를 했지. 에에에…”",
+    "text": "“바위가 어디에 빠졌게?”\n“바다에 풍덩!”\n“맞아! 물이 노래꾼 코에 쏙 들어가서, 에에에…”",
     "ref": "pdf:8",
     "image": "habits/28-7.webp",
     "audio": "habits/28-7.mp3",
@@ -6641,11 +6658,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/28-8.mp3"
    },
    {
-    "text": "그때 정말로 침대가 덜컹했어요.\n“이현아, 이제 발 그만 굴러. 산이 깨겠어!”\n“나, 발 안 굴렀는데?”",
+    "text": "그때 침대가 덜컹!\n“이현아, 발 굴렀니?”\n“아니요. 내 발은 여기 가만있는데요?”",
     "ref": "pdf:10",
     "image": "habits/28-9.webp",
     "audio": "habits/28-9.mp3",
-    "template": "그때 정말로 침대가 덜컹했어요.\n“{부름}, 이제 발 그만 굴러. 산이 깨겠어!”\n“나, 발 안 굴렀는데?”",
+    "template": "그때 침대가 덜컹!\n“{부름}, 발 굴렀니?”\n“아니요. 내 발은 여기 가만있는데요?”",
     "lettering": [
      [
       5,
@@ -6657,7 +6674,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "셋 다 입을 다물었어요. 꿀떡이도 가만히 있었어요. 그런데 바닥이 한 번 더 크게 흔들렸어요.\n“할머니, 진짜 산이 깼나 봐요!”",
+    "text": "꿀떡이도 꼼짝 안 해요. 그런데 바닥이 또 흔들렸어요.\n“할머니, 산이 깼어요?”",
     "ref": "pdf:11",
     "image": "habits/28-10.webp",
     "audio": "habits/28-10.mp3",
@@ -6672,7 +6689,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“지진이야. 머리부터 보호하자!”\n셋은 몸을 낮추고 바로 곁에 있는 튼튼한 가구 아래로 들어갔어요. 다리를 꼭 붙잡고 흔들림이 멎기를 기다렸어요.",
+    "text": "“지진이야! 머리랑 목을 감싸자.” 셋은 튼튼한 탁자 밑으로 들어가 탁자 다리를 꼭 잡았어요.",
     "ref": "pdf:12",
     "image": "habits/28-11.webp",
     "audio": "habits/28-11.mp3",
@@ -6687,7 +6704,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "와르르! 선반에서 인형이 떨어졌어요. 철썩! 물병이 넘어졌어요.\n“할머니, 무서워요.”\n“여기 있어. 우리 같이 있잖니.”",
+    "text": "인형이 툭! 물병이 와르르!\n“할머니, 무서워요.”\n“여기 있단다. 우리 같이 있자.”",
     "ref": "pdf:13",
     "image": "habits/28-12.webp",
     "audio": "habits/28-12.mp3",
@@ -6702,7 +6719,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "흔들림이 멎었어요. 할머니가 현관문을 열어 나갈 길을 확인했어요.\n“발 다치지 않게 신발을 신자. 가방으로 머리도 가리고.”",
+    "text": "흔들림이 멎었어요. 할머니가 나갈 길을 살폈어요.\n“신발을 신고 가방으로 머리를 가리자.”",
     "ref": "pdf:14",
     "image": "habits/28-13.webp",
     "audio": "habits/28-13.mp3",
@@ -6717,11 +6734,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“이제 엘리베이터 타요?”\n“오늘은 계단으로 가자. 천천히, 한 칸씩.”\n이현이는 동생이랑 손을 잡고 내려갔어요.",
+    "text": "“엘리베이터 타요?”\n“지금은 계단으로 가자.”\n이현이가 동생 손을 잡았어요. 한 칸, 또 한 칸.",
     "ref": "pdf:15",
     "image": "habits/28-14.webp",
     "audio": "habits/28-14.mp3",
-    "template": "“이제 엘리베이터 타요?”\n“오늘은 계단으로 가자. 천천히, 한 칸씩.”\n{아이}는 동생이랑 손을 잡고 내려갔어요.",
+    "template": "“엘리베이터 타요?”\n“지금은 계단으로 가자.”\n{아이}가 동생 손을 잡았어요. 한 칸, 또 한 칸.",
     "lettering": [
      [
       6,
@@ -6733,7 +6750,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "밖에는 깨진 화분이 보였어요. 셋은 건물과 담에서 멀리 떨어진 운동장으로 갔어요. 거기서 이웃들과 함께 안내 방송을 들었어요.",
+    "text": "집과 담에서 멀리 떨어진 넓은 곳으로 갔어요. 이웃들과 함께 안내 방송을 들었어요.",
     "ref": "pdf:16",
     "image": "habits/28-15.webp",
     "audio": "habits/28-15.mp3",
@@ -6748,17 +6765,18 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "나중에 집으로 돌아와도 된다는 말을 듣고 나서야 이현이는 넘어진 화분을 돌봤어요. “다음엔 노래꾼한테 살살 부르라고 할게.”",
+    "text": "집에 돌아가도 된대요. 이현이가 쓰러진 꽃을 세워 줬어요. “너도 많이 놀랐지?”",
     "ref": "pdf:17",
     "image": "habits/28-16.webp",
     "audio": "habits/28-16.mp3",
-    "template": "나중에 집으로 돌아와도 된다는 말을 듣고 나서야 {아이}는 넘어진 화분을 돌봤어요. “다음엔 노래꾼한테 살살 부르라고 할게.”"
+    "template": "집에 돌아가도 된대요. {아이}가 쓰러진 꽃을 세워 줬어요. “너도 많이 놀랐지?”"
    },
    {
-    "text": "정말 노랫소리 때문에 땅이 흔들렸을까요?\n아니에요. 땅속 바위에 힘이 쌓이다가 갑자기 어긋나면 그 떨림이 사방으로 퍼져요. 우리가 서 있는 땅까지 흔들리는 게 바로 지진이에요.",
+    "text": "“노래꾼이 발을 굴러서 지진이 났어요?”\n“그건 옛날얘기지. 땅속 바위가 갑자기 어긋나면 땅이 흔들린단다.”",
     "ref": "pdf:18",
     "image": "habits/28-17.webp",
     "audio": "habits/28-17.mp3",
+    "note": "지진을 일으킨 건 아이의 발소리나 노래가 아니에요. 땅속 바위에 힘이 쌓이다가 갑자기 어긋나면 그 떨림이 퍼진다고 말해 주세요.",
     "lettering": [
      [
       5,
@@ -6771,10 +6789,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4155597722960152
    },
    {
-    "text": "지구 속을 들여다봐요\n겉에서 안으로 지각, 맨틀, 핵이 있어요. 그림의 일 번부터 삼 번까지 차례로 찾아보세요. 사 번은 땅의 움직임을 기록하는 지진계예요.",
+    "text": "“땅이 흔들린 걸 어떻게 알아요?”\n“아래쪽에 기계가 보이니? 땅이 흔들린 만큼 선을 그려 줘.”",
     "ref": "pdf:19",
     "image": "habits/28-18.webp",
     "audio": "habits/28-18.mp3",
+    "note": "그림 속 지구를 겉에서 안으로 짚어 봐요. 1번은 지각, 2번은 맨틀, 3번은 핵이에요.\n4번 지진계는 땅이 어떻게 흔들렸는지 기록해요. 아이가 손가락으로 흔들리는 선을 그려 봐도 좋아요.",
     "lettering": [
      [
       67,
@@ -6808,10 +6827,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4155597722960152
    },
    {
-    "text": "우리 동네에도 지진이 날까요?\n지구의 겉은 커다란 조각들로 나뉘어 있어요. 이 조각을 판이라고 불러요. 다음 그림에서 빨간 점들이 이어진 곳은 판과 판이 만나는 자리예요. 지진은 판의 가장자리에서도, 안쪽에서도 일어나요. 우리나라도 미리 연습해 두어요.",
+    "text": "“우리 동네 땅도 또 흔들릴 수 있어요?”\n“그럴 수 있어. 우리 집에서 몸을 지킬 곳을 같이 찾아볼까?”",
     "ref": "pdf:20",
     "image": "habits/28-19.webp",
     "audio": "habits/28-19.mp3",
+    "note": "다음 쪽 지도에서 빨간 점을 따라가 보세요. 지구의 겉을 이루는 큰 조각을 판이라고 해요. 빨간 점은 판들이 만나는 곳을 나타내요. 지진은 판의 가장자리와 안쪽에서 모두 일어날 수 있어요.",
     "lettering": [
      [
       5,
@@ -6833,16 +6853,17 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
      [
       50,
       89,
-      "축척과 무관한 예시 그림"
+      "실제 크기와 달라요"
      ]
     ],
     "ratio": 1.4132701421800948
    },
    {
-    "text": "다음 그림을 보며 연습해요\n하나, 몸을 낮추고 머리와 목을 보호해요.\n둘, 흔들리는 동안은 튼튼한 탁자 아래에서 탁자 다리를 잡아요.\n셋, 흔들림이 멎으면 어른과 함께 나가는 길을 살피고 계단으로 이동해요.\n넷, 밖에서는 떨어지는 물건을 조심하며 건물과 담에서 떨어진 넓은 곳으로 가요.\n다섯, 돌이 떨어질 수 있는 비탈에서 멀리 떨어져요. 어른과 함께 안내를 들어요.",
+    "text": "“집에서 흔들리면 어디로 갈까?”\n“튼튼한 탁자 밑으로 쏙! 머리랑 목을 감싸고 탁자 다리를 꼭 잡아요.”",
     "ref": "pdf:22",
     "image": "habits/28-21.webp",
     "audio": "habits/28-21.mp3",
+    "note": "다음 쪽 그림을 보며 함께 연습해요.\n① 몸을 낮추고 머리와 목을 보호해요.\n② 흔들리는 동안 튼튼한 탁자 아래에서 탁자 다리를 잡아요.\n③ 멎으면 어른과 함께 길을 확인하고 계단으로 대피해요.\n④ 떨어지는 물건을 살피며 건물과 담에서 멀리 떨어진 넓은 곳으로 가요.\n⑤ 비탈과 절벽에서 멀어지고 안내를 들어요.",
     "lettering": [
      [
       5,
@@ -6891,7 +6912,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/28-cover.webp",
-  "duration": 261024,
+  "duration": 164928,
   "recording": "habits/28.mp3"
  },
  {
@@ -6909,7 +6930,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{부름}, 네 몸은 네 거야",
   "category": "안전",
   "topic": "몸의 경계와 보호",
-  "question": "도움이 필요할 때 네 말을 들어 줄 어른은 누구야? 천천히 생각해도 돼.",
+  "question": "네 이야기를 잘 들어 주는 어른은 누구야?",
   "source": {
    "title": "Your Body Is Yours",
    "url": "https://storyweaver.org.in/en/stories/137568-your-body-is-yours",
@@ -6919,11 +6940,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "다현아, 우리 반 단체 사진을 보면 너를 금방 찾을 수 있지? 온 세상에 너는 딱 한 명이니까.",
+    "text": "“다현아, 우리 반 사진에서 너를 찾아볼까?”\n“여기요! 이게 나예요.”",
     "ref": "pdf:2",
     "image": "habits/29-1.webp",
     "audio": "habits/29-1.mp3",
-    "template": "{부름}, 우리 반 단체 사진을 보면 너를 금방 찾을 수 있지? 온 세상에 너는 딱 한 명이니까.",
+    "template": "“{부름}, 우리 반 사진에서 너를 찾아볼까?”\n“여기요! 이게 나예요.”",
     "lettering": [
      [
       35,
@@ -6935,7 +6956,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "키가 큰 사람도, 작은 사람도 있어. 어깨가 넓을 수도, 볼이 동글동글할 수도 있어.",
+    "text": "키가 큰 친구도, 볼이 동글동글한 친구도 있어.",
     "ref": "pdf:3",
     "image": "habits/29-2.webp",
     "audio": "habits/29-2.mp3"
@@ -6947,13 +6968,14 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "audio": "habits/29-3.mp3"
    },
    {
-    "text": "우리 몸에는 저마다 이름이 있어. 이마, 볼, 어깨, 팔꿈치, 손바닥, 가슴, 배꼽, 허벅지, 발가락. 속옷 안에 있는 음경이나 외음부, 엉덩이도 내 몸의 일부야.",
+    "text": "이마, 팔꿈치, 배꼽! 몸의 구석구석에는 이름이 있어. 음경, 외음부, 엉덩이도 그래.",
     "ref": "pdf:5",
     "image": "habits/29-4.webp",
-    "audio": "habits/29-4.mp3"
+    "audio": "habits/29-4.mp3",
+    "note": "아이와 몸의 이름을 자연스럽게 말해 보세요. 아이가 자기 몸을 보여 주거나 직접 가리키도록 요구하지 않아요."
    },
    {
-    "text": "작년엔 소매가 길던 옷이 올해는 손목 위로 쑥 올라갔어. 너도 그런 적 있어?",
+    "text": "작년엔 소매가 손을 쏙 덮었어. 어라, 이젠 손목이 보이네!",
     "ref": "pdf:6",
     "image": "habits/29-5.webp",
     "audio": "habits/29-5.mp3",
@@ -6968,13 +6990,13 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "자라는 빠르기도, 달라지는 모습도 사람마다 달라. 네 몸을 다른 사람과 똑같이 만들 필요는 없어.",
+    "text": "쑥쑥 클 때도, 천천히 클 때도 있어. 저마다 다르게 자라.",
     "ref": "pdf:7",
     "image": "habits/29-6.webp",
     "audio": "habits/29-6.mp3"
    },
    {
-    "text": "누가 네 몸에 손을 댈 때 불편할 수 있어. 좋아하는 사람이 다가올 때도 그래.",
+    "text": "좋아하는 사람이 안아 줄 때도 불편할 수 있어.",
     "ref": "pdf:8",
     "image": "habits/29-7.webp",
     "audio": "habits/29-7.mp3",
@@ -6989,7 +7011,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“지금은 안아 주지 마세요.” “그만해 주세요.” 이렇게 말해도 돼. 말이 안 나오면 자리를 피해도 돼.",
+    "text": "“지금은 싫어요. 그만해 주세요.”\n말이 안 나오면 그 자리를 떠나도 돼.",
     "ref": "pdf:9",
     "image": "habits/29-8.webp",
     "audio": "habits/29-8.mp3",
@@ -7004,7 +7026,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "명절에 만난 친척이 “뽀뽀 한 번만!” 해도 네가 싫으면 안 해도 돼. 인사는 손을 흔들어도 되니까.",
+    "text": "선물을 받았어도 뽀뽀하기 싫을 수 있어. “고맙습니다!” 손을 흔들어도 돼.",
     "ref": "pdf:10",
     "image": "habits/29-9.webp",
     "audio": "habits/29-9.mp3",
@@ -7019,10 +7041,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "몸이 굳어서 아무 말도 못 했어도, 그 사람이 멈추지 않았어도 네 잘못이 아니야. 믿을 수 있는 어른에게 알려 줘. 한 사람이 듣지 않으면 다른 어른에게 이야기해도 돼.",
+    "text": "아무 말도 못 했어도 네 잘못이 아니야. 네가 믿는 어른에게 알려 줘.",
     "ref": "pdf:11",
     "image": "habits/29-10.webp",
     "audio": "habits/29-10.mp3",
+    "note": "아이에게 “네 말을 믿어. 네 잘못이 아니야. 말해 줘서 고마워.”라고 말해 주세요. 대답을 재촉하지 마세요.\n처음에 이야기한 사람이 듣지 않으면 다른 믿을 만한 어른에게 말해도 된다고 알려 주세요.",
     "lettering": [
      [
       14,
@@ -7034,7 +7057,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "네가 친구 손을 잡고 싶을 때도 “손잡아도 돼?” 하고 물어보자. 친구가 싫다고 하면 멈춰 줘.",
+    "text": "“손잡아도 돼?”\n친구가 고개를 저으면 멈춰 줘.",
     "ref": "pdf:12",
     "image": "habits/29-11.webp",
     "audio": "habits/29-11.mp3",
@@ -7065,7 +7088,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "몸에 대해 궁금한 게 있니? 물어보기 어려웠던 이야기를 같이 해 보자.",
+    "text": "“몸에 대해 궁금한 게 있니?”\n“네! 물어볼 게 있어요.”",
     "ref": "pdf:14",
     "image": "habits/29-13.webp",
     "audio": "habits/29-13.mp3",
@@ -7080,10 +7103,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“씻거나 진료를 받을 때는요?”\n몸을 돌보거나 치료할 때 도움이 필요할 수 있어. 무엇을 왜 하는지 물어봐도 돼. 불편하면 말하고, 믿는 어른에게 곁에 있어 달라고 해도 돼. 누군가 몸을 보여 달라거나 사진을 보내라고 하면 따르지 말고 믿는 어른에게 알려 줘.",
+    "text": "“씻을 때나 병원에서는요?”\n“누가 도와줄 때는 왜 그러는지 물어봐도 돼. 곁에 있어 달라고 해도 돼.”",
     "ref": "pdf:15",
     "image": "habits/29-14.webp",
     "audio": "habits/29-14.mp3",
+    "note": "씻기거나 진료할 때 어떤 도움을 왜 주는지 먼저 아이에게 설명해 주세요. 불편하면 멈춰 달라고 하거나 믿는 어른이 곁에 있어 달라고 말할 수 있어요.",
     "lettering": [
      [
       6,
@@ -7096,10 +7120,11 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“어디가 사적인 곳이에요?”\n그림에서 속옷으로 가리는 부분을 찾아볼까? 다른 사람에게 보여 주거나 만지게 할 필요가 없는 곳이야.",
+    "text": "“속옷으로 가린 곳은요?”\n“보여 줄 필요 없어. 몸 사진을 보내 달라면 보내지 말고 내게 알려 줘.”",
     "ref": "pdf:16",
     "image": "habits/29-15.webp",
     "audio": "habits/29-15.mp3",
+    "note": "아이가 원하지 않는 접촉을 참거나 몸을 보여 줄 필요는 없어요. 몸을 만지거나 사진을 요구하는 일을 비밀로 하라고 해도 이야기해도 돼요. 이미 사진을 보냈거나 거절하지 못했더라도 아이의 잘못이 아니에요.",
     "lettering": [
      [
       7,
@@ -7111,7 +7136,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“머리카락을 자꾸 만져요. 싫다고 해도 돼요?”\n그럼. 어디든 네가 불편하다면 멈춰 달라고 할 수 있어. ‘우리끼리 비밀이야’라는 말을 들었어도 믿는 어른에게 알려도 돼.",
+    "text": "“머리를 만지는 게 싫어요.”\n“그만해 달라고 해도 돼. 비밀이라고 해도 나한테 말해도 돼.”",
     "ref": "pdf:17",
     "image": "habits/29-16.webp",
     "audio": "habits/29-16.mp3",
@@ -7127,7 +7152,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "“어제는 안아 줘서 좋았는데 오늘은 싫어요.”\n마음은 바뀔 수 있어. 어제 좋았다고 오늘도 꼭 그래야 하는 건 아니야. “오늘은 손만 흔들래요.” 이렇게 말해도 돼.",
+    "text": "“어제는 안아 줘서 좋았는데 오늘은 싫어요.”\n“그럴 수 있지. 오늘은 어떻게 인사할까?”",
     "ref": "pdf:18",
     "image": "habits/29-17.webp",
     "audio": "habits/29-17.mp3",
@@ -7143,14 +7168,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 1.4132701421800948
    },
    {
-    "text": "위험하거나 누군가 너를 해친다면 가까운 어른에게 도움을 청해. 한국에서는 112로 전화하면 경찰이 도와줘. “도와주세요. 여기는…” 하고 아는 만큼 말해 줘. 바로 말하지 못해도 괜찮아. 너를 지키는 건 어른들이 할 일이야.",
+    "text": "“도와주세요!” 가까운 어른을 불러. 위험하면 112로 전화해도 돼. 너를 지키는 건 어른들 일이야.",
     "ref": "pdf:19",
     "image": "habits/29-18.webp",
-    "audio": "habits/29-18.mp3"
+    "audio": "habits/29-18.mp3",
+    "note": "위험할 때는 어른이 먼저 아이를 안전하게 보호하고 112에 신고하세요. 아이와 “도와주세요. 여기는…” 하고 아는 만큼 말하는 연습을 해 보세요. 바로 말하지 못해도 괜찮다고 알려 주세요."
    }
   ],
   "coverImage": "habits/29-cover.webp",
-  "duration": 183240,
+  "duration": 113136,
   "recording": "habits/29.mp3"
  },
  {
@@ -7173,7 +7199,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}를 찾습니다",
   "category": "안전",
   "topic": "길을 잃었을 때",
-  "question": "시장에서 가족이 안 보이면 어떻게 도움을 청할지 같이 해 볼까?",
+  "question": "“도와주세요. 엄마가 안 보여요.” 같이 말해 볼까?",
   "source": {
    "title": "My first day at the market",
    "url": "https://raw.githubusercontent.com/global-asp/asp-source/master/en/0019_my-first-day-at-the-market.md",
@@ -7183,34 +7209,34 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   },
   "pages": [
    {
-    "text": "우리 집은 염소들이 풀을 뜯는 조용한 동네에 있어요. 아침마다 내가 인사하는 친구들이에요.",
+    "text": "우리 집 앞에서 염소들이 풀을 뜯어요. “얘들아, 좋은 아침!”",
     "ref": "02.jpg",
     "image": "habits/30-1.webp",
     "audio": "habits/30-1.mp3",
     "en": {
-     "text": "We live in a quiet village where goats graze. I say hello to them every morning.",
+     "text": "Goats nibble grass by our house. “Good morning, goats!”",
      "audio": "habits/30-1-en.mp3"
     }
    },
    {
-    "text": "“은우야, 여섯 살 생일 축하해! 내일은 이모랑 큰 시장에 가자.” 엄마가 내 귀에 대고 속삭였어요.",
+    "text": "“은우야, 생일 축하해! 내일은 이모랑 시장에 가자.” 엄마가 속삭였어요.",
     "ref": "03.jpg",
     "image": "habits/30-2.webp",
     "audio": "habits/30-2.mp3",
-    "template": "“{부름}, 여섯 살 생일 축하해! 내일은 이모랑 큰 시장에 가자.” 엄마가 내 귀에 대고 속삭였어요.",
+    "template": "“{부름}, 생일 축하해! 내일은 이모랑 시장에 가자.” 엄마가 속삭였어요.",
     "en": {
-     "text": "“Happy sixth birthday, Eunwoo!” Mom whispered. “Tomorrow we’re going to the big market with Auntie.”",
+     "text": "“Happy birthday, Eunwoo!” Mom whispered. “Let’s go to the market with Auntie tomorrow.”",
      "audio": "habits/30-2-en.mp3",
-     "template": "“Happy sixth birthday, {name}!” Mom whispered. “Tomorrow we’re going to the big market with Auntie.”"
+     "template": "“Happy birthday, {name}!” Mom whispered. “Let’s go to the market with Auntie tomorrow.”"
     }
    },
    {
-    "text": "빨간 티셔츠에 새 청바지를 입고 정류장에 섰어요. 엄마 손 하나, 이모 손 하나. 두 손이 꽉 찼어요.",
+    "text": "빨간 옷을 입고 정류장에 섰어요. 한 손은 엄마랑, 한 손은 이모랑. 두 손이 꽉 찼어요.",
     "ref": "04.jpg",
     "image": "habits/30-3.webp",
     "audio": "habits/30-3.mp3",
     "en": {
-     "text": "I wore a red shirt and new jeans to the bus stop. One hand for Mom and one for Auntie. Both hands full.",
+     "text": "I wore red to the bus stop. One hand for Mom, one for Auntie. Both hands full!",
      "audio": "habits/30-3-en.mp3"
     }
    },
@@ -7235,12 +7261,12 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "제일 큰 과일 가게 앞에 멈췄어요. 바나나가 한 아름, 참외가 한 바구니. 빨간 사과는 산더미만큼!",
+    "text": "과일 가게에 바나나가 주렁주렁. 빨간 사과는 산처럼 높이 쌓였어요!",
     "ref": "07.jpg",
     "image": "habits/30-6.webp",
     "audio": "habits/30-6.mp3",
     "en": {
-     "text": "We stopped at the biggest fruit stall. Bunches of bananas, baskets of melons, mountains of red apples!",
+     "text": "Bunches of bananas at the fruit stall. Red apples piled as high as a mountain!",
      "audio": "habits/30-6-en.mp3"
     }
    },
@@ -7255,82 +7281,83 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "두 손에 사과를 꼬옥 안았어요. 냄새도 킁킁. “엄마, 향기 맡아 봐요!”",
+    "text": "사과를 두 손에 꼭 쥐고 아삭아삭! “엄마, 정말 달아요!”",
     "ref": "09.jpg",
     "image": "habits/30-8.webp",
     "audio": "habits/30-8.mp3",
     "en": {
-     "text": "I held it in both hands and took a deep sniff. “Mom, smell this!”",
+     "text": "I held my apple in both hands. Crunch, crunch! “Mom, it’s so sweet!”",
      "audio": "habits/30-8-en.mp3"
     }
    },
    {
-    "text": "그런데 엄마가 안 보여요. 이모도요. 가슴이 쿵쾅거렸어요. 나는 발을 딱 멈췄어요.",
+    "text": "어? 엄마가 안 보여요. 이모도요. 가슴이 쿵쿵. 나는 그 자리에 딱 멈췄어요.",
     "ref": "10.jpg",
     "image": "habits/30-9.webp",
     "audio": "habits/30-9.mp3",
     "en": {
-     "text": "But I couldn’t see Mom. Or Auntie. My heart was racing. I stopped right there.",
+     "text": "Where was Mom? Where was Auntie? My heart went thump, thump. I stopped right there.",
      "audio": "habits/30-9-en.mp3"
     }
    },
    {
-    "text": "엄마랑 연습한 말을 떠올렸어요. “도와주세요! 엄마를 잃어버렸어요.” 과일 가게 앞에서 시장 조끼를 입은 분께 말했어요.",
+    "text": "“도와주세요! 엄마가 안 보여요.” 옆에 있던 가게 아주머니가 내 말을 들어 줬어요.",
     "ref": "11.jpg",
     "image": "habits/30-10.webp",
     "audio": "habits/30-10.mp3",
+    "note": "아이가 길을 잃으면 그 자리에 멈추고 가까운 가게 직원이나 경찰관에게 도와 달라고 말하는 연습을 해 보세요. 모르는 사람을 따라 다른 곳으로 이동하지 않아요.\n보호자는 아이가 사라진 것을 알면 바로 112에 신고하세요.",
     "en": {
-     "text": "I remembered what we’d practiced. “Please help! I can’t find my mom.” I told a market worker in a vest.",
+     "text": "“Please help! I can’t find my mom.” The woman at the stall beside me stopped to listen.",
      "audio": "habits/30-10-en.mp3"
     }
    },
    {
-    "text": "그분이 내 곁에 앉아 안내소에 연락해 주셨어요. “여기서 함께 기다리자.” 나는 사과를 꼭 잡고 내 이름을 말했어요.",
+    "text": "“여기서 같이 기다리자.” 아주머니가 안내소에 전화해 줬어요. 나는 옆 벤치에 앉았어요.",
     "ref": "12.jpg",
     "image": "habits/30-11.webp",
     "audio": "habits/30-11.mp3",
     "en": {
-     "text": "She sat beside me and called the information desk. “Let’s wait here together.” I held my apple tight and told her my name.",
+     "text": "“Let’s wait right here.” She called the help desk. I sat on the bench beside us.",
      "audio": "habits/30-11-en.mp3"
     }
    },
    {
-    "text": "스피커에서 내 이름이 들렸어요. “빨간 티셔츠를 입은 은우가 과일 가게 앞에서 가족을 기다립니다.”",
+    "text": "스피커에서 내 이름이 들렸어요! “빨간 옷을 입은 은우가 과일 가게 앞에서 기다려요.”",
     "ref": "13.jpg",
     "image": "habits/30-12.webp",
     "audio": "habits/30-12.mp3",
-    "template": "스피커에서 내 이름이 들렸어요. “빨간 티셔츠를 입은 {아이}가 과일 가게 앞에서 가족을 기다립니다.”",
+    "template": "스피커에서 내 이름이 들렸어요! “빨간 옷을 입은 {아이}가 과일 가게 앞에서 기다려요.”",
     "en": {
-     "text": "I heard my name over the loudspeaker. “Eunwoo, in a red shirt, is waiting for family at the fruit stall.”",
+     "text": "My name came over the loudspeaker! “Eunwoo, wearing red, is waiting by the fruit stall.”",
      "audio": "habits/30-12-en.mp3",
-     "template": "I heard my name over the loudspeaker. “{name}, in a red shirt, is waiting for family at the fruit stall.”"
+     "template": "My name came over the loudspeaker! “{name}, wearing red, is waiting by the fruit stall.”"
     }
    },
    {
-    "text": "“은우야!” 사람들 사이에서 익숙한 목소리가 들렸어요. 이번에는 정말 엄마랑 이모였어요!",
+    "text": "“은우야!” 저 목소리는… 엄마랑 이모예요!",
     "ref": "14.jpg",
     "image": "habits/30-13.webp",
     "audio": "habits/30-13.mp3",
-    "template": "“{부름}!” 사람들 사이에서 익숙한 목소리가 들렸어요. 이번에는 정말 엄마랑 이모였어요!",
+    "template": "“{부름}!” 저 목소리는… 엄마랑 이모예요!",
     "en": {
-     "text": "“Eunwoo!” A familiar voice rose above the crowd. This time it really was Mom and Auntie!",
+     "text": "“Eunwoo!” I knew those voices. Mom and Auntie!",
      "audio": "habits/30-13-en.mp3",
-     "template": "“{name}!” A familiar voice rose above the crowd. This time it really was Mom and Auntie!"
+     "template": "“{name}!” I knew those voices. Mom and Auntie!"
     }
    },
    {
-    "text": "“무서웠지? 여기서 기다려 줘서 고마워.” 엄마가 두 팔을 벌렸어요. 내 두 손도 다시 꽉 찼답니다.",
+    "text": "“무서웠지?” 엄마가 나를 꼭 안아 줬어요. 이모가 생일 선물도 줬어요. 파란 헬리콥터예요!",
     "ref": "15.jpg",
     "image": "habits/30-14.webp",
     "audio": "habits/30-14.mp3",
     "en": {
-     "text": "“That was scary. Thank you for waiting here.” Mom opened her arms. Both my hands were full again!",
+     "text": "“That was scary.” Mom hugged me tight. Auntie had a birthday present for me. A blue helicopter!",
      "audio": "habits/30-14-en.mp3"
     }
    }
   ],
   "coverImage": "habits/30-cover.webp",
-  "duration": 118824,
+  "duration": 98832,
   "recording": "habits/30.mp3"
  },
  {
@@ -7348,7 +7375,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}와 할머니 카페",
   "category": "마음",
   "topic": "가족과 배려",
-  "question": "앉아서도 신나게 놀 수 있는 방법이 뭐가 있을까?",
+  "question": "할머니 카페에서 어떤 차를 주문할래?",
   "source": {
    "title": "Lebo and Gogo’s Tea Party",
    "url": "https://bookdash.org/books/lebo-and-gogos-tea-party/",
@@ -7388,7 +7415,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "병원에 다녀오신 할머니는 발에 커다란 보호대를 하고 계셨어요. 엄마가 말했어요. “나으실 때까지 저희 집에서 지내세요.”",
+    "text": "병원에 다녀온 할머니 발에 하얀 붕대가 돌돌. “나을 때까지 우리 집에서 쉬세요.”",
     "ref": "03.jpg",
     "image": "habits/31-3.webp",
     "audio": "habits/31-3.mp3",
@@ -7418,11 +7445,10 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "차창 밖으로 논밭이 지나가고 아파트가 하나둘 보여요. 다현이 머릿속엔 할머니랑 하고 싶은 일이 하나둘 늘어나요.",
+    "text": "차창 밖에 아파트가 보여요. ‘집에 가면 할머니랑 뭘 할까?’",
     "ref": "05.jpg",
     "image": "habits/31-5.webp",
     "audio": "habits/31-5.mp3",
-    "template": "차창 밖으로 논밭이 지나가고 아파트가 하나둘 보여요. {아이} 머릿속엔 할머니랑 하고 싶은 일이 하나둘 늘어나요.",
     "lettering": [
      [
       61,
@@ -7464,7 +7490,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "“그럼 공원은요? 강아지가 많아요.”\n“뛰어오는 강아지를 피하려면 발이 아프겠는데?”",
+    "text": "“그럼 강아지가 많은 공원은요?”\n“오늘은 발이 아파서 쉬고 싶구나.”",
     "ref": "08.jpg",
     "image": "habits/31-8.webp",
     "audio": "habits/31-8.mp3",
@@ -7494,7 +7520,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     "ratio": 2
    },
    {
-    "text": "할머니 곁에 앉아 뜨개질 소리를 들어요. 딸깍딸깍. “할머니, 여기 앉아서 뭐 하고 싶으세요?” “너랑 차 한잔할까?”",
+    "text": "뜨개질 소리가 딸깍딸깍.\n“할머니, 여기서 뭐 할까요?”\n“너랑 차 한잔할까?”",
     "ref": "10.jpg",
     "image": "habits/31-10.webp",
     "audio": "habits/31-10.mp3",
@@ -7533,7 +7559,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/31-cover.webp",
-  "duration": 89472,
+  "duration": 78072,
   "recording": "habits/31.mp3"
  },
  {
@@ -7609,12 +7635,12 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "이제 그만 내려가고 싶은데 그네는 멈추지 않았어요. “어어, 너무 빨라!”",
+    "text": "그네가 자꾸 올라가요. “너무 빨라요! 선생님, 도와주세요!”",
     "ref": "06.jpg",
     "image": "habits/32-5.webp",
     "audio": "habits/32-5.mp3",
     "en": {
-     "text": "It was time to get off, but the swing wouldn’t stop. “Oh! It’s too fast!”",
+     "text": "Up went the swing again. “Too fast! Teacher, help!”",
      "audio": "habits/32-5-en.mp3"
     }
    },
@@ -7653,52 +7679,54 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "친구들이 얼른 선생님을 불렀어요. “선생님! 이현이가 그네에서 떨어졌어요. 머리가 아프대요!”",
+    "text": "친구들이 선생님을 불렀어요. “이현이가 그네에서 떨어졌어요! 머리가 아프대요!”",
     "ref": "10.jpg",
     "image": "habits/32-9.webp",
     "audio": "habits/32-9.mp3",
-    "template": "친구들이 얼른 선생님을 불렀어요. “선생님! {아이}가 그네에서 떨어졌어요. 머리가 아프대요!”",
+    "template": "친구들이 선생님을 불렀어요. “{아이}가 그네에서 떨어졌어요! 머리가 아프대요!”",
     "en": {
-     "text": "The children called their teacher. “Help! Ihyeon fell off the swing and hit the ground!”",
+     "text": "The children called their teacher. “Ihyeon fell off the swing! It hurts!”",
      "audio": "habits/32-9-en.mp3",
-     "template": "The children called their teacher. “Help! {name} fell off the swing and hit the ground!”"
+     "template": "The children called their teacher. “{name} fell off the swing! It hurts!”"
     }
    },
    {
-    "text": "선생님이 곁에 와서 살며시 말을 걸었어요. “이현아, 움직이지 말고 그대로 있어. 선생님이 도움을 부를게.”",
+    "text": "“이현아, 그대로 있어. 선생님이 옆에 있어.” 선생님이 119에 전화했어요.",
     "ref": "11.jpg",
     "image": "habits/32-10.webp",
     "audio": "habits/32-10.mp3",
-    "template": "선생님이 곁에 와서 살며시 말을 걸었어요. “{부름}, 움직이지 말고 그대로 있어. 선생님이 도움을 부를게.”",
+    "template": "“{부름}, 그대로 있어. 선생님이 옆에 있어.” 선생님이 119에 전화했어요.",
+    "note": "아이가 떨어져 머리가 아프다고 하면 곁에서 안심시키고 즉시 의료진의 도움을 받으세요. 긴급한 상황이면 119에 신고하고 지시에 따르세요.",
     "en": {
-     "text": "The teacher came close. “Stay still, Ihyeon. I’m right here. I’ll get help.”",
+     "text": "“Stay still, Ihyeon. I’m right here.” The teacher called one one nine for help.",
      "audio": "habits/32-10-en.mp3",
-     "template": "The teacher came close. “Stay still, {name}. I’m right here. I’ll get help.”"
+     "template": "“Stay still, {name}. I’m right here.” The teacher called one one nine for help."
     }
    },
    {
-    "text": "“달까지 갈까 봐 무서웠어요.”\n“그랬구나. 무서우면 줄을 두 손으로 꼭 잡은 채 큰 소리로 불러 줘.”",
+    "text": "“무서웠어요.”\n“많이 놀랐지? 선생님이랑 같이 기다리자.”",
     "ref": "12.jpg",
     "image": "habits/32-11.webp",
     "audio": "habits/32-11.mp3",
     "en": {
-     "text": "“I was afraid I’d fly to the moon.”\n“Next time you’re scared, hold on with both hands and call out to me.”",
+     "text": "“I was scared.”\n“That was a big fright. Let’s wait together.”",
      "audio": "habits/32-11-en.mp3"
     }
    },
    {
-    "text": "“다음엔 선생님이 옆에 있어 주세요. 그네가 다 멈춘 다음에 내릴래요.”\n“그래. 달은 여기서 같이 보자.”",
+    "text": "“다음엔 그네가 다 멈추면 내릴래요.”\n“그래. 달은 여기서 같이 보자.”",
     "ref": "13.jpg",
     "image": "habits/32-12.webp",
     "audio": "habits/32-12.mp3",
+    "note": "그네에 앉아 두 손으로 줄을 잡고 완전히 멈춘 뒤에 내려요. 보호자는 곁에서 지켜보고, 무서울 때 아이가 부를 말을 함께 연습해 보세요.",
     "en": {
-     "text": "“Will you stay nearby? I’ll wait until the swing stops before I get off.”\n“Of course. We can watch the moon together from here.”",
+     "text": "“Next time I’ll wait until the swing stops to get off.”\n“Good. We can watch the moon together from here.”",
      "audio": "habits/32-12-en.mp3"
     }
    }
   ],
   "coverImage": "habits/32-cover.webp",
-  "duration": 88128,
+  "duration": 77424,
   "recording": "habits/32.mp3"
  },
  {
@@ -7864,20 +7892,21 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "sourceCover": "habits/34-source.webp",
   "redrawn": true,
   "en": {
-   "title": "Ihyeon Goes to School",
-   "titleTemplate": "{name} Goes to School",
+   "title": "Time for Preschool, Ihyeon!",
+   "titleTemplate": "Time for Preschool, {name}!",
    "sourceTitle": "Joy goes to school"
   },
   "wordless": false,
   "child": "이현",
   "cast": "이현 · 함께 씻고 옷 입기",
   "previousTitle": "한쪽은 내가, 한쪽은 엄마가",
+  "searchAlias": "{아이}의 등굣길",
   "translationTitle": "학교에 가는 조이",
-  "title": "이현이의 등굣길",
-  "titleTemplate": "{아이}의 등굣길",
+  "title": "이현아, 유치원 가자!",
+  "titleTemplate": "{부름}, 유치원 가자!",
   "category": "청결",
   "topic": "함께 씻고 옷 입기",
-  "question": "내일 아침에 쓸 물건을 오늘 밤에 하나 골라 둘까?",
+  "question": "내일 아침엔 누구한테 먼저 인사할까?",
   "source": {
    "title": "Joy goes to school",
    "url": "https://raw.githubusercontent.com/global-asp/asp-source/master/en/0064_joy-goes-to-school.md",
@@ -7899,15 +7928,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“이현아, 내일 학교 가는 날이지? 이제 씻자.”",
+    "text": "“이현아, 내일은 유치원 가는 날이야. 이제 씻자.”",
     "ref": "03.jpg",
     "image": "habits/34-2.webp",
     "audio": "habits/34-2.mp3",
-    "template": "“{부름}, 내일 학교 가는 날이지? 이제 씻자.”",
+    "template": "“{부름}, 내일은 유치원 가는 날이야. 이제 씻자.”",
     "en": {
-     "text": "“School tomorrow, Ihyeon. Time to wash up!”",
+     "text": "“Preschool tomorrow, Ihyeon. Time to wash up!”",
      "audio": "habits/34-2-en.mp3",
-     "template": "“School tomorrow, {name}. Time to wash up!”"
+     "template": "“Preschool tomorrow, {name}. Time to wash up!”"
     }
    },
    {
@@ -7942,22 +7971,22 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“내일은 내가 먼저 일어날 거야.” 말이 끝나기도 전에 잠이 들었어요.",
+    "text": "“내일은 내가 먼저 인사할 거야.” 말을 마치기도 전에 잠이 들었어요.",
     "ref": "07.jpg",
     "image": "habits/34-6.webp",
     "audio": "habits/34-6.mp3",
     "en": {
-     "text": "“Tomorrow I’ll be the first one up.” Sleep came before the last word.",
+     "text": "“Tomorrow I’ll say hello first!” Before the last word was out, it was off to sleep.",
      "audio": "habits/34-6-en.mp3"
     }
    },
    {
-    "text": "아침이에요. 거울 속 친구와 나란히 치카치카!",
+    "text": "아침이에요. 거울 속 친구와 눈이 마주쳤어요. “안녕!” 치카치카.",
     "ref": "08.jpg",
     "image": "habits/34-7.webp",
     "audio": "habits/34-7.mp3",
     "en": {
-     "text": "Morning! Time to brush with a friend in the mirror.",
+     "text": "Morning! A friend in the mirror smiled back. “Hello!” Brush, brush.",
      "audio": "habits/34-7-en.mp3"
     }
    },
@@ -7985,29 +8014,30 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“같이 가자!” 친구랑 학교 가는 길은 오늘따라 짧아요.",
+    "text": "유치원 앞에서 선생님이 손을 흔들어요. “선생님, 안녕하세요!”",
     "ref": "11.jpg",
     "image": "habits/34-10.webp",
     "audio": "habits/34-10.mp3",
     "en": {
-     "text": "“Wait for me!” The walk to school seemed short with a friend.",
+     "text": "A teacher waved at the preschool gate. “Good morning!”",
      "audio": "habits/34-10-en.mp3"
     }
    },
    {
-    "text": "“선생님, 안녕하세요!” 이현이의 하루가 교실에서 활짝 열렸어요.",
+    "text": "이현이가 그림책을 활짝 펼쳤어요. “나무야, 안녕! 누가 저 집에 살까?”",
     "ref": "12.jpg",
     "image": "habits/34-11.webp",
     "audio": "habits/34-11.mp3",
-    "template": "“선생님, 안녕하세요!” {아이}의 하루가 교실에서 활짝 열렸어요.",
+    "template": "{아이}가 그림책을 활짝 펼쳤어요. “나무야, 안녕! 누가 저 집에 살까?”",
     "en": {
-     "text": "“Good morning!” A new day began in the classroom.",
-     "audio": "habits/34-11-en.mp3"
+     "text": "Ihyeon opened a picture book wide. “Hello, tree! Who lives in that house?”",
+     "audio": "habits/34-11-en.mp3",
+     "template": "{name} opened a picture book wide. “Hello, tree! Who lives in that house?”"
     }
    }
   ],
   "coverImage": "habits/34-cover.webp",
-  "duration": 53160,
+  "duration": 57024,
   "recording": "habits/34.mp3"
  },
  {
@@ -8149,7 +8179,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{아이}가 기다린 파란 버스",
   "category": "안전",
   "topic": "보호자와 버스 타기",
-  "question": "버스 색이 달라도 어디 가는지 어떻게 알 수 있을까?",
+  "question": "버스에 탈 때 카드를 대면 어떤 소리가 났지?",
   "source": {
    "title": "Big blue bus",
    "url": "https://raw.githubusercontent.com/global-asp/asp-source/master/en/0276_big-blue-bus.md",
@@ -8170,15 +8200,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“다현아, 내일은 시내에 가서 학교 갈 때 입을 옷을 보자.”",
+    "text": "“다현아, 내일은 시내에 가서 소풍 갈 때 입을 옷을 골라 보자.”",
     "ref": "03.jpg",
     "image": "habits/36-2.webp",
     "audio": "habits/36-2.mp3",
-    "template": "“{부름}, 내일은 시내에 가서 학교 갈 때 입을 옷을 보자.”",
+    "template": "“{부름}, 내일은 시내에 가서 소풍 갈 때 입을 옷을 골라 보자.”",
     "en": {
-     "text": "“Dahyeon, tomorrow we’ll go to town to look for school clothes.”",
+     "text": "“Dahyeon, tomorrow we’ll go to town to pick out clothes for your picnic.”",
      "audio": "habits/36-2-en.mp3",
-     "template": "“{name}, tomorrow we’ll go to town to look for school clothes.”"
+     "template": "“{name}, tomorrow we’ll go to town to pick out clothes for your picnic.”"
     }
    },
    {
@@ -8226,14 +8256,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "‘시내에 못 가면 어쩌지? 새 옷도 못 사잖아.’ 다현이의 어깨가 축 처졌어요.",
+    "text": "‘버스가 안 오면 소풍에 뭘 입지?’ 다현이의 어깨가 축 처졌어요.",
     "ref": "08.jpg",
     "image": "habits/36-7.webp",
     "audio": "habits/36-7.mp3",
-    "template": "‘시내에 못 가면 어쩌지? 새 옷도 못 사잖아.’ {아이}의 어깨가 축 처졌어요.",
+    "template": "‘버스가 안 오면 소풍에 뭘 입지?’ {아이}의 어깨가 축 처졌어요.",
     "en": {
-     "text": "What if they never got to town? What about the new clothes? Two little shoulders drooped.",
-     "audio": "habits/36-7-en.mp3"
+     "text": "What if the bus never came? What would Dahyeon wear for the picnic? Two little shoulders drooped.",
+     "audio": "habits/36-7-en.mp3",
+     "template": "What if the bus never came? What would {name} wear for the picnic? Two little shoulders drooped."
     }
    },
    {
@@ -8308,12 +8339,12 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "“기사님, 파란 버스는요?”\n“오늘은 수리하러 갔어. 그래서 내가 대신 왔지.”",
+    "text": "“기사님, 파란 버스는요?”\n“오늘은 고치는 중이야. 그래서 내가 대신 왔지.”",
     "ref": "16.jpg",
     "image": "habits/36-15.webp",
     "audio": "habits/36-15.mp3",
     "en": {
-     "text": "“Where’s the blue bus?” Mom asked.\n“In the repair shop. I’m here to take its place today.”",
+     "text": "“Where’s the blue bus?”\n“It’s getting fixed. I came instead!”",
      "audio": "habits/36-15-en.mp3"
     }
    },
@@ -8331,7 +8362,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/36-cover.webp",
-  "duration": 110328,
+  "duration": 109800,
   "recording": "habits/36.mp3"
  },
  {
@@ -8354,7 +8385,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
   "titleTemplate": "{부름}, 누가 그랬을까?",
   "category": "안전",
   "topic": "감각과 위험 신호",
-  "question": "집에서 바람이 지나간 흔적을 찾아볼까?",
+  "question": "손바닥에 호 불어 볼까? 뭐가 느껴져?",
   "source": {
    "title": "Vayu, the wind",
    "url": "https://raw.githubusercontent.com/global-asp/asp-source/master/en/0180_vayu-the-wind.md",
@@ -8376,7 +8407,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "따뜻한 우유 위로 김이 모락모락. 호 하고 불었더니 김이 옆으로 달아나. 누가 그랬을까?\n내 입에서 나온 바람이야!",
+    "text": "우유에서 김이 모락모락. 호 불었더니 옆으로 달아나. 누가 그랬을까?\n내 입에서 나온 바람이야!",
     "ref": "03.jpg",
     "image": "habits/37-2.webp",
     "audio": "habits/37-2.mp3",
@@ -8426,12 +8457,12 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
     }
    },
    {
-    "text": "쨍그랑! 창가에 둔 컵이 떨어졌어. “엄마, 여기 유리가 깨졌어요!” 커튼을 힘껏 민 건 누구지?\n세찬 바람이야!",
+    "text": "쨍그랑! “엄마, 유리가 깨졌어요!” 손대지 않고 엄마를 불렀어. 누가 커튼을 밀었지?\n세찬 바람이야!",
     "ref": "08.jpg",
     "image": "habits/37-7.webp",
     "audio": "habits/37-7.mp3",
     "en": {
-     "text": "Crash! A glass fell by the window. “Mom, there’s broken glass here!” Who pushed the curtain?\nA strong gust of wind!",
+     "text": "Crash! “Mom, a glass broke!” I called Mom and didn’t touch it. Who pushed the curtain?\nA strong gust of wind!",
      "audio": "habits/37-7-en.mp3"
     }
    },
@@ -8464,7 +8495,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
    }
   ],
   "coverImage": "habits/37-cover.webp",
-  "duration": 84168,
+  "duration": 82392,
   "recording": "habits/37.mp3"
  },
  {
@@ -8861,7 +8892,7 @@ function home(){
 }
 function empty(msg){return '<div class="emptiness"><img src="brand.webp" alt=""><p>'+msg+'</p><button class="pill main" data-go="all">모든 책 보기</button></div>'}
 function results(){
- const matches=books.filter(b=>isGroup(b,filter)&&(!protagonist||b.child===protagonist)&&(!category||b.category===category)&&[displayTitle(b),b.translationTitle,b.previousTitle,b.source?.title,habit(b)?'꿀떡이':'',habit(b)&&readingFamily.length?'':b.cast,b.category,b.topic].join(' ').normalize().replace(/\s/g,'').includes(query.normalize().replace(/\s/g,'')))
+ const matches=books.filter(b=>isGroup(b,filter)&&(!protagonist||b.child===protagonist)&&(!category||b.category===category)&&[displayTitle(b),b.searchAlias&&childLine(b.searchAlias,readingFamily[readerIndex]?.name||b.child),b.translationTitle,b.previousTitle,b.source?.title,habit(b)?'꿀떡이':'',habit(b)&&readingFamily.length?'':b.cast,b.category,b.topic].join(' ').normalize().replace(/\s/g,'').includes(query.normalize().replace(/\s/g,'')))
  $('#matches').innerHTML=matches.length?matches.map(card).join(''):'<p style="grid-column:1/-1;padding:32px 5px">찾는 책이 없어요. 다른 제목이나 분류로 찾아보세요.</p>'
  $('#count').textContent=matches.length+'권'
 }
@@ -8920,7 +8951,7 @@ function flip(id){
 
 const hasPrint=name=>window.habitPrints?.includes(name)
 // Older installations have recordings and printable pages under the same URLs.
-const editionURL=path=>location.hostname.endsWith('.github.io')?path+'?edition=everyday-1':path
+const editionURL=path=>location.hostname.endsWith('.github.io')?path+'?edition=preschool-1':path
 function mediaLink(href,file,label,symbol='save',cls=''){
  const local=location.protocol==='file:'&&!bridge
  const attr=local?'target="_blank" rel="noopener"':'download="'+esc(file)+'"'
@@ -8930,6 +8961,13 @@ function mediaLink(href,file,label,symbol='save',cls=''){
 const posterDownload=()=>hasPrint('potty-steps')?mediaLink('print/potty-steps.pdf','나는 화장실 대장.pdf','화장실 포스터 A4','save','posterLink'):''
 const btn=(action,label,picture,cls='ico')=>'<button class="'+cls+'" data-do="'+action+'" aria-label="'+label+'">'+icon(picture)+(cls==='ico'?'':label)+'</button>'
 const inEnglish=()=>!!book?.en&&state.language==='en'
+function creditButton(b,finished=false){
+ if(!habit(b))return ''
+ const tips=b.guide||b.pages.some(p=>p.note)
+ const label=tips?'함께 읽기와 제작진':'원작과 제작진'
+ if(!tips||finished)return btn('credit',label,'info',finished?'link':'ico')
+ return '<button class="readingTips" data-do="credit" aria-label="'+label+'" aria-haspopup="dialog">'+icon('info')+'<span>함께 읽기</span></button>'
+}
 function reading(p){
  const line=inEnglish()&&p.en?p.en:p
  const child=member()
@@ -8944,7 +8982,7 @@ function openBook(b,listen,replace=false){
  if(!replace)history.pushState({reader:true},'',location.href.split('#')[0]+'#read-'+b.id)
  book=b;panels=b.pages;index=Math.max(0,Math.min(position(b)?.page||0,panels.length-1))
  shelf.hidden=true;reader.hidden=false;hasEnded=false;remainingTime=0
- reader.innerHTML='<div class="rhead"><div class="actions">'+btn('back','책장','back','back')+'<button class="readerName" data-do="readerName" hidden></button></div><strong></strong><div class="actions"><span id="time"></span>'+(b.en?'<button class="language" data-do="language"></button>':'')+(habit(b)?btn('credit',b.guide?'함께 읽기와 제작진':'원작과 제작진','info'):'')+
+ reader.innerHTML='<div class="rhead"><div class="actions">'+btn('back','책장','back','back')+'<button class="readerName" data-do="readerName" hidden></button></div><strong></strong><div class="actions"><span id="time"></span>'+(b.en?'<button class="language" data-do="language"></button>':'')+creditButton(b)+
  '<button class="ico heart" data-like="'+esc(b.id)+'" aria-pressed="'+like(b)+'" aria-label="'+tabs.heart+'">'+icon('heart')+'</button>'+btn('type','큰 글씨','text')+'</div></div>'+
  '<div id="spread"><figure id="art"></figure><div id="words" aria-live="polite"></div></div>'+
  '<div id="warning" role="status"></div><progress id="done" aria-label="읽은 분량"></progress>'+
@@ -9092,7 +9130,8 @@ function paint(dir=0){
   language.textContent=en?'한글':'EN'
   language.setAttribute('aria-label',en?'한국어로 읽고 듣기':'영어로 읽고 듣기')
  }
- const src=['habit-20','habit-24','habit-25','habit-36'].includes(book.id)?editionURL(p.image):p.image
+ $('.rhead .readingTips')?.classList.toggle('hasTip',Boolean(p.note||book.guide))
+ const src=['habit-01','habit-20','habit-24','habit-25','habit-28','habit-34','habit-36'].includes(book.id)?editionURL(p.image):p.image
  const change=art.dataset.image!==src
  const plate=Boolean(book.sourceCover)
  const inline=plate&&p.lettering&&!large
@@ -9285,7 +9324,7 @@ function end(){
  if(state.last===book.id)delete state.last
  save()
  reader.innerHTML='<div class="finish">'+(familyFigures(true)||'<img src="brand.webp" alt="">')+'<h2>'+(tab==='night'?'잘 자, 좋은 꿈 꿔':'우리, 이야기해 볼까?')+'</h2>'+
- (tab==='night'?'':'<p>'+esc(book.question)+'</p>')+'<div class="buttons">'+btn('back','책장으로','back','pill main')+btn('restart','다시 읽기','home','pill')+'</div>'+(habit(book)?btn('credit',book.guide?'함께 읽기와 제작진':'원작과 제작진','info','link'):'')+'</div>'
+ (tab==='night'?'':'<p>'+esc(book.question)+'</p>')+'<div class="buttons">'+btn('back','책장으로','back','pill main')+btn('restart','다시 읽기','home','pill')+'</div>'+creditButton(book,true)+'</div>'
  reader.focus()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)dialog.close();tick()})
@@ -9307,12 +9346,22 @@ function credit(){
   modal('함께 읽기','<div class="attribution"><h3>'+esc(displayTitle(book))+'</h3><p class="guidance"><b>'+ (index+1)+'쪽</b> '+esc(tip)+'</p>'+steps+'<small>원작 《'+esc(title)+'》<br>'+esc(credit)+'<br>제공된 원고를 각색해 그림과 낭독을 더했어요. 읽기 팁은 원고에 있는 내용이에요.</small></div>')
   return
  }
+ // The current page comes first. The rest remain reachable from the end
+ // screen and from wordless plates without adding text to the story.
+ const tips=book.pages.flatMap((page,i)=>page.note?[{page:i+1,tip:page.note}]:[])
+ const current=panels[index]?.note
+ const others=tips.filter(t=>t.page!==index+1)
+ const guidance=(page,tip)=>'<p class="guidance" data-tip="'+page+'"><b>'+page+'쪽</b> '+esc(tip)+'</p>'
+ const readingGuide=tips.length?'<h3>'+esc(displayTitle(book))+'</h3>'+
+  (current?guidance(index+1,current):'')+
+  (others.length?'<details'+(current?'':' open')+'><summary>'+(current?'다른 쪽 읽기 팁':'보호자 읽기 팁')+'</summary>'+others.map(t=>guidance(t.page,t.tip)).join('')+'</details>':'')+
+  '<h3>원작과 제작진</h3>':''
  const logo=credit.startsWith('Book Dash')?'<img class="bookdash" alt="Book Dash" src="habits/book-dash.png"><p>https://bookdash.org/</p>':''
  const notice=['habit-06','habit-07','habit-27','habit-28','habit-29','habit-32'].includes(book.id)
   ?'<p class="guidance">보호자와 함께 읽어 주세요. 가족이 사는 곳과 시설에 따라 행동 요령이 달라질 수 있어요. 실제 상황에서는 현장 안내를 따라 주세요.</p>':''
  const note='원작의 쪽 순서와 구도를 따라 그림을 새로 그렸어요. '+
   (book.wordless?'원작에 글이 없어 그림 순서대로 넘겨 봐요.':'이름과 대사, 사건을 한국 어린이의 일상에 맞게 각색했어요.'+(book.en?' 한국어와 영어로 읽고 들을 수 있어요.':''))
- modal('원작과 제작진','<div class="attribution">'+logo+'<h3>'+esc(title)+'</h3><img class="sourceCover" alt="원작 표지" src="'+esc(book.sourceCover)+'"><p>'+esc(credit)+'</p>'+
+ modal(tips.length?'함께 읽기':'원작과 제작진','<div class="attribution">'+readingGuide+logo+'<h3>'+esc(title)+'</h3><img class="sourceCover" alt="원작 표지" src="'+esc(book.sourceCover)+'"><p>'+esc(credit)+'</p>'+
   '<p>'+note+' 표지 그림과 지면은 톡톡 생활동화에서 구성했어요.</p>'+notice+
   (book.en?.credit?'<p>'+esc(book.en.sourceTitle)+'<br>'+esc(book.en.credit)+'</p><small>'+esc(book.en.url)+'</small>':'')+
   '<p>원작 CC BY '+esc(version)+'</p><small>'+esc(url)+(images?'<br>'+esc(images):'')+'<br>https://creativecommons.org/licenses/by/'+esc(version)+'/</small>'+
