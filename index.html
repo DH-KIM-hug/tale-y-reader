@@ -79,6 +79,7 @@ header .wrap{height:var(--bar)}
 .word{min-width:max-content;justify-self:start;gap:var(--space-2)}
 .word img:first-child{width:var(--icon-size);height:var(--icon-size);border-radius:24%;box-shadow:0 2px 0 #20130018}
 .word .wordmark{width:var(--brand-width);height:auto}
+.sampleTag{border-radius:var(--radius-pill);background:var(--leaf-paper);color:var(--leaf);padding:var(--space-1) var(--space-2);font-size:var(--text-meta);line-height:1.25;white-space:nowrap}
 .night .word .wordmark{background:var(--paper);border-radius:var(--radius-sm);padding:var(--space-1)}
 .actions{gap:var(--space-2)}
 .ico{border-radius:50%;font-size:20px}
@@ -289,10 +290,13 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .studio-entry .muted{margin:10px 0 0}
 /* Illustrated everyday stories */
 .kids button{display:flex;gap:10px;border-radius:var(--radius-pill);min-height:52px;padding:4px 22px 4px 6px}
-.kids button:first-of-type{padding-left:18px}
 .kids img{width:40px;height:40px;object-fit:cover;border-radius:50%}
 .kids [aria-pressed=true]{color:var(--warm);background:var(--ink)}
+.kids button:not(:has(img)){padding-inline:var(--space-4)}
+.habitsTitle h1{white-space:nowrap}
 .habitsTitle small{font:normal .57em Text,sans-serif}
+.habitsTitle .find{flex:1;max-width:390px;min-width:0}
+.habitsTitle .categoryFilter{margin-left:auto}
 #spread.daily .copy{font-size:2.55cqw;width:46cqw;white-space:normal;word-break:keep-all;line-height:1.53;text-wrap:pretty}
 #spread.daily.modernStory .copy{left:4cqw;width:34cqw}
 #spread.daily.modernStory .page09 .copy{width:30cqw}
@@ -327,11 +331,9 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 
 @container screen (width < 600px){
  .kids{gap:6px}
- .kids button,.kids button:first-of-type{padding:4px 9px 4px 4px;gap:var(--space-1);font-size:var(--text-meta);min-height:var(--touch)}
- .kids button:first-of-type{padding-left:9px}
+ .kids button{padding:4px 9px 4px 4px;gap:var(--space-1);font-size:var(--text-meta);min-height:var(--touch)}
  .kids img{width:28px;height:28px}
- .habitsTitle{flex-wrap:wrap}
- .habitsTitle .find{width:50%}
+ .habitsTitle h1{font-size:var(--text-section)}
  #reader .rhead strong{font-size:var(--text-meta)}
 }
 @container screen (orientation:landscape) and (max-height:535px){
@@ -363,7 +365,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .card[data-category="놀이"]{--binding:#80aa45}
 .card[data-category="휴식"]{--binding:#8774c8}
 .card[data-category="안전"]{--binding:#e15d47}
-.sampleBook .face:after{box-shadow:inset 0 0 0 3px var(--binding),inset 6px 0 var(--binding)}
+.card[data-category] .face:after{box-shadow:inset 0 0 0 3px var(--binding),inset 6px 0 var(--binding)}
 .category{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:700;color:var(--ink);margin-right:var(--space-2)}
 .category:before{content:'';background:var(--binding);width:var(--space-1);height:1em;border-radius:var(--radius-pill)}
 .extent{white-space:nowrap}
@@ -650,8 +652,7 @@ main{grid-area:body;min-width:0}
  .shelfTitle:has(.rowArrows[hidden]){min-height:var(--space-8)}
  .bookRow{padding-top:0}
  .bookRow .caption{padding-top:var(--space-1)}
- .bookRow .card{--cover-ratio:1.95}
- .bookRow .sampleBook{--cover-ratio:1.48}
+ .bookRow .card{--cover-ratio:1.48}
  .bookRow .caption strong{font-size:clamp(var(--text-meta),9cqw,var(--text-label));line-height:1.25}
  .bed{padding:var(--space-3) var(--space-4);gap:var(--space-3);border-radius:var(--radius-cover)}
  .bed+section{margin-top:var(--space-3)}
@@ -660,6 +661,20 @@ main{grid-area:body;min-width:0}
  .filters .find{min-width:0;padding-inline:var(--space-2);font-size:var(--text-label)}
  .emptiness{gap:var(--space-3);padding-block:var(--space-4);font-size:var(--text-label)}
  .emptiness img{width:clamp(64px,24cqh,112px)}
+}
+/* Keep both topic rows readable when the second row also has tall covers. */
+@container screen (orientation:landscape) and (min-height:301px) and (max-height:520px){
+ .home{--caption-room:calc(1.25 * var(--text-label) + var(--space-2))}
+ .bookRow .face{
+  width:100%;
+  max-height:max(52px,calc((100cqh - var(--bar) - var(--top) - var(--foot) - var(--touch) - var(--space-8)) / 2 - var(--caption-room)))
+ }
+}
+@container screen (orientation:landscape) and (width < 830px){
+ .home{--caption-room:calc(var(--space-8) + var(--space-1))}
+}
+@container screen (orientation:landscape) and (width < 620px){
+ .home{--caption-room:var(--touch)}
 }
 @container screen (orientation:landscape) and (width < 700px){
  #shell{--grid-gap:var(--space-3);--gutter:var(--space-3)}
@@ -685,13 +700,13 @@ main{grid-area:body;min-width:0}
  #shell{--tab-icon:var(--space-6);--hole-height:28px;--bar:var(--control)}
  .shelfTabs{gap:var(--space-2)}
  nav button{gap:2px}
- .bookRow .sampleBook{--cover-ratio:1.52}
+ .bookRow .card{--cover-ratio:1.52}
 }
 @container screen (orientation:landscape) and (max-height:300px){
  #shell{--tab-gap:0px;--tab-height:clamp(var(--touch),(100cqh - var(--top) - var(--foot) - 8px) / 4,62px)}
  .railBrand{display:none}
  .shelfTabs{padding-block:max(var(--top),var(--space-1)) max(var(--foot),var(--space-1))}
- .bookRow .sampleBook{--cover-ratio:1.55}
+ .bookRow .card{--cover-ratio:1.55}
  .bookRow .caption strong{font-size:var(--text-meta)}
  .emptiness{padding-block:0;gap:var(--space-2)}
  .emptiness img{display:none}
@@ -707,6 +722,17 @@ main{grid-area:body;min-width:0}
 @container screen (width < 380px){
  header .wrap,.word{gap:var(--space-1)}
  .word .wordmark{width:clamp(88px,30cqw,112px)}
+}
+@container screen (width < 550px){
+ .habitsTitle{flex-wrap:wrap}
+ .habitsTitle .find{flex-basis:100%;max-width:none}
+ .habitsTitle h1{font-size:var(--text-body);gap:var(--space-1)}
+ .habitsTitle h1 small{font-size:var(--text-meta)}
+ .habitsTitle select.categories{font-size:var(--text-meta)}
+}
+@container screen (width < 420px){
+ header:has(.resume:not([hidden])) .word img:first-child{display:none}
+ .sampleTag{padding-inline:var(--space-1)}
 }
 </style>
 <style>/* Shared by the native shelf, the Mac edition and the mobile web app. */
@@ -843,7 +869,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 <nav aria-label="책장 메뉴" role="tablist"></nav>
 </div>
 <header><div class="wrap">
-<button class="word" data-go="home"><img src="brand.webp" width="46" height="46" alt=""><img class="wordmark" src="wordmark.png" alt="톡톡 생활동화"></button>
+<button class="word" data-go="home"><img src="brand.webp" width="46" height="46" alt=""><img class="wordmark" src="wordmark.png" alt="톡톡 생활동화"><span class="sampleTag" hidden>샘플</span></button>
 <div class="actions"><button class="resume" hidden></button><button class="ico" data-do="search" aria-label="동화 찾기"></button><button class="ico parent" aria-label="보호자" data-do="adult"></button></div>
 </div></header>
 <main class="wrap" id="shelfPanel" role="tabpanel" tabindex="0"></main>
@@ -8694,7 +8720,20 @@ nav.addEventListener('keydown',e=>{
  go(keys[(next+keys.length)%keys.length]);$('#tab-'+tab).focus({preventScroll:true})
 })
 const groups={any:'전체',habit:'생활동화',original:'창작동화'}
-const storyIDs=['cloud-factory','red-car','unicorn','witch-candy']
+// A book's shelf topic is independent of its edition, purchase and reader.
+const shelves=[
+ ['스스로','스스로 척척','sunrise'],['식사','즐거운 식사','meal'],
+ ['청결','깨끗이 씻어요','water'],['마음','마음과 친구','heart'],
+ ['놀이','신나는 놀이','ball'],['휴식','포근한 휴식','night'],['안전','안전 약속','safe']
+]
+const originalTopics={
+ 'cloud-factory':{category:'마음',topic:'친구에게 용기 주기'},
+ 'red-car':{category:'마음',topic:'도움 청하기'},
+ unicorn:{category:'마음',topic:'배려와 나눔'},
+ 'witch-candy':{category:'놀이',topic:'색깔 섞기'}
+}
+const storyIDs=Object.keys(originalTopics)
+const categories=shelves.map(([key])=>key)
 const bridge=window.webkit?.messageHandlers?.shelf
 const storeKey='taley.reader.2'
 let state={}
@@ -8705,7 +8744,7 @@ const originals=(window.familyBooks||[]).filter(b=>storyIDs.includes(b.story)&&b
 const habits=(window.habitBooks||[]).filter(b=>b.origin==='habit'&&/^habit-(0[1-9]|[12]\d|3\d)$/.test(b.id))
 const habit=b=>b.origin==='habit'
 const original=b=>b.origin==='original'
-let protagonist='',category=''
+let category=''
 // These are transient cutouts from the signed-in app. Never infer an account
 // from a sample character name, a favourite or a previously cached order.
 let readingFamily=[],readerIndex=0
@@ -8726,7 +8765,7 @@ function refreshReader(){
 }
 function familyFigures(includeGuest){
  const child=member()
- if(!child)return ''
+ if(!child?.lead)return ''
  const guest=includeGuest&&child.guest
  return '<span aria-hidden="true" class="familyFigures"><img alt="" src="'+child.lead+'">'+
    (guest?'<img class="visitor" alt="" src="'+guest+'">':'')+'</span>'
@@ -8734,13 +8773,15 @@ function familyFigures(includeGuest){
 window.setReadingFamily=rows=>{
  if(!bridge)return
  const isArt=s=>typeof s==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(s)
- readingFamily=rows.filter(r=>isArt(r.lead)&&typeof r.name==='string'&&r.name.trim()).map(r=>({
-  name:r.name.trim().normalize(),lead:r.lead,guest:isArt(r.guest)?r.guest:null
+ const family=rows.filter(r=>(r.lead==null||isArt(r.lead))&&typeof r.name==='string'&&r.name.trim()).map(r=>({
+  name:r.name.trim().normalize(),lead:r.lead,guest:r.lead&&isArt(r.guest)?r.guest:null
  }))
- readerIndex=0
- protagonist=''
+ const sameReaders=family.length===readingFamily.length&&family.every((r,i)=>r.name===readingFamily[i].name)
+ readingFamily=family
+ if(!sameReaders){readerIndex=0;query='';category=''}
  refreshReader()
 }
+const readerLabel=r=>(r.lead?'<img alt="" src="'+r.lead+'">':'')+esc(r.name)
 function drawFamily(){
  const child=member(),pick=$('.readerName')
  pick.hidden=!child
@@ -8758,11 +8799,20 @@ function drawFamily(){
  const last=index===panels.length-1
  if((!index||last)&&!panels[index].silent&&!$('.lettered'))$('#words').insertAdjacentHTML('beforeend',familyFigures(last))
 }
-let books=[...originals,...habits]
+function shelfBooks(nativeBooks=[]){
+ const editions=[...nativeBooks,...originals].map(b=>({...b,...originalTopics[b.story]}))
+ // Sort a copy. Page references and saved progress still use the source IDs.
+ return [...editions,...habits].sort((a,b)=>categories.indexOf(a.category)-categories.indexOf(b.category))
+}
+let books=shelfBooks()
 const get=id=>books.find(b=>b.id===id)
 const cover=b=>habit(b)?(b.coverImage||b.pages[0].image):'jacket-'+b.story+'.jpg'
 const subject=b=>b.topic.replaceAll(' · ', ', ')
-const meta=b=>habit(b)?esc(subject(b))+' <span class="extent">'+b.pages.length+'쪽</span>':esc(b.cast||groups[b.origin])
+function meta(b){
+ const topic=subject(b)
+ const label=topic.startsWith(b.category+' ')?topic.slice(b.category.length+1):topic
+ return esc(label)+(habit(b)?' <span class="extent">'+b.pages.length+'쪽</span>':'')
+}
 const like=b=>state.likes.includes(b.id)
 const heart=b=>'<button class="like" data-like="'+esc(b.id)+'" aria-label="'+esc(displayTitle(b))+' '+tabs.heart+'" aria-pressed="'+like(b)+'">'+icon('heart')+'</button>'
 const isGroup=(b,name)=>name==='any'||name===b.origin
@@ -8775,23 +8825,17 @@ let deadline=0,interval,focusBeforeDialog,hasEnded=false,remainingTime=0
 function card(b){
  const pos=position(b), pct=pos?.of?Math.round(100*(pos.page+1)/pos.of):0
  const preview=tab==='home'
- const binding=habit(b)?' data-category="'+esc(b.category)+'"':''
- const group=habit(b)?'<span class="category">'+esc(b.category)+'</span>':''
+ const binding=' data-category="'+esc(b.category)+'"'
+ const group='<span class="category">'+esc(b.category)+'</span>'
  const hint=pct?(pos.page+1)+'쪽부터 이어 읽기':state.complete.includes(progressKey(b))?'다 읽었어요':meta(b)
  return '<div class="card'+(habit(b)?' sampleBook':'')+'"'+binding+'><button class="book" data-read="'+esc(b.id)+'"><span class="face">'+
   '<img loading="lazy" class="'+(original(b)?'original':'')+'" alt="" src="'+cover(b)+'">'+
   (pct?'<i style="width:'+pct+'%"></i>':'')+'</span><span class="caption"><strong>'+esc(displayTitle(b))+'</strong>'+
   (preview?'':'<small>'+group+hint+'</small>')+'</span></button>'+(preview?'':heart(b))+'</div>'
 }
-const shelves=[
- ['스스로','스스로 척척','sunrise'],['original','창작동화','pencil'],
- ['식사','즐거운 식사','meal'],['청결','깨끗이 씻어요','water'],
- ['마음','마음과 친구','heart'],['놀이','신나는 놀이','ball'],
- ['휴식','포근한 휴식','night'],['안전','안전 약속','safe']
-]
 function home(){
  return shelves.map(([key,title,symbol],i)=>{
-  const set=books.filter(b=>key==='original'?original(b):habit(b)&&b.category===key)
+  const set=books.filter(b=>b.category===key)
   if(!set.length)return ''
   return '<section class="shelfGroup" aria-labelledby="shelf-'+i+'"><div class="shelfTitle"><h2 id="shelf-'+i+'">'+icon(symbol)+title+'</h2>'+
    '<div class="rowArrows" hidden><button data-shift="-1" aria-label="'+title+' 앞쪽 책">'+icon('left')+'</button>'+
@@ -8820,38 +8864,46 @@ function resumeButton(){
 }
 function empty(msg){return '<div class="emptiness"><img src="brand.webp" alt=""><p>'+msg+'</p><button class="pill main" data-go="all">모든 책 보기</button></div>'}
 function results(){
- const matches=books.filter(b=>isGroup(b,filter)&&(!protagonist||b.child===protagonist)&&(!category||b.category===category)&&[displayTitle(b),b.searchAlias&&childLine(b.searchAlias,readingFamily[readerIndex]?.name||b.child),b.translationTitle,b.previousTitle,b.source?.title,habit(b)?'꿀떡이':'',habit(b)&&readingFamily.length?'':b.cast,b.category,b.topic].join(' ').normalize().replace(/\s/g,'').includes(query.normalize().replace(/\s/g,'')))
+ const term=query.normalize().replace(/\s/g,'')
+ const matches=books.filter(b=>{
+  if(!isGroup(b,filter)||(category&&b.category!==category))return false
+  if(!term)return true
+  const reader=habit(b)&&readingFamily[readerIndex]
+  return [displayTitle(b),b.searchAlias&&childLine(b.searchAlias,reader?.name||b.child),
+   b.translationTitle,b.previousTitle,b.source?.title,habit(b)?'꿀떡이':'',reader?'':b.cast,
+   b.category,b.topic,shelves[categories.indexOf(b.category)]?.[1]
+  ].join(' ').normalize().replace(/\s/g,'').includes(term)
+ })
  $('#matches').innerHTML=matches.length?matches.map(card).join(''):'<p style="grid-column:1/-1;padding:32px 5px">찾는 책이 없어요. 다른 제목이나 분류로 찾아보세요.</p>'
  $('#count').textContent=matches.length+'권'
 }
 function all(){
  if(filter==='habit'){
-  const kids=['',...new Set(habits.map(b=>b.child))]
-  const categories=['',...new Set(habits.map(b=>b.category))]
-  return '<div class="row habitsTitle"><h1>생활동화 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="생활동화 찾기" type="search" placeholder="제목, 주제 검색" value="'+esc(query)+'"></div>'+
-   '<div class="rail kids" aria-label="생활습관과 표지 속 아이 고르기"><label class="categoryFilter"><select class="categories" aria-label="생활습관 고르기">'+
-   categories.map(c=>'<option value="'+esc(c)+'" '+(c===category?'selected':'')+'>'+esc(c||'모든 습관')+'</option>').join('')+'</select>'+icon('right')+'</label>'+(readingFamily.length?readingFamily.map((r,i)=>
-    '<button data-reader="'+i+'" aria-pressed="'+(readerIndex===i)+'"><img alt="" src="'+r.lead+'">'+esc(r.name)+'</button>'
-   ).join(''):kids.map(name=>{
-    const b=habits.find(b=>b.child===name)
-    return '<button data-kid="'+esc(name)+'" aria-pressed="'+(name===protagonist)+'">'+(b?'<img alt="" src="'+cover(b)+'">':icon('habit'))+esc(name||'전체')+'</button>'
-   }).join(''))+'</div><div class="grid all habitsGrid" id="matches"></div>'
+  const title=readingFamily.length?'생활동화':'생활동화 샘플'
+  const readers=readingFamily.length?'<div class="rail kids" role="group" aria-label="39권을 읽을 아이">'+readingFamily.map((r,i)=>
+   '<button data-reader="'+i+'" aria-pressed="'+(readerIndex===i)+'">'+readerLabel(r)+'</button>'
+  ).join('')+'</div>':''
+  return '<div class="row habitsTitle"><h1>'+title+' <small id="count" class="muted" aria-live="polite"></small></h1>'+
+   '<label class="categoryFilter"><select class="categories" aria-label="생활습관 고르기">'+
+   ['',...categories].map(c=>'<option value="'+esc(c)+'" '+(c===category?'selected':'')+'>'+esc(c||'모든 습관')+'</option>').join('')+'</select>'+icon('right')+'</label>'+
+   '<input class="find" aria-label="생활동화 찾기" type="search" placeholder="제목, 주제 검색" value="'+esc(query)+'"></div>'+
+   readers+'<div class="grid all habitsGrid" id="matches"></div>'
  }
  const chips=Object.entries(groups).filter(([k])=>books.some(b=>isGroup(b,k)))
  return '<div class="filters"><div class="row"><h1>모든 책 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="동화 찾기" type="search" placeholder="제목, 이름 검색" value="'+esc(query)+'"></div>'+
   '<div class="rail" aria-label="분류">'+chips.map(([k,v])=>'<button data-chip="'+k+'" aria-pressed="'+(filter===k)+'">'+v+'</button>').join('')+'</div></div><div class="grid all" id="matches"></div>'
 }
 function bedtime(){
- const list=books.slice().sort((a,b)=>(a.duration||300000)-(b.duration||300000))
  return '<section class="bed"><img src="jacket-bedtime.jpg" alt=""><div><h1>'+icon('night')+'잠자리 타이머</h1><p>한 권이 끝나거나 정한 시간이 되면 멈춰요.</p></div><div class="rail" role="group" aria-label="낭독 시간">'+
  [0,5,10,20].map(n=>'<button aria-pressed="'+(state.timer===n)+'" data-timer="'+n+'">'+(n?n+'분':'한 권')+'</button>').join('')+'</div></section>'+
- '<section><div class="row"><h2>오늘 밤 들을 이야기</h2></div><div class="grid all">'+list.map(card).join('')+'</div></section>'
+ '<section><div class="row"><h2>오늘 밤 들을 이야기</h2></div><div class="grid all">'+books.map(card).join('')+'</div></section>'
 }
 function render(){
  document.documentElement.classList.toggle('night',tab==='night')
  document.title=tabs[tab]+' · 톡톡 생활동화'
  $('[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()
  selectTab()
+ $('.sampleTag').hidden=!!readingFamily.length||(tab==='all'&&filter==='habit')
  resumeButton()
  const favorites=books.filter(like)
  main.classList.toggle('home',tab==='home')
@@ -8862,13 +8914,13 @@ function render(){
 }
 window.setNativeBooks=rows=>{
  const nativeBooks=rows.filter(b=>storyIDs.includes(b.story)).map(b=>({...b,origin:'original',native:true}))
- books=[...nativeBooks,...originals,...habits]
+ books=shelfBooks(nativeBooks)
  if(!book)render()
 }
 function go(t,g='any'){
  if(t==='all'&&!books.some(original))g='habit'
  if(g==='habit'||location.hash==='#habits')history.replaceState(null,'',location.href.split('#')[0]+(g==='habit'?'#habits':''))
- protagonist='';category='';tab=t;filter=g;query='';render();scroller.scrollTop=0;main.focus({preventScroll:true})
+ category='';tab=t;filter=g;query='';render();scroller.scrollTop=0;main.focus({preventScroll:true})
  if(g!=='any'&&g!=='habit')$('[data-chip="'+g+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function flip(id){
@@ -8919,7 +8971,7 @@ function openBook(b,listen,replace=false){
  '<div id="warning" role="status"></div><progress id="done" aria-label="읽은 분량"></progress>'+
  '<div class="rbar"><div class="actions">'+btn('prev','이전','left','prev')+'<button class="steps" data-do="jump" aria-label="쪽 고르기"></button></div>'+
  btn('toggle',playLabel(b),b.wordless?'play':'sound','pill main play')+btn('next','다음','right','next')+'</div>'
- document.title=b.title+' · 톡톡 생활동화'
+ document.title=displayTitle(b)+' · 톡톡 생활동화'
  reader.focus();scroller.scrollTop=0
  paint();seek(listen)
 }
@@ -8951,7 +9003,7 @@ function deepLink(){
  const b=reading&&get(location.hash.slice(6))
  if(reading&&!b)history.replaceState(null,'',location.href.split('#')[0])
  if(location.hash==='#habits'||(b&&habit(b))){
-  tab='all';filter='habit';protagonist='';category='';render()
+  tab='all';filter='habit';category='';render()
  }
  if(b&&!b.native)openBook(b,false,true)
 }
@@ -9376,7 +9428,7 @@ const actions={
  back,jump,
  readerName(){
   modal('누구의 책으로 읽을까?', '<div class="list">'+readingFamily.map((r,i)=>
-   '<button class="readerOption" data-reader="'+i+'" aria-pressed="'+(i===readerIndex)+'"><img alt="" src="'+r.lead+'">'+esc(r.name)+'</button>').join('')+'</div>')
+   '<button class="readerOption" data-reader="'+i+'" aria-pressed="'+(i===readerIndex)+'">'+readerLabel(r)+'</button>').join('')+'</div>')
  },
  plate(){
   const zoom=$('#spread').classList.toggle('expanded')
@@ -9432,11 +9484,7 @@ function onShelfClick(e){
   const row=el.closest('.shelfGroup').querySelector('.bookRow')
   row.scrollBy({left:Number(a.shift)*row.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
- else if(a.kid!==undefined){
-  protagonist=a.kid
-  main.querySelectorAll('[data-kid]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
-  results()
- }else if(a.chip==='habit')go('all','habit')
+ else if(a.chip==='habit')go('all','habit')
  else if(a.chip){
   filter=a.chip
   document.querySelectorAll('[data-chip]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
@@ -9447,7 +9495,11 @@ function onShelfClick(e){
   document.querySelectorAll('[data-timer]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
  }else if(a.read||a.listen)openBook(get(a.read||a.listen),!!a.listen||tab==='night')
  else if(a.page!==undefined){dialog.close();step(Number(a.page))}
- else if(a.reader!==undefined&&readingFamily[Number(a.reader)]){readerIndex=Number(a.reader);refreshReader()}
+ else if(a.reader!==undefined&&readingFamily[Number(a.reader)]){
+  readerIndex=Number(a.reader)
+  if(!book){query='';category=''}
+  refreshReader()
+ }
  else if(a.do)actions[a.do]()
 }
 main.addEventListener('input',e=>{if(e.target.matches('.find')){query=e.target.value;results()}})
