@@ -24,10 +24,12 @@
 
 <link rel="icon" href="brand.webp">
 <link rel="apple-touch-icon" href="touch.png">
-<style>@font-face{font-family:Hand;font-weight:700;font-display:swap;src:url(title.woff2) format('woff2')}
-@font-face{font-family:Text;font-display:swap;src:url(text.woff2) format('woff2')}
+<style>@font-face{font-family:Pretendard;font-weight:100 900;font-display:swap;src:url(PretendardVariable.woff2) format('woff2')}
+@font-face{font-family:"Gowun Dodum";font-display:swap;src:url(text.woff2) format('woff2')}
 /* DESIGN.md — shared shelf and controls. Book art keeps its own proportions. */
 :root{
+ --font-ui:Pretendard,"Apple SD Gothic Neo",sans-serif;
+ --font-story:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
  --radius-sm:12px;--radius-cover:16px;--radius-panel:24px;--radius-pill:999px;
@@ -38,7 +40,7 @@
  --leaf:#176348;--leaf-paper:#e3f0de;
  --action:#bf3d20;--action-edge:#8a2c17;--paper:#fbfcfd;
 }
-:root{--ink:#302d35;--dim:#665e5d;--warm:var(--paper);--card:#fff;--hot:#c44026;--soft:#edf2f6;--rule:#d9e1e6;--ease:cubic-bezier(.22,1,.36,1);--top:env(safe-area-inset-top,0px);--foot:env(safe-area-inset-bottom,0px);font:var(--text-body)/1.5 Text,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--warm);word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+:root{--ink:#302d35;--dim:#665e5d;--warm:var(--paper);--card:#fff;--hot:#c44026;--soft:#edf2f6;--rule:#d9e1e6;--ease:cubic-bezier(.22,1,.36,1);--top:env(safe-area-inset-top,0px);--foot:env(safe-area-inset-bottom,0px);font:var(--text-body)/1.5 var(--font-ui);color:var(--ink);background:var(--warm);word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
 :root.night{--ink:#fff6e6;--dim:#d0d7ed;--warm:#14203b;--card:#253451;--hot:#ffce72;--soft:#314064;--rule:#3f5070;color-scheme:dark;--leaf:#ffda88;--leaf-paper:#314064}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -141,6 +143,7 @@ dialog .list{display:grid;margin:12px 0;gap:var(--space-2)}
 .list [data-page] b{flex:none;color:var(--leaf)}
 .muted{color:var(--dim);font-size:.9rem}
 dialog input,dialog select{margin-top:8px}
+#spread,.finish p,#preview{font-family:var(--font-story)}
 #preview{padding:16px;background:var(--soft);border-radius:13px}
 #reader{min-height:100cqh;display:flex;align-items:stretch;flex-direction:column;justify-content:space-between;padding:max(10px,var(--top)) max(16px,var(--right)) max(12px,var(--foot)) max(16px,var(--left))}
 .rhead,.rbar{width:min(1330px,100%);margin-inline:auto;flex:none}
@@ -252,7 +255,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .passage:not(.left,.right){text-align:center}
 .passage.right{text-align:right}
 .passage .speech{color:var(--voice)}
-.passage:is(.sound,.call,.rain,.fade,.whisper){font:700 var(--call)/1.08 Hand,sans-serif;letter-spacing:-.02em;color:var(--voice);text-shadow:0 1px 3px #fff9}
+.passage:is(.sound,.call,.rain,.fade,.whisper){font:700 var(--call)/1.08 var(--font-story);letter-spacing:-.02em;color:var(--voice);text-shadow:0 1px 3px #fff9}
 .passage.sound{font-size:var(--sound)}
 .passage.whisper{font-size:3.65cqw}
 .passage.rain{font-size:6cqw;text-align:left;line-height:1.45}
@@ -285,7 +288,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 @container screen (orientation:portrait) and (max-height:660px){#words{font-size:19px;line-height:1.5}#art img{max-height:38cqh}}
 
 .studio-entry{background:var(--card);border-radius:18px;padding:20px;margin:20px auto;box-shadow:0 2px 0 var(--rule)}
-.studio-entry h3{font:700 29px/1.15 Hand,sans-serif}
+.studio-entry h3{font:700 29px/1.15 var(--font-ui)}
 .studio-entry .link{padding:0 8px;text-decoration:underline;text-underline-offset:4px}
 .studio-entry .muted{margin:10px 0 0}
 /* Illustrated everyday stories */
@@ -294,7 +297,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .kids [aria-pressed=true]{color:var(--warm);background:var(--ink)}
 .kids button:not(:has(img)){padding-inline:var(--space-4)}
 .habitsTitle h1{white-space:nowrap}
-.habitsTitle small{font:normal .57em Text,sans-serif}
+.habitsTitle small{font:normal .57em var(--font-ui)}
 .habitsTitle .find{flex:1;max-width:390px;min-width:0}
 .habitsTitle .categoryFilter{margin-left:auto}
 #spread.daily .copy{font-size:2.55cqw;width:46cqw;white-space:normal;word-break:keep-all;line-height:1.53;text-wrap:pretty}
@@ -316,7 +319,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .guidance b{margin-right:.4em}
 .routine{display:block;width:min(100%,360px);margin:12px auto 24px;border-radius:8px}
 .attribution{overflow-wrap:anywhere;user-select:text}
-.attribution small{display:block;font-family:system-ui,sans-serif}
+.attribution small{display:block}
 .attribution .bookdash{max-width:115px;max-height:52px;object-fit:contain}
 .finish .link{margin:12px auto 0}
 @container screen (orientation:portrait){
@@ -348,7 +351,7 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
  .grid.all{gap:var(--space-4)}
  .row{margin-bottom:var(--space-2)}
  .row h1{font-size:var(--text-page)}
- .row h1 small{font:400 var(--text-meta)/1.2 Text,sans-serif}
+ .row h1 small{font:400 var(--text-meta)/1.2 var(--font-ui)}
  .rail{padding-block:var(--space-1) var(--space-3)}
 }
 @container screen (orientation:landscape) and (max-height:520px) and (width < 760px){
@@ -566,7 +569,7 @@ select.categories{appearance:none;-webkit-appearance:none;cursor:pointer;width:a
 nav{flex-direction:column;width:100%;gap:var(--tab-gap);isolation:isolate}
 nav button{
  flex-direction:column;gap:var(--space-1);height:var(--tab-height);width:100%;border-radius:var(--radius-cover);
- font-size:var(--text-meta);line-height:1.2;white-space:nowrap;color:var(--tab-off)
+ font-size:var(--text-meta);font-weight:600;line-height:1.2;white-space:nowrap;color:var(--tab-off)
 }
 nav button:focus-visible,.bookRow .book:focus-visible{outline-offset:-3px}
 nav button:active{transform:none}
@@ -576,12 +579,13 @@ nav button:active svg{transform:scale(.94)}
  border-radius:var(--radius-pill);transition:box-shadow .18s var(--ease),background-color .18s
 }
 .hole svg{position:relative;z-index:1;width:var(--tab-icon);height:var(--tab-icon);fill:currentColor;stroke:none}
-nav [aria-selected=true]{color:var(--tab-on);-webkit-text-stroke:.45px}
+nav [aria-selected=true]{color:var(--tab-on);font-weight:800}
 /* The moving highlight stays behind every label as it crosses the rail. */
 .tabPill{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
 .tabPill,.resume{background:var(--card);box-shadow:var(--lift)}
 .night .tabPill{background:var(--soft)}
-header{grid-area:head;min-width:0}
+header{grid-area:head;min-width:0;position:sticky;top:0;z-index:4;background:inherit}
+main :is(.shelfGroup,button,input,select){scroll-margin-top:calc(var(--top) + var(--bar))}
 header .ico{color:var(--tab-off)}
 header .ico svg{width:var(--space-6);height:var(--space-6)}
 .word img:first-child{display:none}
@@ -591,7 +595,7 @@ header .ico svg{width:var(--space-6);height:var(--space-6)}
 main{grid-area:body;min-width:0}
 .shelfTitle,.shelfTitle h2,.rowArrows{display:flex;align-items:center}
 .shelfTitle{justify-content:space-between;min-height:var(--touch)}
-.shelfTitle h2{font-size:var(--text-section);gap:var(--space-2);color:var(--tab-on);-webkit-text-stroke:.45px}
+.shelfTitle h2{font-size:var(--text-section);gap:var(--space-2);color:var(--tab-on);font-weight:750}
 .shelfTitle h2 svg{color:var(--tab-off);width:1.15em;height:1.15em;stroke-width:2.25}
 .rowArrows button{color:var(--tab-off);border-radius:50%}
 .rowArrows svg{width:var(--space-5);height:var(--space-5)}
@@ -606,7 +610,7 @@ main{grid-area:body;min-width:0}
 }
 .bookRow .face{box-shadow:var(--lift)}
 .bookRow .caption{padding-top:var(--space-2)}
-.bookRow .caption strong{padding:0;text-align:center;text-wrap:balance;font-size:clamp(var(--text-meta),9.4cqw,19px);-webkit-text-stroke:.25px}
+.bookRow .caption strong{padding:0;text-align:center;text-wrap:balance;font-size:clamp(var(--text-meta),9.4cqw,19px);font-weight:650}
 .shelfGroup+.shelfGroup{margin-top:var(--space-4)}
 @media (hover:hover){
  .rowArrows button:enabled:hover,nav [aria-selected=false]:hover .hole{background:var(--soft)}
@@ -641,7 +645,7 @@ main{grid-area:body;min-width:0}
 @container screen (orientation:landscape) and (max-height:520px){
  #shell{
   --rail-width:80px;--tab-icon:28px;--hole-width:52px;--hole-height:34px;
-  --tab-gap:var(--space-1);--tab-height:clamp(var(--touch),(100cqh - var(--foot) - var(--top) - 84px)/4,66px);
+  --tab-gap:var(--space-2);--tab-height:clamp(var(--touch),(100cqh - var(--foot) - var(--top) - 84px)/3,76px);
   --bar:var(--control);--text-section:var(--text-body);--covers:4
  }
  .shelfTabs{gap:var(--space-4);padding-block:max(var(--top),var(--space-2)) max(var(--foot),var(--space-1))}
@@ -703,7 +707,7 @@ main{grid-area:body;min-width:0}
  .bookRow .card{--cover-ratio:1.52}
 }
 @container screen (orientation:landscape) and (max-height:300px){
- #shell{--tab-gap:0px;--tab-height:clamp(var(--touch),(100cqh - var(--top) - var(--foot) - 8px) / 4,62px)}
+ #shell{--tab-gap:0px;--tab-height:clamp(var(--touch),(100cqh - var(--top) - var(--foot) - 8px) / 3,72px)}
  .railBrand{display:none}
  .shelfTabs{padding-block:max(var(--top),var(--space-1)) max(var(--foot),var(--space-1))}
  .bookRow .card{--cover-ratio:1.55}
@@ -870,7 +874,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 </div>
 <header><div class="wrap">
 <button class="word" data-go="home"><img src="brand.webp" width="46" height="46" alt=""><img class="wordmark" src="wordmark.png" alt="톡톡 생활동화"><span class="sampleTag" hidden>샘플</span></button>
-<div class="actions"><button class="resume" hidden></button><button class="ico" data-do="search" aria-label="동화 찾기"></button><button class="ico parent" aria-label="보호자" data-do="adult"></button></div>
+<div class="actions"><button class="resume" hidden></button><button class="ico" data-do="search" aria-label="동화 찾기" aria-controls="shelfPanel" aria-expanded="false"></button><button class="ico parent" aria-label="보호자" data-do="adult"></button></div>
 </div></header>
 <main class="wrap" id="shelfPanel" role="tabpanel" tabindex="0"></main>
 </div>
@@ -8685,11 +8689,11 @@ const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path class="fill" '
 const shelf=$('#shell'),reader=$('#reader'),main=$('main'),nav=$('nav'),dialog=$('#modal'),sound=$('audio')
 const phone=document.documentElement.classList.contains('phone')
 const scroller=phone?$('#app'):document.scrollingElement
-const tabs={home:'동화 읽기',night:'읽어 주기',all:'모든 책',heart:'좋아요'}
+const tabs={home:'동화 읽기',night:'읽어 주기',heart:'좋아요'}
 const tabIcons={
  home:'M2.5 5.2c3.2-1.3 6.3-1.1 9 .9v14.2c-2.7-1.7-5.8-1.9-9-.7zM21.5 5.2c-3.2-1.3-6.3-1.1-9 .9v14.2c2.7-1.7 5.8-1.9 9-.7z',
  night:'M21 13.2A9.2 9.2 0 1 1 10.8 3a7.4 7.4 0 0 0 10.2 10.2z M18.6 2.6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z',
- all:'M2 4h5v16H2z M8.5 3h4v17h-4z M14 5l4.6-1.2 3.6 15.4-4.6 1.1z',heart:shapes.heart
+ heart:shapes.heart
 }
 nav.innerHTML=Object.entries(tabs).map(([k,t])=>'<button role="tab" id="tab-'+k+'" data-go="'+k+'" aria-controls="shelfPanel">'+
  '<span class="hole"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+tabIcons[k]+'"/></svg></span>'+t+'</button>').join('')
@@ -8820,11 +8824,12 @@ const isGroup=(b,name)=>name==='any'||name===b.origin
 const progressKey=b=>b.sourceCover?b.id+'@'+b.edition:b.id
 const position=b=>state.positions[progressKey(b)]
 const playLabel=b=>b?.wordless?'자동 넘김':'듣기'
-let tab='home',filter='any',query='',returnY=0,rowOffsets=[],returnFocus,book,index=0,panels=[],large=!!state.large
+// A filter opens search within the reading tab. Without one, show the topic rows.
+let tab='home',filter=null,query='',beforeSearch,readerScroll,returnFocus,book,index=0,panels=[],large=!!state.large
 let deadline=0,interval,focusBeforeDialog,hasEnded=false,remainingTime=0
 function card(b){
  const pos=position(b), pct=pos?.of?Math.round(100*(pos.page+1)/pos.of):0
- const preview=tab==='home'
+ const preview=tab==='home'&&!filter
  const binding=' data-category="'+esc(b.category)+'"'
  const group='<span class="category">'+esc(b.category)+'</span>'
  const hint=pct?(pos.page+1)+'쪽부터 이어 읽기':state.complete.includes(progressKey(b))?'다 읽었어요':meta(b)
@@ -8856,13 +8861,13 @@ new ResizeObserver(()=>main.querySelectorAll('.bookRow').forEach(updateArrows)).
 main.addEventListener('scroll',e=>{if(e.target.matches('.bookRow'))updateArrows(e.target)},true)
 function resumeButton(){
  const last=get(state.last),button=$('.resume')
- button.hidden=tab!=='home'||!last||!position(last)
+ button.hidden=tab!=='home'||!!filter||!last||!position(last)
  if(button.hidden){delete button.dataset.read;button.replaceChildren();return}
  button.dataset.read=last.id
  button.setAttribute('aria-label',displayTitle(last)+' 이어 읽기')
  button.innerHTML='<img alt="" src="'+cover(last)+'"><span>이어 읽기</span>'+icon('right')
 }
-function empty(msg){return '<div class="emptiness"><img src="brand.webp" alt=""><p>'+msg+'</p><button class="pill main" data-go="all">모든 책 보기</button></div>'}
+function empty(msg){return '<div class="emptiness"><img src="brand.webp" alt=""><p>'+msg+'</p><button class="pill main" data-go="home">동화 읽기</button></div>'}
 function results(){
  const term=query.normalize().replace(/\s/g,'')
  const matches=books.filter(b=>{
@@ -8877,7 +8882,7 @@ function results(){
  $('#matches').innerHTML=matches.length?matches.map(card).join(''):'<p style="grid-column:1/-1;padding:32px 5px">찾는 책이 없어요. 다른 제목이나 분류로 찾아보세요.</p>'
  $('#count').textContent=matches.length+'권'
 }
-function all(){
+function searchPanel(){
  if(filter==='habit'){
   const title=readingFamily.length?'생활동화':'생활동화 샘플'
   const readers=readingFamily.length?'<div class="rail kids" role="group" aria-label="39권을 읽을 아이">'+readingFamily.map((r,i)=>
@@ -8890,7 +8895,7 @@ function all(){
    readers+'<div class="grid all habitsGrid" id="matches"></div>'
  }
  const chips=Object.entries(groups).filter(([k])=>books.some(b=>isGroup(b,k)))
- return '<div class="filters"><div class="row"><h1>모든 책 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="동화 찾기" type="search" placeholder="제목, 이름 검색" value="'+esc(query)+'"></div>'+
+ return '<div class="filters"><div class="row"><h1>동화 찾기 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="동화 찾기" type="search" placeholder="제목, 이름 검색" value="'+esc(query)+'"></div>'+
   '<div class="rail" aria-label="분류">'+chips.map(([k,v])=>'<button data-chip="'+k+'" aria-pressed="'+(filter===k)+'">'+v+'</button>').join('')+'</div></div><div class="grid all" id="matches"></div>'
 }
 function bedtime(){
@@ -8900,28 +8905,43 @@ function bedtime(){
 }
 function render(){
  document.documentElement.classList.toggle('night',tab==='night')
- document.title=tabs[tab]+' · 톡톡 생활동화'
+ document.title=(filter?'동화 찾기':tabs[tab])+' · 톡톡 생활동화'
  $('[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()
  selectTab()
- $('.sampleTag').hidden=!!readingFamily.length||(tab==='all'&&filter==='habit')
+ $('.sampleTag').hidden=!!readingFamily.length||filter==='habit'
+ const search=$('[data-do=search]')
+ search.setAttribute('aria-expanded',String(!!filter))
+ search.setAttribute('aria-label',filter?'검색 닫기':'동화 찾기')
+ search.innerHTML=icon(filter?'close':'search')
  resumeButton()
  const favorites=books.filter(like)
- main.classList.toggle('home',tab==='home')
- main.innerHTML=tab==='home'?home():tab==='night'?bedtime():tab==='all'?all():
- '<div class="row"><h1>'+icon('heart')+tabs.heart+'</h1></div>'+(favorites.length?'<div class="grid all">'+favorites.map(card).join('')+'</div>':empty('책 옆의 하트를 누르면 여기에 모여요.'))
- if(tab==='all')results()
- if(tab==='home')main.querySelectorAll('.bookRow').forEach(updateArrows)
+ main.classList.toggle('home',tab==='home'&&!filter)
+ main.innerHTML=filter?searchPanel():tab==='home'?home():tab==='night'?bedtime():
+ '<div class="row"><h1>'+icon('heart')+tabs.heart+'</h1></div>'+(favorites.length?'<div class="grid all">'+favorites.map(card).join('')+'</div>':empty('동화를 읽을 때 하트를 누르면 여기에 모여요.'))
+ if(filter)results()
+ else if(tab==='home')main.querySelectorAll('.bookRow').forEach(updateArrows)
 }
 window.setNativeBooks=rows=>{
  const nativeBooks=rows.filter(b=>storyIDs.includes(b.story)).map(b=>({...b,origin:'original',native:true}))
  books=shelfBooks(nativeBooks)
  if(!book)render()
 }
-function go(t,g='any'){
- if(t==='all'&&!books.some(original))g='habit'
- if(g==='habit'||location.hash==='#habits')history.replaceState(null,'',location.href.split('#')[0]+(g==='habit'?'#habits':''))
- category='';tab=t;filter=g;query='';render();scroller.scrollTop=0;main.focus({preventScroll:true})
- if(g!=='any'&&g!=='habit')$('[data-chip="'+g+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+function shelfPosition(){
+ return {top:scroller.scrollTop,rows:Array.from(main.querySelectorAll('.bookRow'),row=>row.scrollLeft)}
+}
+function restoreShelf(position){
+ main.querySelectorAll('.bookRow').forEach((row,i)=>{row.scrollLeft=position.rows[i]||0;updateArrows(row)})
+ scroller.scrollTop=position.top
+}
+function go(t,group=null){
+ if(group&&!filter&&tab==='home')beforeSearch=shelfPosition()
+ if(group==='habit'||location.hash==='#habits')history.replaceState(null,'',location.href.split('#')[0]+(group==='habit'?'#habits':''))
+ if(!group||!filter)query=''
+ category='';tab=t;filter=group;render()
+ if(!filter&&tab==='home'&&beforeSearch)restoreShelf(beforeSearch)
+ else scroller.scrollTop=0
+ if(!filter)beforeSearch=null
+ main.focus({preventScroll:true})
 }
 function flip(id){
  const b=get(id)
@@ -8960,8 +8980,7 @@ function openBook(b,listen,replace=false){
  // A restored history entry or an old card may point at a retired book.
  if(!b||get(b.id)!==b)return
  if(b.native){bridge.postMessage({action:'open',id:b.id,listen,bedtime:tab==='night',timer:tab==='night'?state.timer:0});return}
- if(!book)rowOffsets=Array.from(main.querySelectorAll('.bookRow'),row=>row.scrollLeft)
- returnY=scroller.scrollTop;returnFocus=document.activeElement
+ if(!book){readerScroll=shelfPosition();returnFocus=document.activeElement}
  if(!replace)history.pushState({reader:true},'',location.href.split('#')[0]+'#read-'+b.id)
  book=b;panels=b.pages;index=Math.max(0,Math.min(position(b)?.page||0,panels.length-1))
  shelf.hidden=true;reader.hidden=false;hasEnded=false;remainingTime=0
@@ -8985,8 +9004,7 @@ function leave(){
  sceneSize.disconnect()
  book=null;reader.hidden=true;reader.innerHTML='';shelf.hidden=false
  render()
- main.querySelectorAll('.bookRow').forEach((row,i)=>{row.scrollLeft=rowOffsets[i]||0;updateArrows(row)})
- scroller.scrollTop=returnY
+ restoreShelf(readerScroll)
  const key=returnFocus?.dataset||{}
  const target=returnFocus===$('.resume')?returnFocus:[...main.querySelectorAll('.book')].find(n=>n.dataset.read===key.read)
  ;(target||main).focus({preventScroll:true})
@@ -9003,7 +9021,7 @@ function deepLink(){
  const b=reading&&get(location.hash.slice(6))
  if(reading&&!b)history.replaceState(null,'',location.href.split('#')[0])
  if(location.hash==='#habits'||(b&&habit(b))){
-  tab='all';filter='habit';category='';render()
+  tab='home';filter='habit';category='';query='';beforeSearch=null;render()
  }
  if(b&&!b.native)openBook(b,false,true)
 }
@@ -9054,7 +9072,7 @@ function measurePage(){
  spread.classList.replace('smallPrint','lettered')
  showContinuation()
 }
-document.fonts.ready.then(measurePage)
+document.fonts.addEventListener('loadingdone',measurePage)
 window.addEventListener('resize',measurePage)
 function setLettering(el,areas){
  const lines=[...el.children]
@@ -9420,7 +9438,11 @@ function preview(){
 }
 
 const actions={
- search(){go('all');$('.find').focus()},adult:parentGate,
+ search(){
+  if(filter){go('home');$('[data-do=search]').focus({preventScroll:true});return}
+  go('home',books.some(original)?'any':'habit')
+  $('.find').focus({preventScroll:true})
+ },adult:parentGate,
  close(){dialog.close()},parents,preview,credit,
  photos(){if(window.localPhotoStudio)window.open(window.localPhotoStudio,'_blank','noopener,noreferrer')},
  clear(){modal('기록을 지울까요?','<p>이 브라우저의 읽던 쪽과 하트를 지워요. 책은 그대로 남아요.</p><div class="actions"><button data-do="close">취소</button><button class="pill main" data-do="confirm">지우기</button></div>')},
@@ -9446,11 +9468,15 @@ const actions={
  prev(){step(index-1)},next(){step(index+1)},
  type(){large=!large;state.large=large;save();paint()},
  toggle(){if(isPlaying())pause();else if(sound.error)seek(true);else play()},
- restart(){const current=book;const y=returnY,focus=returnFocus;openBook(current,false,true);returnY=y;returnFocus=focus}
+ restart(){openBook(book,false,true)}
 }
 document.addEventListener('click',onShelfClick)
 document.addEventListener('keydown',e=>{
- if(!book||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(!book){
+  if(filter&&e.key==='Escape'){e.preventDefault();actions.search()}
+  return
+ }
  if(e.key==='Escape'){e.preventDefault();back()}
  else if(!hasEnded){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(index+(e.key==='ArrowRight'?1:-1))}
@@ -9484,7 +9510,7 @@ function onShelfClick(e){
   const row=el.closest('.shelfGroup').querySelector('.bookRow')
   row.scrollBy({left:Number(a.shift)*row.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
- else if(a.chip==='habit')go('all','habit')
+ else if(a.chip==='habit')go('home','habit')
  else if(a.chip){
   filter=a.chip
   document.querySelectorAll('[data-chip]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
@@ -9506,7 +9532,6 @@ main.addEventListener('input',e=>{if(e.target.matches('.find')){query=e.target.v
 main.addEventListener('change',e=>{
  if(e.target.matches('.categories')){category=e.target.value;results()}
 })
-$('[data-do=search]').innerHTML=icon('search')
 $('[data-do=adult]').innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10 2h4l.7 2.8 1.8.8 2.6-1.4 2.7 2.7-1.4 2.6.8 1.8 2.3.7v2l-2.7.7-.8 1.8 1.4 2.6-2.7 2.7-2.6-1.4-1.8.8L14 23h-4l-.7-2.7-1.8-.8-2.6 1.4-2.7-2.7 1.4-2.6-.8-1.8L.5 13v-2l2.7-.7.8-1.8-1.4-2.6 2.7-2.7 2.6 1.4 1.8-.8z M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>'
 render()
 deepLink()
