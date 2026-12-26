@@ -367,7 +367,9 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 .category{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:700;color:var(--ink);margin-right:var(--space-2)}
 .category:before{content:'';background:var(--binding);width:var(--space-1);height:1em;border-radius:var(--radius-pill)}
 .extent{white-space:nowrap}
-select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--space-2) var(--space-3);font-size:var(--text-label);border-radius:var(--radius-pill);font-weight:700}
+.categoryFilter{position:relative;display:flex;flex:none;align-self:stretch}
+.categoryFilter svg{position:absolute;right:var(--space-3);top:50%;transform:translateY(-50%) rotate(90deg);width:var(--text-meta);pointer-events:none}
+select.categories{appearance:none;-webkit-appearance:none;cursor:pointer;width:auto;min-height:var(--touch);padding:var(--space-2) var(--space-8) var(--space-2) var(--space-3);font-size:var(--text-label);border-radius:var(--radius-pill);font-weight:700}
 
 /* The complete plate and its Korean text never cover one another. */
 #reader.sourceReader:has(#spread){height:100cqh;min-height:0}
@@ -559,19 +561,22 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
  background:var(--card);box-shadow:1px 0 0 #24252f0c
 }
 .railBrand{flex:none;width:48px;height:48px;border-radius:24%}
-nav{flex-direction:column;width:100%;gap:var(--tab-gap)}
+nav{flex-direction:column;width:100%;gap:var(--tab-gap);isolation:isolate}
 nav button{
  flex-direction:column;gap:var(--space-1);height:var(--tab-height);width:100%;border-radius:var(--radius-cover);
  font-size:var(--text-meta);line-height:1.2;white-space:nowrap;color:var(--tab-off)
 }
 nav button:focus-visible,.bookRow .book:focus-visible{outline-offset:-3px}
+nav button:active{transform:none}
+nav button:active svg{transform:scale(.94)}
 .hole{
  position:relative;display:grid;place-items:center;width:var(--hole-width);height:var(--hole-height);
  border-radius:var(--radius-pill);transition:box-shadow .18s var(--ease),background-color .18s
 }
 .hole svg{position:relative;z-index:1;width:var(--tab-icon);height:var(--tab-icon);fill:currentColor;stroke:none}
 nav [aria-selected=true]{color:var(--tab-on);-webkit-text-stroke:.45px}
-.tabPill{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+/* The moving highlight stays behind every label as it crosses the rail. */
+.tabPill{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
 .tabPill,.resume{background:var(--card);box-shadow:var(--lift)}
 .night .tabPill{background:var(--soft)}
 header{grid-area:head;min-width:0}
@@ -8824,8 +8829,8 @@ function all(){
   const kids=['',...new Set(habits.map(b=>b.child))]
   const categories=['',...new Set(habits.map(b=>b.category))]
   return '<div class="row habitsTitle"><h1>생활동화 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="생활동화 찾기" type="search" placeholder="제목, 주제 검색" value="'+esc(query)+'"></div>'+
-   '<div class="rail kids" aria-label="생활습관과 표지 속 아이 고르기"><select class="categories" aria-label="생활습관 고르기">'+
-   categories.map(c=>'<option value="'+esc(c)+'" '+(c===category?'selected':'')+'>'+esc(c||'모든 습관')+'</option>').join('')+'</select>'+(readingFamily.length?readingFamily.map((r,i)=>
+   '<div class="rail kids" aria-label="생활습관과 표지 속 아이 고르기"><label class="categoryFilter"><select class="categories" aria-label="생활습관 고르기">'+
+   categories.map(c=>'<option value="'+esc(c)+'" '+(c===category?'selected':'')+'>'+esc(c||'모든 습관')+'</option>').join('')+'</select>'+icon('right')+'</label>'+(readingFamily.length?readingFamily.map((r,i)=>
     '<button data-reader="'+i+'" aria-pressed="'+(readerIndex===i)+'"><img alt="" src="'+r.lead+'">'+esc(r.name)+'</button>'
    ).join(''):kids.map(name=>{
     const b=habits.find(b=>b.child===name)
