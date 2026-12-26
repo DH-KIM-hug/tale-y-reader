@@ -47,23 +47,23 @@ body,h1,h2,h3,p,figure{margin:0}
 #viewport{container:screen / size;height:100vh;height:100dvh}
 :root{--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px)}
 #app{--inset:max(var(--gutter),var(--left),var(--right))}
-/* Keep the browser's root and clip in device coordinates. Only rotate the
-   fixed-size frame, never the document or the scrolling element itself. */
-html.phone,.phone body{overflow:hidden;height:100%}
-.phone #viewport{position:absolute;top:0;left:0;width:100vw;width:100dvw}
+html.phone,.phone body{overflow:hidden;height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone #orientation{position:fixed;inset:0 auto auto 0;width:var(--long-edge);height:var(--short-edge)}
+.phone #viewport{position:absolute;bottom:0;left:0;width:var(--long-edge);height:var(--short-edge)}
+.phone #launch{position:absolute}
+/* Leave both touch axes available for native panning after rotation. */
 .phone #app{height:100%;overflow:auto;overscroll-behavior:contain}
 .phone #app:has(#launch){overflow:hidden}
-@media(orientation:portrait){
- .phone #viewport{
-  width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);
-  --left:env(safe-area-inset-top,0px);--right:env(safe-area-inset-bottom,0px);
-  --top:env(safe-area-inset-right,0px);--foot:env(safe-area-inset-left,0px);
- }
- /* Modal dialogs are in the top layer, outside the rotated containing block. */
- .phone dialog{
-  inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);
-  width:min(490px,94dvh);max-width:none;max-height:90dvw;
- }
+/* A square retains identical paint bounds through the quarter turn. Its
+   bottom strip is the actual book. Keep scrolling inside the book. */
+.phone.turned #orientation{
+ height:var(--long-edge);transform:rotate(90deg);
+ --left:env(safe-area-inset-top,0px);--right:env(safe-area-inset-bottom,0px);
+ --top:env(safe-area-inset-right,0px);--foot:env(safe-area-inset-left,0px)
+}
+.phone.turned dialog{
+ inset:calc(var(--long-edge)/2) auto auto calc(var(--short-edge)/2);margin:0;transform:translate(-50%,-50%) rotate(90deg);
+ width:min(490px,var(--long-edge)*.94);max-width:none;max-height:calc(var(--short-edge)*.9)
 }
 button,input,select,a{touch-action:manipulation;font:inherit;color:inherit}
 button,a{cursor:pointer;text-decoration:none;background:transparent;border:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:var(--space-2);min-width:var(--touch);min-height:var(--touch);border-radius:var(--radius-sm);font-weight:700;transition:transform .15s var(--ease),background-color .15s,color .15s}
@@ -118,10 +118,25 @@ h2{font-size:var(--text-section)}
 .details .duration{display:inline-flex;gap:var(--space-1);align-items:center;white-space:nowrap}
 .duration svg{width:1.04em;height:1.04em}
 .pager{display:flex;align-items:center;position:absolute;inset:var(--space-4) var(--space-4) auto auto;border-radius:var(--radius-pill);color:#46382c;background:#ffffffed;font:600 var(--text-meta)/1 Text,sans-serif;font-variant-numeric:tabular-nums}
-.pager button,.pager label{width:var(--touch);height:var(--touch);border-radius:var(--radius-pill);display:grid;place-items:center}
-.pager label{position:relative}
-.pager select{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%;min-height:var(--touch);padding:0}
-.pager label:has(select:focus-visible){outline:3px solid #1186d2}
+.pager button{height:var(--touch);border-radius:var(--radius-pill)}
+.pager [data-do=choose]{min-width:calc(var(--touch) + var(--space-4));gap:var(--space-1);white-space:nowrap;color:var(--leaf);background:var(--leaf-paper);padding-inline:var(--space-2)}
+.pager [data-do=choose] svg{width:var(--space-3);transform:rotate(90deg)}
+.chooseLabel{margin-right:var(--space-1)}
+@container screen (width < 600px){.chooseLabel{display:none}}
+@container screen (orientation:landscape) and (max-height:520px) and (width < 900px){
+ .home .kicker .today{display:none}
+ .pager [data-do=choose]{padding-inline:var(--space-1);gap:var(--space-1)}
+ .chooseLabel{margin:0}
+}
+@container screen (width < 600px){.pager [data-do=choose]{padding-inline:var(--space-1)}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--space-2)}
+dialog:has(.choices){padding:0 var(--space-4) var(--space-4);width:min(760px,92cqw);scroll-padding-top:calc(var(--touch) + var(--space-6));overscroll-behavior:contain}
+.phone.turned dialog:has(.choices){width:min(760px,var(--long-edge)*.92)}
+dialog:has(.choices) .row{position:sticky;top:0;padding-top:var(--space-2);z-index:1;background:var(--warm)}
+.choices button{justify-content:flex-start;padding:var(--space-2);gap:var(--space-3);text-align:left;background:var(--card);border:1px solid var(--rule);line-height:1.3;font-size:var(--text-label);word-break:keep-all}
+.choices [aria-current]{background:var(--leaf-paper);color:var(--leaf);border-color:var(--leaf)}
+.choices img{width:calc(var(--control)*1.25);height:var(--control);border-radius:var(--space-2);object-fit:cover}
+.choices :focus-visible{outline-offset:-3px}
 .pager button:hover{background:var(--leaf-paper);color:var(--leaf)}
 section+section,.group{margin-top:var(--space-8)}
 .row{margin:0 0 var(--space-3)}
@@ -707,6 +722,74 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
 @container screen (orientation:landscape) and (max-height:520px){
  .sourceBook #words{padding-left:var(--space-1)}
 }
+/* When the browser bars are open, protect all controls and let a long
+   recommendation grow with its title instead of cropping the buttons. */
+@container screen (orientation:landscape) and (max-height:520px){
+ main.home{grid-template-rows:minmax(var(--shelf-height),auto)}
+ .home .hero{overflow:visible}
+ .home .hero>.backdrop{border-radius:inherit}
+ .home .hero:before{border-radius:inherit}
+ .home .hero .intro{min-width:0}
+ .home .hero.miniature .intro{width:55%}
+ .home .hero.miniature .backdrop{object-position:right center;top:17%;height:80%;right:var(--space-2);width:42%;border-radius:var(--radius-sm)}
+ .home .hero.miniature:before{content:none}
+ .home .hero.miniature h1{font-size:clamp(21px,3.4cqw,32px)}
+ .home .hero .buttons{flex-wrap:nowrap}
+ .home .pill{white-space:nowrap}
+ .home .collection .face{flex:1 1 0;min-height:var(--space-10)}
+}
+@container screen (orientation:landscape) and (max-height:300px){
+ #app{--bar:var(--control);--shelf-height:calc(100cqh - var(--bar) - var(--top) - var(--foot) - var(--space-2))}
+ .home .hero .intro{padding-block:var(--control) var(--space-2)}
+ .home .hero .kicker,.home .hero .pager{top:var(--space-1)}
+ .home .hero .pager{right:var(--space-1)}
+ .home .hero .buttons{margin-top:var(--space-2)}
+ .home .hero .pill{min-height:var(--touch);padding-inline:var(--space-3);font-size:var(--text-meta)}
+ .home .hero h1,.home .hero h1.long{font-size:clamp(21px,8cqh,24px);margin-bottom:var(--space-1)}
+ .home .hero.miniature .backdrop{top:26%;height:72%}
+ .home .collection .caption{padding-top:var(--space-1)}
+ .home .collection strong{font-size:var(--text-meta)}
+ .home .collection{row-gap:var(--space-2)}
+}
+@container screen (orientation:landscape) and (max-height:238px){
+ .home .hero .intro .details{display:none}
+ .home .hero .intro{padding-block:var(--control) var(--space-1)}
+ .home .hero .buttons{margin-top:var(--space-1)}
+ .home .hero h1,.home .hero h1.long{font-size:19px}
+ .home .collection .face{min-height:var(--space-8)}
+ .home .hero .kicker,.home .hero .pager{top:0}
+}
+@container screen (orientation:landscape) and (max-height:520px) and (min-width:550px){
+ .filters{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-block:var(--space-1) var(--space-3)}
+ .filters .row{display:contents}
+ .filters .row h1{white-space:nowrap;font-size:var(--text-section)}
+ .filters .find{order:1;flex:1;max-width:320px;min-height:var(--touch);height:var(--touch)}
+ .filters .rail{padding:0;gap:var(--space-1);flex:none}
+ .filters .rail button{padding-inline:var(--space-3)}
+ .grid.all .caption{padding-top:var(--space-2)}
+ .grid.all .caption strong{font-size:var(--text-label)}
+}
+@container screen (orientation:landscape) and (max-height:300px){
+ .filters{padding-block:0 var(--space-2)}
+ .filters .rail button{font-size:var(--text-meta);padding-inline:var(--space-2)}
+ .grid.all{--columns:4;gap:var(--space-3)}
+ .grid.all .caption strong{font-size:var(--text-meta)}
+ .grid.all .caption small{margin-top:var(--space-1)}
+ .grid.all .face{border-radius:var(--radius-sm)}
+ .grid.all .card.sampleBook{--cover-ratio:1.36}
+}
+@container screen (orientation:landscape) and (max-height:300px) and (min-width:730px){
+ .grid.all{--columns:5}
+}
+@container screen (orientation:landscape) and (max-height:300px) and (width < 550px){
+ .grid.all{--columns:3}
+}
+@container screen (orientation:landscape) and (max-height:238px){
+ .grid.all .card,.grid.all:has(.sampleBook):has(.card:not(.sampleBook)) .card{--cover-ratio:1.9}
+}
+@container screen (orientation:landscape) and (min-height:301px) and (max-height:420px) and (min-width:550px) and (width < 600px){
+ .grid.all{--columns:3}
+}
 </style>
 <style>/* Shared by the native shelf, the Mac edition and the mobile web app. */
 html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
@@ -743,6 +826,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 </style>
 </head>
 <body>
+<div id="orientation">
 <div id="viewport">
 <div id="app">
 <!--LAUNCH-->
@@ -759,14 +843,37 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
  const ua=navigator.userAgent
  const tablet=/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)
  const phone=!tablet&&(navigator.userAgentData?.mobile||/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)||
-  (matchMedia('(pointer:coarse)').matches&&Math.min(window.screen.width,window.screen.height)<600))
+  ((navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&Math.min(window.screen.width,window.screen.height)<600))
  if(phone&&!window.webkit?.messageHandlers?.shelf){
-  document.documentElement.classList.add('phone')
+  const root=document.documentElement,view=window.visualViewport,orientation=window.screen.orientation
+  root.classList.add('phone')
+  // Keep the book in landscape from the first paint, even when the browser
+  // cannot lock the screen. The address bar can resize just the visual viewport.
+  function fit(){
+   const zoomed=view&&Math.abs(view.scale-1)>.01
+   const width=Math.round(!zoomed&&view?.width||window.innerWidth)
+   const height=Math.round(!zoomed&&view?.height||window.innerHeight)
+   if(!width||!height)return
+   const editing=document.activeElement?.matches('input,textarea')
+   if(editing&&root.classList.contains('turned')&&width===parseInt(root.style.getPropertyValue('--short-edge'))&&width>height)return
+   root.classList.toggle('turned',height>width)
+   root.style.setProperty('--long-edge',Math.max(width,height)+'px')
+   root.style.setProperty('--short-edge',Math.min(width,height)+'px')
+  }
+  function lock(){
+   try{orientation?.lock?.('landscape')?.catch(()=>{})}catch{}
+  }
+  fit()
+  lock()
+  window.addEventListener('resize',fit)
+  view?.addEventListener('resize',fit)
+  window.addEventListener('pageshow',fit)
+  orientation?.addEventListener('change',()=>requestAnimationFrame(fit))
+  document.addEventListener('focusout',()=>requestAnimationFrame(fit))
+  document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lock();fit()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();lock()}})
   const manifest=document.querySelector('link[rel=manifest]')
   if(manifest)manifest.href='manifest-phone.webmanifest'
-  if(matchMedia('(display-mode:standalone), (display-mode:fullscreen)').matches){
-   window.screen.orientation?.lock?.('landscape').catch(()=>{})
-  }
  }
  const screen=document.getElementById('launch')
  if(!screen)return
@@ -823,6 +930,7 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 <article id="reader" tabindex="-1" hidden></article>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <audio preload="none"></audio>
+</div>
 </div>
 </div>
 <script>window.habitPrints=["habit-38","habit-39","potty-steps"];window.familyBooks=[{"id":"cloud-factory","story":"cloud-factory","pdf":true,"title":"구름 공장","cast":"은우와 꿀떡이","origin":"original","question":"아기 먹구름이 다시 망설인다면 뭐라고 말해 줄래?","pages":[{"index":1,"text":"해가 쨍쨍한 날, 은우는 꿀떡이랑 산책을 나가요.\n하늘에 구름이 둥실둥실.\n은우가 하늘을 가리켜요. \"구름!\"\n꿀떡이는 땅에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"산책길 위로 토끼 모양 구름이 떠 있어요.","image":"media/cloud-factory/01.webp","audio":"media/cloud-factory/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":52,"h":25,"kind":"left","end":2},{"x":6,"y":36,"w":36,"h":32,"kind":"center","end":4}]}},{"index":2,"text":"킁킁킁! 꿀떡이가 무슨 냄새를 맡았어요.\n냄새를 따라 쪼르르 달려가요.\n\"멍멍!\" 은우가 따라 외쳐요.\n은우도 영차, 영차 언덕을 올라요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"분홍빛 냄새를 따라 언덕을 뛰어올라요.","image":"media/cloud-factory/02.webp","audio":"media/cloud-factory/02.mp3","composition":{"mirror":true,"blocks":[{"x":16,"y":4,"w":77,"h":22,"kind":"center","end":2},{"x":58,"y":28,"w":38,"h":28,"kind":"right","end":4}]}},{"index":3,"text":"언덕 너머에 커다란 굴뚝 하나.\n굴뚝에서 하얀 김이 폴폴.\n김이 뭉치고, 뭉치고… 퐁! 구름이 됐어요.\n\"퐁!\" 은우도 따라 해요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"굴뚝에서 뭉게구름이 솟아올라요.","image":"media/cloud-factory/03.webp","audio":"media/cloud-factory/03.mp3","composition":{"blocks":[{"x":5,"y":5,"w":51,"h":20,"kind":"left","end":2},{"x":5,"y":26,"w":53,"h":15,"kind":"center","end":3},{"x":5,"y":43,"w":29,"h":23,"kind":"call","end":4}]}},{"index":4,"text":"굴뚝 아래 커다란 문.\n여기는… 어떤 공장일까요?\n꿀떡이가 문틈에 코를 쏙 밀어 넣어요.\n스르르… 문이 열려요.\n은우는 살금살금 따라 들어가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지가 파란 문틈에 코를 밀어 넣어요.","image":"media/cloud-factory/04.webp","audio":"media/cloud-factory/04.mp3","composition":{"blocks":[{"x":13,"y":5,"w":68,"h":26,"kind":"center","end":3},{"x":50,"y":34,"w":32,"h":29,"kind":"right","end":5}]}},{"index":5,"text":"기다란 벨트 위로 물방울이 똑, 똑, 똑.\n은우가 물방울에 손을 살짝 대 봐요.\n후우— 바람도 불어 줘요.\n뭉게, 뭉게뭉게, 뭉게뭉게뭉게! 퐁!\n여기는 구름 공장이에요!","textBox":{"x":0.55,"y":0.027,"w":0.4,"h":0.282},"alt":"물방울과 바람이 구름으로 변해요.","image":"media/cloud-factory/05.webp","audio":"media/cloud-factory/05.mp3","composition":{"blocks":[{"x":35,"y":4,"w":60,"h":23,"kind":"right","end":3},{"x":33,"y":28,"w":63,"h":14,"kind":"call","end":4},{"x":54,"y":43,"w":42,"h":12,"kind":"center","end":5}]}},{"index":6,"text":"은우가 모양 틀을 꾹! 눌러요.\n퐁! 토끼 구름. 퐁! 고래 구름.\n퐁! 이번엔 강아지 구름.\n꿀떡이가 강아지 구름과 코를 맞대요.\n에취! 구름 조각이 사르르 날려요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"강아지와 하얀 강아지 구름이 코를 맞대요.","image":"media/cloud-factory/06.webp","audio":"media/cloud-factory/06.mp3","composition":{"blocks":[{"x":37,"y":4,"w":58,"h":24,"kind":"center","end":3},{"x":41,"y":31,"w":55,"h":18,"kind":"left","end":5}]}},{"index":7,"text":"구석에 커다란 빨간 단추가 있어요.\n\"퐁?\" 은우가 단추를 봐요.\n은우가 꾹! 눌렀어요.\n슈웅— 강아지 구름이 굴뚝으로 올라가요.\n퐁! 하늘로 나갔어요.","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"까치발을 들고 커다란 빨간 단추를 눌러요.","image":"media/cloud-factory/07.webp","audio":"media/cloud-factory/07.mp3","composition":{"blocks":[{"x":32,"y":7,"w":51,"h":30,"kind":"left","end":3},{"x":30,"y":39,"w":42,"h":25,"kind":"center","end":5}]}},{"index":8,"text":"옆방은 어두컴컴한 먹구름 방.\n먹구름들이 커다란 물통에서 물을 마셔요.\n꿀꺽, 꿀꺽, 꿀꺽. 배가 빵빵해졌어요.\n은우는 눈이 동그래져요.\n꿀떡이는 축축한 바닥을 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"먹구름들이 빨대로 물을 마셔요.","image":"media/cloud-factory/08.webp","audio":"media/cloud-factory/08.mp3","composition":{"mirror":true,"blocks":[{"x":30,"y":5,"w":56,"h":25,"kind":"center","end":3},{"x":39,"y":31,"w":50,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"땡, 땡, 땡! 종이 울려요.\n먹구름들이 줄을 서서 밖으로 나가요.\n구석에 아기 먹구름 하나가 혼자 웅크리고 있어요.\n\"나는 안 나갈래. 다들 비를 싫어하잖아.\"\n꿀떡이가 살금살금 다가가요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"아기 먹구름이 혼자 웅크리고 있어요.","image":"media/cloud-factory/09.webp","audio":"media/cloud-factory/09.mp3","composition":{"blocks":[{"x":4,"y":5,"w":60,"h":26,"kind":"left","end":3},{"x":5,"y":34,"w":37,"h":18,"kind":"call","end":4},{"x":9,"y":53,"w":35,"h":12,"kind":"left","end":5}]}},{"index":10,"text":"은우가 아기 먹구름을 살살 쓰다듬어요.\n비 좋아! 장화 신고 첨벙첨벙!\n\"첨벙! 첨벙!\"\n꿀떡이는 아기 먹구름 볼을 할짝.\n아기 먹구름이 잠깐 머뭇거려요.\n\"정말? 내가 비를 내려도?\"","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"작은 손이 눈물 맺힌 먹구름을 감싸고 강아지가 볼을 핥아요.","image":"media/cloud-factory/10.webp","audio":"media/cloud-factory/10.mp3","composition":{"blocks":[{"x":5,"y":4,"w":50,"h":30,"kind":"left","end":3},{"x":5,"y":35,"w":33,"h":32,"kind":"center","end":5},{"x":55,"y":24,"w":42,"h":19,"kind":"call","end":6}]}},{"index":11,"text":"\"응! 첨벙첨벙!\" 은우가 폴짝 뛰어요.\n아기 먹구름이 살짝 웃어요. \"그럼 나, 갈게!\"\n슈웅— 아기 먹구름이 굴뚝으로 올라가요. 퐁!\n은우도 손을 흔들며 밖으로 달려 나가요.\n꿀떡이는 하늘을 보고 멍! 멍!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"아기 먹구름이 하늘로 날아올라요.","image":"media/cloud-factory/11.webp","audio":"media/cloud-factory/11.mp3","composition":{"blocks":[{"x":7,"y":4,"w":59,"h":19,"kind":"center","end":2},{"x":5,"y":25,"w":64,"h":23,"kind":"left","end":5}]}},{"index":12,"text":"하늘에서 아기 먹구름이 큰 먹구름과 쿵!\n번쩍! 우르릉 쾅!\n\"으악!\" 은우는 꿀떡이를 꼭 껴안아요.\n\"미안, 미안! 인사한 거야!\"\n꿀떡이는 꼬리를 살랑살랑 흔들어요.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"번개가 번쩍이자 아이가 꿀떡이 옆에 웅크려요.","image":"media/cloud-factory/12.webp","audio":"media/cloud-factory/12.mp3","composition":{"blocks":[{"x":4,"y":5,"w":43,"h":12,"kind":"left","end":1},{"x":4,"y":18,"w":38,"h":16,"kind":"sound","end":2},{"x":4,"y":35,"w":36,"h":37,"kind":"left","end":5}]}},{"index":13,"text":"톡.\n토독.\n토도독.\n비가 내려요!\n은우는 꿀떡이랑 물웅덩이에서 첨벙첨벙!","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"물웅덩이에 뛰어드니 푸른 물방울이 사방으로 튀어요.","image":"media/cloud-factory/13.webp","audio":"media/cloud-factory/13.mp3","composition":{"blocks":[{"x":6,"y":4,"w":32,"h":65,"kind":"rain","end":3},{"x":39,"y":14,"w":37,"h":18,"kind":"sound","end":4},{"x":33,"y":33,"w":46,"h":17,"kind":"center","end":5}]}},{"index":14,"text":"비 맞은 땅에서 새싹이 쑥!\n꽃이 활짝!\n딸기가 빨갛게!\n꿀떡이는 딸기 냄새를 킁킁.\n아기 먹구름이 내려다봐요. \"어? 다들 웃고 있네!\"","textBox":{"x":0.55,"y":0.08,"w":0.4,"h":0.3},"alt":"꽃과 딸기가 가득한 들판을 보며 아기 먹구름이 웃어요.","image":"media/cloud-factory/14.webp","audio":"media/cloud-factory/14.mp3","composition":{"blocks":[{"x":29,"y":6,"w":30,"h":39,"kind":"call","end":3},{"x":57,"y":25,"w":39,"h":33,"kind":"right","end":5}]}},{"index":15,"text":"하늘에 커다란 무지개! \"우와!\"\n비를 다 내린 아기 먹구름은 하얗게 변했어요.\n다음에 우르릉 하면, 은우도 인사할 거예요.\n\"안녕!\" 은우가 손을 흔들어요.\n하얀 아기 구름이 방긋 웃어요. 퐁!\n꿀떡이는 젖은 흙에 코를 대고 킁킁.","textBox":{"x":0.05,"y":0.058,"w":0.4,"h":0.359},"alt":"하얀 아기 구름 곁에 무지개가 떴어요.","image":"media/cloud-factory/15.webp","audio":"media/cloud-factory/15.mp3","composition":{"blocks":[{"x":5,"y":4,"w":58,"h":28,"kind":"center","end":3},{"x":5,"y":33,"w":34,"h":30,"kind":"left","end":6}]}},{"index":16,"text":"은우는 꿀떡이랑 왔던 길로 집에 가요.\n멀리 굴뚝에서 작은 구름이 퐁! 퐁!\n은우가 뒤를 돌아보며 손을 흔들어요. \"퐁!\"\n꿀떡이는 굴뚝 쪽 바람을 마지막으로 킁킁.","textBox":{"x":0.05,"y":0.08,"w":0.4,"h":0.3},"alt":"노을 속 무지개 아래 강아지 구름이 떠 있고 은우가 인사해요.","image":"media/cloud-factory/16.webp","audio":"media/cloud-factory/16.mp3","composition":{"mirror":true,"blocks":[{"x":53,"y":6,"w":43,"h":42,"kind":"center","end":4}]}}],"duration":240594.37600000002},{"id":"red-car","story":"red-car","pdf":true,"title":"나의 빨간 자동차","cast":"이현이와 꿀떡이","origin":"original","question":"빨간 자동차가 잠든 뒤에 어디로 달려가는 꿈을 꿀까?","pages":[{"index":1,"text":"아침에도 부릉, 저녁에도 부릉.\n이현이는 빨간 자동차와 꼭 붙어 지내요.\n\"넌 여기서 자. 손바닥 차고야.\"\n손가락 다섯 개가 스르르 닫혀요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이방의 빨간 자동차와 비어 있는 차고","image":"media/red-car/01.webp","audio":"media/red-car/01.mp3","composition":{"blocks":[{"x":5,"y":7,"w":53,"h":16,"kind":"call","end":1},{"x":7,"y":25,"w":49,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"풀밭에 노란 나비가 팔랑!\n\"나비야, 잠깐만!\"\n이현이가 두 손을 활짝 펴고 달려요.\n손바닥 차고에서 빨간 자동차가 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"나비를 따라가는 사이 풀밭에 남은 빨간 자동차","image":"media/red-car/02.webp","audio":"media/red-car/02.mp3","composition":{"mirror":true,"blocks":[{"x":18,"y":3,"w":65,"h":19,"kind":"center","end":2},{"x":44,"y":23,"w":51,"h":22,"kind":"right","end":4}]}},{"index":3,"text":"나비는 훨훨. 손바닥은… 텅!\n\"내 빨간 자동차 어디 갔지?\"\n꿀떡이는 풀숲을 킁킁.\n이현이는 빈손을 꼭 쥐고 훌쩍.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빈손을 보며 눈물을 닦는 아이","image":"media/red-car/03.webp","audio":"media/red-car/03.mp3","composition":{"blocks":[{"x":10,"y":4,"w":55,"h":11,"kind":"left","end":1},{"x":8,"y":16,"w":61,"h":14,"kind":"call","end":2},{"x":5,"y":31,"w":35,"h":18,"kind":"center","end":4}]}},{"index":4,"text":"풀잎 뒤에 혼자 남은 빨간 자동차.\n\"내가 이현이를 찾으러 가야지.\"\n바퀴가 조금 덜덜 떨렸어요.\n그래도 한 바퀴, 또 한 바퀴.\n끼이익, 장난감 나라 문이 열려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"블록 문을 지나는 작은 자동차","image":"media/red-car/04.webp","audio":"media/red-car/04.mp3","composition":{"blocks":[{"x":5,"y":7,"w":45,"h":55,"kind":"left","end":5}]}},{"index":5,"text":"삐뽀삐뽀! \"거기 서라!\"\n태엽 도둑들이 두 손을 번쩍!\n\"경찰차 형아, 길 좀 찾아 줄래?\n이현이에게 돌아가고 싶어.\"\n\"그럼! 같이 가자.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"경찰차 앞에서 손을 든 태엽 장난감","image":"media/red-car/05.webp","audio":"media/red-car/05.mp3","composition":{"blocks":[{"x":8,"y":5,"w":59,"h":13,"kind":"sound","end":1},{"x":6,"y":19,"w":50,"h":36,"kind":"left","end":5}]}},{"index":6,"text":"위이잉! 블록 집에 불이 났어요.\n\"소방차 이모, 우리 같이 가요!\"\n\"잠깐만, 불꽃 하나만 더!\"\n쉬이익, 치익. 마지막 불꽃도 쏙.\n\"자, 이제 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"소방차가 지붕에 물을 뿌려요","image":"media/red-car/06.webp","audio":"media/red-car/06.mp3","composition":{"blocks":[{"x":4,"y":3,"w":50,"h":12,"kind":"call","end":1},{"x":5,"y":16,"w":40,"h":33,"kind":"center","end":5}]}},{"index":7,"text":"삐용삐용! 구급차 삼촌이에요.\n\"삼촌도 이현이에게 같이 가요!\"\n\"마지막 친구까지 데려다주고!\"\n토끼 인형이 병원 문을 통과하자,\n\"됐다! 같이 가자!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구급차에서 내려 병원에 들어가는 인형들","image":"media/red-car/07.webp","audio":"media/red-car/07.mp3","composition":{"mirror":true,"blocks":[{"x":44,"y":5,"w":51,"h":50,"kind":"right","end":5}]}},{"index":8,"text":"삐뽀삐뽀. 위이잉. 삐용삐용.\n\"어라, 한 소리가 모자라는데?\"\n빨간 자동차가 숨을 한껏 들이쉬고\n\"부르르르릉!\"\n네 친구가 나란히 달려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 대의 자동차가 나란히 달려요","image":"media/red-car/08.webp","audio":"media/red-car/08.mp3","composition":{"blocks":[{"x":7,"y":2,"w":72,"h":12,"kind":"call","end":1},{"x":4,"y":15,"w":44,"h":22,"kind":"left","end":3},{"x":49,"y":13,"w":35,"h":15,"kind":"sound","end":4},{"x":47,"y":28,"w":38,"h":10,"kind":"center","end":5}]}},{"index":9,"text":"그런데 언덕길에서…\n부르르, 부르, 부…\n툭.\n\"조금만 더 가면 되는데.\"\n아무리 애를 써도 바퀴가 안 굴러요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕 비탈에서 멈춘 빨간 자동차","image":"media/red-car/09.webp","audio":"media/red-car/09.mp3","composition":{"blocks":[{"x":5,"y":7,"w":42,"h":16,"kind":"left","end":1},{"x":9,"y":23,"w":37,"h":23,"kind":"fade","end":3},{"x":4,"y":47,"w":45,"h":21,"kind":"left","end":5}]}},{"index":10,"text":"언덕 너머에서 덜컹, 덜컹.\n주황색 견인차가 내려와요.\n\"어디까지 가니?\"\n\"세상에서 제일 작은 차고까지요.\"\n\"그게 어딘데?\" \"따뜻한 손바닥이요.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 견인차가 마중 나와요","image":"media/red-car/10.webp","audio":"media/red-car/10.mp3","composition":{"blocks":[{"x":12,"y":4,"w":54,"h":20,"kind":"center","end":2},{"x":6,"y":25,"w":46,"h":36,"kind":"left","end":5}]}},{"index":11,"text":"빨간 자동차가 잠깐 망설여요.\n\"저기… 나 좀 끌어 줄래요?\"\n견인차가 고리를 찰칵!\n\"그럼! 같이 가자.\"\n\"뒤에서 우리도 밀어 줄게!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 차를 잇는 작은 고리","image":"media/red-car/11.webp","audio":"media/red-car/11.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":4,"w":59,"h":22,"kind":"center","end":2},{"x":56,"y":27,"w":39,"h":23,"kind":"right","end":5}]}},{"index":12,"text":"맨 앞엔 견인차, 바로 뒤엔 빨간 자동차.\n그 뒤로 친구들이 줄줄이.\n꼭 기다란 기차 같아요.\n덜컹덜컹, 삐뽀삐뽀!\n놀이터까지 소리가 닿았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"다리 위를 줄지어 달리는 다섯 친구","image":"media/red-car/12.webp","audio":"media/red-car/12.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":24,"kind":"left","end":3},{"x":7,"y":26,"w":37,"h":11,"kind":"call","end":4},{"x":5,"y":37,"w":35,"h":8,"kind":"center","end":5}]}},{"index":13,"text":"꿀떡이의 귀가 쫑긋.\n이현이도 귀에 손을 대요.\n삐뽀삐뽀, 위이잉, 삐용삐용.\n그 사이로 아주 작은 소리 하나.\n\"부릉!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"놀이터로 돌아오는 자동차가 보여요","image":"media/red-car/13.webp","audio":"media/red-car/13.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":3,"w":58,"h":17,"kind":"center","end":2},{"x":46,"y":20,"w":49,"h":19,"kind":"right","end":4},{"x":58,"y":40,"w":28,"h":13,"kind":"sound","end":5}]}},{"index":14,"text":"\"내 빨간 자동차다!\"\n이현이가 두 팔을 활짝 벌려요.\n\"너, 날 찾으러 온 거야?\"\n빨간 자동차가 대답해요. \"부릉!\"\n뒤에서 네 친구도 다 같이, 빵빵!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 팔을 벌려 맞아 주는 아이","image":"media/red-car/14.webp","audio":"media/red-car/14.mp3","composition":{"blocks":[{"x":10,"y":3,"w":53,"h":13,"kind":"call","end":1},{"x":5,"y":17,"w":45,"h":38,"kind":"left","end":5}]}},{"index":15,"text":"집에 오니 빈 차고가 네 칸.\n한 칸에 하나씩, 쏙쏙쏙쏙.\n\"그럼 빨간 자동차는 어디서 자지?\"\n꿀떡이가 이현이의 손을 코로 콕.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"네 칸 차고에 불이 반짝여요","image":"media/red-car/15.webp","audio":"media/red-car/15.mp3","composition":{"blocks":[{"x":6,"y":5,"w":52,"h":42,"kind":"center","end":4}]}},{"index":16,"text":"\"여기, 손바닥 차고!\"\n이현이가 이불 속에서 손을 꼭 오므려요.\n\"잘 자. 내일도 같이 가자.\"\n손바닥 안에서 아주 작게,\n부릉.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 손으로 빨간 자동차를 감싸 안고 있어요","image":"media/red-car/16.webp","audio":"media/red-car/16.mp3","composition":{"blocks":[{"x":5,"y":4,"w":45,"h":34,"kind":"left","end":3},{"x":7,"y":39,"w":38,"h":11,"kind":"center","end":4},{"x":17,"y":51,"w":21,"h":15,"kind":"whisper","end":5}]}}],"duration":208881.406},{"id":"unicorn","story":"unicorn","pdf":true,"title":"유니콘을 찾아서","cast":"다현이와 꿀떡이","origin":"original","question":"네가 찾은 작은 발자국은 어디로 이어졌을까?","pages":[{"index":1,"text":"\"진짜 유니콘을 한 번만 만나 봤으면!\"\n다현이가 언덕 위에서 하늘을 봐요.\n발밑으로 빨간 꽃 한 송이가 팔랑.\n\"너도 같이 가자.\" 바구니에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"언덕길에 빨간 꽃과 소풍 바구니가 있어요","image":"media/unicorn/01.webp","audio":"media/unicorn/01.mp3","composition":{"blocks":[{"x":6,"y":5,"w":57,"h":16,"kind":"call","end":1},{"x":9,"y":22,"w":46,"h":29,"kind":"left","end":4}]}},{"index":2,"text":"언덕 끝에 구름이 한 층, 또 한 층.\n꿀떡이가 앞발로 톡.\n구름이 통! 발을 밀어 올려요.\n\"나도!\" 다현이가 발을 디디자 통통!\n구름 나라로 가는 길이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름이 계단처럼 이어져요","image":"media/unicorn/02.webp","audio":"media/unicorn/02.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":3,"w":53,"h":22,"kind":"right","end":3},{"x":53,"y":25,"w":44,"h":14,"kind":"call","end":4},{"x":70,"y":41,"w":26,"h":20,"kind":"center","end":5}]}},{"index":3,"text":"어디선가 훌쩍훌쩍.\n작은 구름 섬에 어린 양이 혼자예요.\n\"집에 가야 하는데… 너무 높아.\"\n양의 발끝이 꼼지락거려요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"구름 위에서 울고 있는 양","image":"media/unicorn/03.webp","audio":"media/unicorn/03.mp3","composition":{"blocks":[{"x":7,"y":6,"w":45,"h":20,"kind":"left","end":2},{"x":8,"y":28,"w":43,"h":17,"kind":"call","end":3},{"x":4,"y":48,"w":29,"h":15,"kind":"center","end":4}]}},{"index":4,"text":"다현이가 두 팔을 활짝 벌려요.\n\"괜찮아. 내가 받아 줄게!\"\n양이 눈을 꼭 감고, 폴짝!\n미끄르르르… 폭!\n구름보다 더 폭신한 게 안겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"양이 아이 품으로 미끄러져 와요","image":"media/unicorn/04.webp","audio":"media/unicorn/04.mp3","composition":{"blocks":[{"x":10,"y":5,"w":53,"h":28,"kind":"center","end":3},{"x":17,"y":34,"w":37,"h":16,"kind":"sound","end":4},{"x":5,"y":52,"w":32,"h":16,"kind":"left","end":5}]}},{"index":5,"text":"양은 폴짝, 꿀떡이는 통통!\n\"저기 빨간 지붕! 우리 집이야!\"\n양이 돌아보며 인사해요. \"고마워!\"\n양이 지나간 구름 위에\n발자국이 한 줄 더 생겼어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 지붕을 보고 달려가는 양","image":"media/unicorn/05.webp","audio":"media/unicorn/05.mp3","composition":{"blocks":[{"x":5,"y":4,"w":52,"h":25,"kind":"left","end":3},{"x":7,"y":31,"w":48,"h":18,"kind":"center","end":5}]}},{"index":6,"text":"어느새 밤. 별빛 숲이에요.\n반짝이는 나뭇가지 아래서\n뿔이 쏙.\n\"혹시…?\"\n\"아야!\" 작은 사슴이에요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"별빛 숲에 작은 사슴이 앉아 있어요","image":"media/unicorn/06.webp","audio":"media/unicorn/06.mp3","composition":{"mirror":true,"blocks":[{"x":34,"y":6,"w":58,"h":21,"kind":"right","end":2},{"x":49,"y":27,"w":35,"h":18,"kind":"call","end":4},{"x":69,"y":46,"w":28,"h":20,"kind":"center","end":5}]}},{"index":7,"text":"앞발에 가시가 박혀 있어요.\n다현이가 사슴 옆에 무릎을 꿇어요.\n\"아프면 잠깐 멈출게.\"\n살살, 하나씩. 쏙, 쏙, 쏙!\n\"어? 이제 안 아파!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"가시 박힌 앞발을 향해 손을 내밀어요","image":"media/unicorn/07.webp","audio":"media/unicorn/07.mp3","composition":{"blocks":[{"x":5,"y":6,"w":50,"h":22,"kind":"left","end":2},{"x":14,"y":30,"w":42,"h":14,"kind":"call","end":3},{"x":4,"y":46,"w":36,"h":23,"kind":"left","end":5}]}},{"index":8,"text":"사슴이 두 뿔을 까딱, 인사해요.\n\"넌 유니콘이 아니구나.\"\n다현이도 손을 흔들어요.\n그런데 사슴이 떠난 뒤에도\n한동안 사박사박 소리가 났어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"두 뿔을 쫑긋 세우고 뛰는 사슴","image":"media/unicorn/08.webp","audio":"media/unicorn/08.mp3","composition":{"blocks":[{"x":5,"y":4,"w":48,"h":25,"kind":"left","end":3},{"x":6,"y":29,"w":41,"h":15,"kind":"center","end":5}]}},{"index":9,"text":"아침 햇살에 폭포가 쏴아아.\n무지개 밑에 말 한 마리!\n그런데 어디서 꼬르륵?\n말의 눈길이 자꾸만\n다현이의 간식 바구니로 가요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"무지개 아래의 갈색 말","image":"media/unicorn/09.webp","audio":"media/unicorn/09.mp3","composition":{"blocks":[{"x":6,"y":3,"w":49,"h":19,"kind":"center","end":2},{"x":7,"y":23,"w":42,"h":22,"kind":"left","end":5}]}},{"index":10,"text":"\"우리 반씩 먹을까?\"\n빨간 사과를 반으로 똑.\n말이 아삭. 다현이도 아삭.\n말이 고개를 숙이자 이마가 보여요.\n매끈매끈. 뿔이 없어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사과를 반으로 나누어 먹어요","image":"media/unicorn/10.webp","audio":"media/unicorn/10.mp3","composition":{"mirror":true,"blocks":[{"x":43,"y":5,"w":52,"h":14,"kind":"call","end":1},{"x":50,"y":20,"w":45,"h":33,"kind":"right","end":5}]}},{"index":11,"text":"\"고마워, 정말 맛있었어!\"\n말이 다그닥다그닥 멀어져요.\n\"너도 유니콘은 아니었네.\"\n다현이의 바구니엔 이제\n빨간 꽃 한 송이만 남았어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사라지는 말을 따라 손을 흔들어요","image":"media/unicorn/11.webp","audio":"media/unicorn/11.mp3","composition":{"blocks":[{"x":4,"y":3,"w":45,"h":12,"kind":"call","end":1},{"x":4,"y":16,"w":46,"h":33,"kind":"left","end":5}]}},{"index":12,"text":"길에는 아무도 없어요.\n바람만 휘이잉.\n\"진짜 유니콘은… 없나 봐.\"\n터벅, 터벅. 바구니도 축.\n꿀떡이가 말없이 옆을 걸어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노을 속에 축 늘어진 바구니","image":"media/unicorn/12.webp","audio":"media/unicorn/12.mp3","composition":{"blocks":[{"x":8,"y":8,"w":42,"h":20,"kind":"left","end":2},{"x":6,"y":30,"w":52,"h":12,"kind":"whisper","end":3},{"x":4,"y":44,"w":35,"h":20,"kind":"left","end":5}]}},{"index":13,"text":"어라? 달빛 아래 발자국 한 줄.\n사박, 사박. 다현이가 멈춰요.\n뒤에서도… 딱.\n꿀떡이의 귀가 쫑긋!\n\"구름 위에서도 네 발자국이었니?\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 작은 발자국","image":"media/unicorn/13.webp","audio":"media/unicorn/13.mp3","composition":{"mirror":true,"blocks":[{"x":40,"y":5,"w":55,"h":34,"kind":"center","end":4},{"x":57,"y":41,"w":39,"h":16,"kind":"right","end":5}]}},{"index":14,"text":"돌아보니, 달빛 속에 금빛 뿔 하나.\n\"유니콘! 언제부터 따라왔어?\"\n\"네가 양을 받아 줬을 때부터.\n사슴의 가시를 빼 줄 때도,\n사과를 나눠 먹을 때도 같이 걸었지.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"금빛 뿔을 가진 하얀 유니콘","image":"media/unicorn/14.webp","audio":"media/unicorn/14.mp3","composition":{"blocks":[{"x":6,"y":6,"w":45,"h":21,"kind":"center","end":2},{"x":8,"y":29,"w":39,"h":31,"kind":"left","end":5}]}},{"index":15,"text":"유니콘과 밤새 나란히 걸었어요.\n아침이 되자 우리 집 언덕이에요.\n다현이가 갈기에 빨간 꽃을 꽂아 줘요.\n\"너도 같이 가자고 했거든.\n이 꽃한테, 맨 처음에.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"갈기에 빨간 꽃을 단 유니콘과 손을 벌린 아이","image":"media/unicorn/15.webp","audio":"media/unicorn/15.mp3","composition":{"blocks":[{"x":7,"y":4,"w":51,"h":28,"kind":"left","end":3},{"x":6,"y":33,"w":38,"h":26,"kind":"call","end":5}]}},{"index":16,"text":"그날 밤, 창밖에서 사박, 사박.\n다현이가 작은 목소리로 물어요.\n\"내일도 같이 걸을까?\"\n대답하듯 뿔 끝에서 반짝.\n별 하나가 켜졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"창밖에서 뿔 끝이 별처럼 반짝여요","image":"media/unicorn/16.webp","audio":"media/unicorn/16.mp3","composition":{"blocks":[{"x":4,"y":4,"w":48,"h":20,"kind":"center","end":2},{"x":5,"y":24,"w":42,"h":15,"kind":"whisper","end":3},{"x":5,"y":40,"w":32,"h":19,"kind":"center","end":5}]}}],"duration":211611.791},{"id":"witch-candy","story":"witch-candy","pdf":true,"title":"사탕 마녀의 핼러윈","cast":"다현이와 꿀떡이","origin":"original","question":"주황, 초록, 보라 사탕을 만들 때 어떤 두 색을 섞었지?","pages":[{"index":1,"text":"핼러윈 밤, 초대장이 팔랑!\n꿀떡이가 코끝으로 톡 밀었어요.\n다현이가 소리 내어 읽어요.\n\"오늘 밤, 유령 잔치에 초대합니다!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"달빛 아래 사탕 가게에 주황 초대장이 날아와요.","image":"media/witch-candy/01.webp","audio":"media/witch-candy/01.mp3","composition":{"blocks":[{"x":4,"y":3,"w":38,"h":26,"kind":"left","end":3},{"x":5,"y":30,"w":51,"h":12,"kind":"call","end":4}]}},{"index":2,"text":"똑똑! 사탕 가게 문이 열렸어요.\n마녀도 있고, 호박도 있는데…\n\"유령은 어디 있어요?\"\n마녀가 어깨를 으쓱했어요.\n\"아직 하나도 안 왔지 뭐니.\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"문을 열고 마녀와 호박이 기다려요.","image":"media/witch-candy/02.webp","audio":"media/witch-candy/02.mp3","composition":{"mirror":true,"blocks":[{"x":45,"y":5,"w":50,"h":49,"kind":"right","end":5}]}},{"index":3,"text":"마녀가 솥을 휘휘 저었어요.\n\"유령 사탕을 만들면 올 텐데…\n무슨 색이었더라?\"\n\"우리도 만들어 볼래요!\"\n다현이가 소매를 걷었어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"마녀가 파란 솥의 거품을 가리켜요.","image":"media/witch-candy/03.webp","audio":"media/witch-candy/03.mp3","composition":{"blocks":[{"x":5,"y":2,"w":50,"h":22,"kind":"left","end":3},{"x":4,"y":24,"w":48,"h":11,"kind":"call","end":4},{"x":5,"y":35,"w":33,"h":8,"kind":"center","end":5}]}},{"index":4,"text":"선반에 색깔 병 세 개가 나란히.\n빨간 무당벌레, 노란 오리, 파란 물고기!\n\"두 색이 만나면 어떻게 돼요?\"\n고양이가 꼬리로 병을 톡, 톡.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레, 노란 오리, 파란 물고기가 나란히 있어요.","image":"media/witch-candy/04.webp","audio":"media/witch-candy/04.mp3","composition":{"blocks":[{"x":4,"y":8,"w":48,"h":39,"kind":"center","end":4}]}},{"index":5,"text":"다현이가 빨강을 한 방울, 톡!\n노랑을 한 방울, 톡!\n빨강과 노랑이 서로를 쫓아\n솥 안을 빙글빙글 돌아요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강과 노랑이 솥 안으로 흘러들어요.","image":"media/witch-candy/05.webp","audio":"media/witch-candy/05.mp3","composition":{"blocks":[{"x":4,"y":3,"w":37,"h":17,"kind":"left","end":2},{"x":5,"y":21,"w":37,"h":16,"kind":"center","end":4}]}},{"index":6,"text":"뽀글뽀글, 퐁!\n\"빨강과 노랑이 만나 주황이 됐어!\"\n주황색 호박 사탕이 톡 튀어나왔어요.\n호박이 눈을 동그랗게 떠요.\n\"어라, 나랑 똑같이 생겼네!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"주황색 호박 사탕이 퐁 튀어나와요.","image":"media/witch-candy/06.webp","audio":"media/witch-candy/06.mp3","composition":{"mirror":true,"blocks":[{"x":58,"y":3,"w":38,"h":13,"kind":"sound","end":1},{"x":54,"y":17,"w":42,"h":35,"kind":"right","end":5}]}},{"index":7,"text":"\"이번엔 노랑에 파랑을 넣어 볼래.\"\n다현이가 노란 오리를 톡!\n파란 물고기를 톡!\n솥 안에서 무언가 폴짝폴짝 뛰어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"노랑과 파랑이 만나 초록 거품을 만들어요.","image":"media/witch-candy/07.webp","audio":"media/witch-candy/07.mp3","composition":{"blocks":[{"x":4,"y":4,"w":43,"h":12,"kind":"call","end":1},{"x":6,"y":16,"w":39,"h":27,"kind":"left","end":4}]}},{"index":8,"text":"\"노랑과 파랑을 섞으니 초록이야!\"\n초록색 개구리 사탕이 폴짝!\n다현이가 손바닥을 쫙 폈어요.\n사탕은 어디에 앉았을까요?\n야옹! 고양이 코끝에 쏙.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"초록색 개구리 사탕에 고양이가 앞발을 뻗어요.","image":"media/witch-candy/08.webp","audio":"media/witch-candy/08.mp3","composition":{"blocks":[{"x":6,"y":4,"w":45,"h":22,"kind":"left","end":2},{"x":7,"y":27,"w":42,"h":25,"kind":"center","end":5}]}},{"index":9,"text":"\"아직 안 만난 두 색이 있어.\"\n다현이가 빨간 무당벌레와\n파란 물고기를 골랐어요.\n빨강과 파랑, 이번엔 무슨 색일까요?","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨간 무당벌레와 파란 물고기가 솥 위에서 빙글빙글.","image":"media/witch-candy/09.webp","audio":"media/witch-candy/09.mp3","composition":{"mirror":true,"blocks":[{"x":56,"y":2,"w":41,"h":23,"kind":"right","end":3},{"x":54,"y":25,"w":43,"h":14,"kind":"call","end":4}]}},{"index":10,"text":"파닥파닥, 퐁!\n\"빨강과 파랑을 섞으니 보라야!\"\n보라색 박쥐 사탕이에요.\n다현이가 오독 깨물자\n등 한가운데가 간질간질…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보라색 박쥐 사탕이 떠올라요.","image":"media/witch-candy/10.webp","audio":"media/witch-candy/10.mp3","composition":{"blocks":[{"x":4,"y":2,"w":43,"h":11,"kind":"sound","end":1},{"x":5,"y":13,"w":42,"h":22,"kind":"left","end":4},{"x":7,"y":35,"w":34,"h":8,"kind":"whisper","end":5}]}},{"index":11,"text":"박쥐 날개가 쫙!\n다현이가 달을 한 바퀴 빙 돌았어요.\n지붕 위도, 굴뚝 뒤도 살폈지만\n유령은 그림자도 안 보여요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"박쥐 날개를 단 아이가 달까지 날아가요.","image":"media/witch-candy/11.webp","audio":"media/witch-candy/11.mp3","composition":{"blocks":[{"x":7,"y":8,"w":37,"h":15,"kind":"sound","end":1},{"x":6,"y":25,"w":34,"h":34,"kind":"center","end":4}]}},{"index":12,"text":"\"잠깐! 세 가지를 다 넣어 보면?\"\n다현이가 손가락 세 개를 펴요.\n빨강, 노랑, 파랑.\n한 방울씩, 톡, 톡, 톡!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"빨강, 노랑, 파랑 세 방울이 한꺼번에 떨어져요.","image":"media/witch-candy/12.webp","audio":"media/witch-candy/12.mp3","composition":{"blocks":[{"x":5,"y":3,"w":43,"h":19,"kind":"left","end":2},{"x":4,"y":23,"w":44,"h":13,"kind":"call","end":4}]}},{"index":13,"text":"빨강, 노랑, 파랑이 한데 섞였어요.\n솥 안이 점점 어두워지더니…\n퐁! 새까만 유령 사탕!\n\"검정이야. 정말 새까매!\"\n사탕을 입에 넣자, 사르르르…","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"완전히 새까만 검정 사탕과 검정 거품이 솥에서 튀어 올라요.","image":"media/witch-candy/13.webp","audio":"media/witch-candy/13.mp3","composition":{"mirror":true,"blocks":[{"x":54,"y":3,"w":41,"h":18,"kind":"center","end":2},{"x":53,"y":21,"w":44,"h":13,"kind":"sound","end":3},{"x":57,"y":35,"w":38,"h":13,"kind":"right","end":5}]}},{"index":14,"text":"하얀 자락이 펄럭!\n\"우우우… 내가 유령이 됐어!\"\n다현이가 두 팔을 활짝 펼쳤어요.\n고양이도 호박도 꼬마 유령!\n꿀떡이도 따라 해요. \"우우우… 멍!\"","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"보름달 아래 아이와 꿀떡이가 유령 소리를 내요.","image":"media/witch-candy/14.webp","audio":"media/witch-candy/14.mp3","composition":{"blocks":[{"x":5,"y":3,"w":42,"h":17,"kind":"call","end":2},{"x":4,"y":20,"w":43,"h":18,"kind":"left","end":5}]}},{"index":15,"text":"\"기다리던 손님들이 여기 다 있네!\"\n마녀가 웃으며 숟가락을 흔들었어요.\n주황 호박, 초록 개구리, 보라 박쥐!\n솥에서 알록달록 사탕이 쏟아졌어요.","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"알록달록한 사탕이 솥에서 쏟아져요.","image":"media/witch-candy/15.webp","audio":"media/witch-candy/15.mp3","composition":{"blocks":[{"x":4,"y":3,"w":46,"h":17,"kind":"left","end":2},{"x":4,"y":20,"w":36,"h":19,"kind":"center","end":4}]}},{"index":16,"text":"집으로 가는 길, 다현이가 속삭였어요.\n\"어? 검정 사탕이 하나 더 있어!\"\n손을 뻗자, 차갑고 촉촉한 게 쏙.\n\"멍!\"\n아하, 꿀떡이의 코였어요!","textBox":{"x":0.038,"y":0.05,"w":0.452,"h":0.35},"alt":"사탕 가게 앞에서 아이와 꿀떡이가 인사해요.","image":"media/witch-candy/16.webp","audio":"media/witch-candy/16.mp3","composition":{"blocks":[{"x":5,"y":2,"w":49,"h":23,"kind":"left","end":3},{"x":12,"y":25,"w":23,"h":10,"kind":"sound","end":4},{"x":6,"y":35,"w":40,"h":9,"kind":"center","end":5}]}}],"duration":205380.95200000002}]</script><script>window.habitBooks=[
@@ -8689,8 +8797,8 @@ const playLabel=b=>b?.wordless?'자동 넘김':'듣기'
 const startTitle=b=>position(b)?'이어 읽기':'읽기'
 let tab='home',filter='any',query='',active=0,returnY=0,returnFocus,book,index=0,panels=[],large=!!state.large
 let deadline=0,interval,focusBeforeDialog,hasEnded=false,remainingTime=0
-const picked=()=>[get(state.last),habits[0],...books.filter(original),...habits]
- .filter((v,i,a)=>v&&a.indexOf(v)===i).slice(0,5)
+// Keep the continuation and morning book first, then include every edition.
+const picked=()=>[...new Set([get(state.last),habits[0],...books].filter(Boolean))]
 function card(b){
  const pos=position(b), pct=pos?.of?Math.round(100*(pos.page+1)/pos.of):0
  const preview=tab==='home'
@@ -8703,11 +8811,19 @@ function card(b){
   (preview?'':'<small>'+group+hint+'</small>')+'</span></button>'+(preview?'':heart(b))+'</div>'
 }
 function pager(set){
- return '<div class="pager" role="group" aria-label="추천 동화 고르기">'+
-  '<button data-pick="-1" aria-label="이전 추천 동화">'+icon('left')+'</button>'+
-  '<label><span aria-hidden="true">'+(active+1)+' / '+set.length+'</span><select aria-label="추천 동화 목록">'+
-  set.map((b,i)=>'<option value="'+i+'" '+(i===active?'selected':'')+'>'+esc(displayTitle(b))+'</option>').join('')+
-  '</select></label><button data-pick="1" aria-label="다음 추천 동화">'+icon('right')+'</button></div>'
+ return '<div class="pager" role="group" aria-label="책장 넘기기">'+
+  '<button data-pick="-1" aria-label="이전 동화">'+icon('left')+'</button>'+
+  '<button data-do="choose" aria-haspopup="dialog" aria-label="책 고르기, '+set.length+'권 중 '+(active+1)+'번째">'+
+  '<span class="chooseLabel">책 고르기</span><span>'+(active+1)+'/'+set.length+'</span>'+icon('right')+'</button>'+
+  '<button data-pick="1" aria-label="다음 동화">'+icon('right')+'</button></div>'
+}
+function choose(){
+ const set=picked()
+ modal('책 고르기 <small class="muted">'+set.length+'권</small>','<div class="choices">'+set.map((b,i)=>
+  '<button data-feature="'+esc(b.id)+'" '+(active===i?'aria-current="true" autofocus':'')+'>'+
+  '<img alt="" src="'+esc(cover(b))+'"><span>'+esc(displayTitle(b))+'</span></button>'
+ ).join('')+'</div>')
+ dialog.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
 }
 function pick(index,focus){
  const length=picked().length
@@ -8723,7 +8839,7 @@ function feature(set,b){
  const details='<span class="subject">'+esc(subtitle)+'</span>'+
   (duration?'<span class="duration">'+icon('clock')+duration+'</span>':'')
  return '<section class="hero '+(morning?'morning':habit(b)?'miniature':'')+'" aria-label="추천 동화">'+
-  '<img class="backdrop" alt="" src="'+(morning?'habits/morning.webp':cover(b))+'"><div class="intro"><span class="kicker">'+icon(old?'clock':'sunrise')+(old?'읽던 곳부터':habit(b)?'오늘의 생활동화':'오늘의 창작동화')+'</span>'+
+  '<img class="backdrop" alt="" src="'+(morning?'habits/morning.webp':cover(b))+'"><div class="intro"><span class="kicker">'+icon(old?'clock':'sunrise')+(old?'읽던 곳부터':(active?'':'<span class="today">오늘의</span>')+groups[b.origin])+'</span>'+
   '<h1 aria-live="polite" class="'+(displayTitle(b).length>7?'long':'')+'">'+esc(displayTitle(b))+'</h1><p class="details">'+details+'</p><div class="buttons">'+
   '<button class="pill main" data-read="'+esc(b.id)+'">'+icon('home')+startTitle(b)+'</button>'+
   ('<button class="pill" data-listen="'+esc(b.id)+'">'+icon(b.wordless?'play':'sound')+playLabel(b)+'</button>')+'</div></div>'+
@@ -8731,10 +8847,11 @@ function feature(set,b){
 }
 function home(){
  const set=picked(),featured=set[active]||set[0]
- const daily=habits.filter(b=>b.id!==featured.id)
+ const nearby=set.slice(active+1).concat(set.slice(0,active))
+ const daily=nearby.filter(habit)
  // Several personalised editions can share a cover. Show each design once.
  const seen=new Set([featured.story])
- const stories=books.filter(b=>{
+ const stories=nearby.filter(b=>{
   if(!original(b)||seen.has(b.story))return false
   seen.add(b.story)
   return true
@@ -8762,8 +8879,8 @@ function all(){
    }).join(''))+'</div><div class="grid all habitsGrid" id="matches"></div>'
  }
  const chips=Object.entries(groups).filter(([k])=>books.some(b=>isGroup(b,k)))
- return '<div class="row"><h1>모든 책 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="동화 찾기" type="search" placeholder="제목, 이름 검색" value="'+esc(query)+'"></div>'+
-  '<div class="rail" aria-label="분류">'+chips.map(([k,v])=>'<button data-chip="'+k+'" aria-pressed="'+(filter===k)+'">'+v+'</button>').join('')+'</div><div class="grid all" id="matches"></div>'
+ return '<div class="filters"><div class="row"><h1>모든 책 <small id="count" class="muted" aria-live="polite"></small></h1><input class="find" aria-label="동화 찾기" type="search" placeholder="제목, 이름 검색" value="'+esc(query)+'"></div>'+
+  '<div class="rail" aria-label="분류">'+chips.map(([k,v])=>'<button data-chip="'+k+'" aria-pressed="'+(filter===k)+'">'+v+'</button>').join('')+'</div></div><div class="grid all" id="matches"></div>'
 }
 function bedtime(){
  const list=books.slice().sort((a,b)=>(a.duration||300000)-(b.duration||300000))
@@ -8975,7 +9092,7 @@ function paint(dir=0){
   language.textContent=en?'한글':'EN'
   language.setAttribute('aria-label',en?'한국어로 읽고 듣기':'영어로 읽고 듣기')
  }
- const src=p.image
+ const src=['habit-20','habit-24','habit-25','habit-36'].includes(book.id)?editionURL(p.image):p.image
  const change=art.dataset.image!==src
  const plate=Boolean(book.sourceCover)
  const inline=plate&&p.lettering&&!large
@@ -9274,7 +9391,7 @@ const actions={
  photos(){if(window.localPhotoStudio)window.open(window.localPhotoStudio,'_blank','noopener,noreferrer')},
  clear(){modal('기록을 지울까요?','<p>이 브라우저의 읽던 쪽과 하트를 지워요. 책은 그대로 남아요.</p><div class="actions"><button data-do="close">취소</button><button class="pill main" data-do="confirm">지우기</button></div>')},
  confirm(){state.likes=[];state.positions={};state.complete=[];delete state.last;save();dialog.close();go('home')},
- back,jump,
+ back,jump,choose,
  readerName(){
   modal('누구의 책으로 읽을까?', '<div class="list">'+readingFamily.map((r,i)=>
    '<button class="readerOption" data-reader="'+i+'" aria-pressed="'+(i===readerIndex)+'"><img alt="" src="'+r.lead+'">'+esc(r.name)+'</button>').join('')+'</div>')
@@ -9308,8 +9425,7 @@ document.addEventListener('keydown',e=>{
 })
 // In the clockwise phone layout the book's horizontal axis runs down the screen.
 function horizontalSwipe(area,accept,move){
- const portrait=matchMedia('(orientation:portrait)')
- const rotated=()=>phone&&portrait.matches
+ const rotated=()=>document.documentElement.classList.contains('turned')
  let start
  area.addEventListener('touchstart',e=>{
   start=e.touches.length===1&&accept(e.target)?{point:e.touches[0],rotated:rotated()}:null
@@ -9330,6 +9446,11 @@ function onShelfClick(e){
  if(!el||el.disabled)return
  const a=el.dataset
  if(a.go)go(a.go)
+ else if(a.feature){
+  const i=picked().findIndex(b=>b.id===a.feature)
+  dialog.close()
+  if(i>=0)pick(i,'[data-do=choose]')
+ }
  else if(a.kid!==undefined){
   protagonist=a.kid
   main.querySelectorAll('[data-kid]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
@@ -9352,7 +9473,6 @@ function onShelfClick(e){
 }
 main.addEventListener('input',e=>{if(e.target.matches('.find')){query=e.target.value;results()}})
 main.addEventListener('change',e=>{
- if(e.target.matches('.pager select'))pick(Number(e.target.value),'.pager select')
  if(e.target.matches('.categories')){category=e.target.value;results()}
 })
 horizontalSwipe(main,el=>el.closest('.home .hero')&&!el.closest('button,.pager'),dir=>{
