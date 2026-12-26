@@ -30,12 +30,12 @@
 :root{
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
- --radius-sm:12px;--radius-cover:16px;--radius-panel:24px;--radius-hero:32px;--radius-pill:999px;
+ --radius-sm:12px;--radius-cover:16px;--radius-panel:24px;--radius-pill:999px;
  --text-meta:14px;--text-label:16px;--text-body:17px;--text-page:24px;--text-section:clamp(22px,2cqw,28px);
  --touch:44px;--control:48px;--bar:88px;--icon-size:48px;--brand-width:clamp(148px,16cqw,192px);
- --columns:5;--grid-gap:var(--space-6);--hero-inset:clamp(32px,5cqw,80px);
+ --columns:5;--grid-gap:var(--space-6);
  --width:1248px;--gutter:clamp(32px,5cqw,80px);
- --leaf:#176348;--leaf-paper:#e3f0de;--ribbon:#d3442a;--hero-ink:#233c4d;
+ --leaf:#176348;--leaf-paper:#e3f0de;
  --action:#bf3d20;--action-edge:#8a2c17;--paper:#fbfcfd;
 }
 :root{--ink:#302d35;--dim:#665e5d;--warm:var(--paper);--card:#fff;--hot:#c44026;--soft:#edf2f6;--rule:#d9e1e6;--ease:cubic-bezier(.22,1,.36,1);--top:env(safe-area-inset-top,0px);--foot:env(safe-area-inset-bottom,0px);font:var(--text-body)/1.5 Text,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--warm);word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -75,71 +75,27 @@ svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.95;str
 header{padding-top:var(--top)}
 header .wrap,nav,.actions,.row,.buttons,.tiles,.rail,.rhead,.rbar{display:flex;align-items:center}
 header .wrap,.row,.rhead,.rbar{justify-content:space-between;gap:var(--space-3)}
-header .wrap{height:var(--bar);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
-header .actions{justify-self:end}
+header .wrap{height:var(--bar)}
 .word{min-width:max-content;justify-self:start;gap:var(--space-2)}
 .word img:first-child{width:var(--icon-size);height:var(--icon-size);border-radius:24%;box-shadow:0 2px 0 #20130018}
 .word .wordmark{width:var(--brand-width);height:auto}
 .night .word .wordmark{background:var(--paper);border-radius:var(--radius-sm);padding:var(--space-1)}
 .actions{gap:var(--space-2)}
-nav{gap:var(--space-2)}
-nav button,.parent{font-size:1rem;color:var(--dim);padding:0 var(--space-4);border-radius:var(--radius-pill);white-space:nowrap}
-nav [aria-current]{color:var(--leaf);background:var(--leaf-paper)}
-.parent{font-size:var(--text-meta);border:1px solid var(--rule);background:var(--card)}
 .ico{border-radius:50%;font-size:20px}
 @keyframes turn{from{opacity:.25;transform:translateX(var(--move,14px))}}
 main{padding-bottom:calc(54px + var(--foot))}
-.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(320px,32cqw,440px);overflow:hidden;border-radius:var(--radius-hero);color:#233746;background:#aff1f3;box-shadow:inset 0 0 0 1px #4731070d}
-.hero>img,.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;z-index:-2}
-.hero.classic .backdrop{left:auto;width:70%;object-position:center 45%}
-.hero.classic:before,.hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero.classic:before{background:linear-gradient(90deg,#fff1cf 0% 30%,#fff1cfe6 37%,transparent 59%)}
-.hero:after{border-radius:inherit;box-shadow:inset 0 0 0 1px #4731070d}
-.intro{padding:var(--space-8) 0 var(--control) var(--hero-inset);width:54%}
-.kicker{display:inline-flex;align-items:center;gap:6px;font-weight:bold;font-size:clamp(14px,1.25cqw,18px)}
-.kicker svg{width:1.25em}
 h1,h2,h3{font-weight:700;line-height:1.25}
 h1,h2{letter-spacing:-.04em}
 h1{font-size:clamp(28px,3cqw,42px)}
 h2{font-size:var(--text-section)}
-.hero h1{font:700 clamp(52px,6cqw,88px)/1.05 Hand,sans-serif;letter-spacing:-.05em;margin:var(--space-2) 0 var(--space-3) -.04em;color:var(--hero-ink);paint-order:stroke fill;-webkit-text-stroke:.06em #ffffff;text-wrap:balance}
-.hero h1.long{font-size:clamp(42px,5.1cqw,76px)}
-.intro p{font-weight:700;font-size:clamp(15px,1.4cqw,21px);line-height:1.4;text-shadow:0 1px 4px #fff}
 .buttons{flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .pill{min-height:56px;border-radius:var(--radius-pill);padding:0 var(--space-6);box-shadow:0 3px 0 #1e150e25;background:#fffdf8;color:#2d3946}
 .pill.main{color:white;background:var(--action);box-shadow:0 3px 0 var(--action-edge)}
 .pill.main svg{stroke-width:2.25}
 
-/* The label, title and actions stay aligned as the featured book changes. */
-.home .hero{touch-action:pan-y pinch-zoom}
-.home .kicker{color:var(--leaf);gap:var(--space-2);letter-spacing:-.025em}
-.home .kicker svg{width:1.4em;height:1.4em;color:var(--ribbon)}
-.home .intro .details{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-3);line-height:1.35;font-weight:500;color:var(--hero-ink)}
-.details .duration{display:inline-flex;gap:var(--space-1);align-items:center;white-space:nowrap}
-.duration svg{width:1.04em;height:1.04em}
-.pager{display:flex;align-items:center;position:absolute;inset:var(--space-4) var(--space-4) auto auto;border-radius:var(--radius-pill);color:#46382c;background:#ffffffed;font:600 var(--text-meta)/1 Text,sans-serif;font-variant-numeric:tabular-nums}
-.pager button{height:var(--touch);border-radius:var(--radius-pill)}
-.pager [data-do=choose]{min-width:calc(var(--touch) + var(--space-4));gap:var(--space-1);white-space:nowrap;color:var(--leaf);background:var(--leaf-paper);padding-inline:var(--space-2)}
-.pager [data-do=choose] svg{width:var(--space-3);transform:rotate(90deg)}
-.chooseLabel{margin-right:var(--space-1)}
-@container screen (width < 600px){.chooseLabel{display:none}}
-@container screen (orientation:landscape) and (max-height:520px) and (width < 900px){
- .home .kicker .today{display:none}
- .pager [data-do=choose]{padding-inline:var(--space-1);gap:var(--space-1)}
- .chooseLabel{margin:0}
-}
-@container screen (width < 600px){.pager [data-do=choose]{padding-inline:var(--space-1)}}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--space-2)}
-dialog:has(.choices,.attribution){padding:0 var(--space-4) var(--space-4);scroll-padding-top:calc(var(--touch) + var(--space-6));overscroll-behavior:contain}
-dialog:has(.choices){width:min(760px,92cqw)}
-.phone.turned dialog:has(.choices){width:min(760px,var(--long-edge)*.92)}
-dialog:has(.choices,.attribution)>.row{position:sticky;top:0;padding-top:var(--space-2);z-index:1;background:var(--warm)}
+dialog:has(.attribution){padding:0 var(--space-4) var(--space-4);scroll-padding-top:calc(var(--touch) + var(--space-6));overscroll-behavior:contain}
+dialog:has(.attribution)>.row{position:sticky;top:0;padding-top:var(--space-2);z-index:1;background:var(--warm)}
 dialog:has(.attribution)>.row{padding-bottom:var(--space-2);border-bottom:1px solid var(--rule);margin-bottom:var(--space-3)}
-.choices button{justify-content:flex-start;padding:var(--space-2);gap:var(--space-3);text-align:left;background:var(--card);border:1px solid var(--rule);line-height:1.3;font-size:var(--text-label);word-break:keep-all}
-.choices [aria-current]{background:var(--leaf-paper);color:var(--leaf);border-color:var(--leaf)}
-.choices img{width:calc(var(--control)*1.25);height:var(--control);border-radius:var(--space-2);object-fit:cover}
-.choices :focus-visible{outline-offset:-3px}
-.pager button:hover{background:var(--leaf-paper);color:var(--leaf)}
 section+section,.group{margin-top:var(--space-8)}
 .row{margin:0 0 var(--space-3)}
 .row h2,.row h1{display:flex;align-items:center;gap:var(--space-2)}
@@ -172,12 +128,6 @@ input,select{border-radius:var(--radius-sm);background:var(--card);padding:var(-
 .find{width:min(45%,390px)}
 .emptiness{padding:60px 0;display:grid;justify-items:center;gap:20px;color:var(--dim);text-align:center}
 .emptiness img{width:125px;border-radius:25%}
-.bed{background:#122451;color:#fff9de}
-.bed h1{color:#fff2cf;-webkit-text-stroke:0;font-size:clamp(46px,5cqw,68px)}
-.bed .rail{flex-wrap:wrap;margin:18px 0 0}
-.bed .rail button{padding-inline:15px}
-.bed .rail [aria-pressed=true]{background:#ffe9a1;color:#25304c}
-.bed p{text-shadow:none}
 dialog{padding:28px;width:min(490px,94%);border:none;background:var(--warm);color:var(--ink);border-radius:var(--radius-panel);max-height:90cqh;overflow:auto}
 dialog::backdrop{background:#0c142a88}
 dialog p{margin:14px 0}
@@ -207,7 +157,7 @@ dialog input,dialog select{margin-top:8px}
 #art{margin:0;flex:1 1 55%;min-width:0}
 #art img{display:block;max-height:calc(100cqh - var(--top) - var(--foot) - 195px);width:100%;object-fit:contain;border-radius:18px;aspect-ratio:4/3}
 #words{flex:1 1 40%;font-size:clamp(23px,2.35cqw,36px);line-height:1.65;white-space:pre-line;padding-right:2cqw}
-#words:lang(ko),.copy:lang(ko),.caption strong,.hero h1,.rhead strong:lang(ko),.list [data-page]{word-break:keep-all;overflow-wrap:normal}
+#words:lang(ko),.copy:lang(ko),.caption strong,.rhead strong:lang(ko),.list [data-page]{word-break:keep-all;overflow-wrap:normal}
 #words .phrase{display:block}
 #words .now{color:var(--hot)}
 .turn{animation:turn .3s var(--ease)}
@@ -227,54 +177,24 @@ progress::-webkit-progress-bar{background:var(--soft)}
 progress::-webkit-progress-value{background:var(--hot);border-radius:5px}
 progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 @media (hover:hover){
- .ico:hover,nav button:hover,.like:hover,.parent:hover,.link:hover{background:var(--soft)}
+ .ico:hover,.like:hover,.link:hover{background:var(--soft)}
  .pill:hover,.book:hover{transform:translateY(-3px)}
 }
 
 @container screen (width < 1200px){
  #app{--columns:4;--grid-gap:var(--space-4);--gutter:var(--space-6);--bar:80px;--icon-size:var(--space-10);--brand-width:144px}
- nav{gap:var(--space-1)}nav button{padding-inline:var(--space-2);font-size:var(--text-label)}
- .actions{gap:var(--space-1)}.parent{padding-inline:var(--space-2)}
- .hero h1.long{font-size:44px}
+ .actions{gap:var(--space-1)}
  .pill{min-height:var(--control);padding-inline:var(--space-4);font-size:var(--text-label)}
 }
 @container screen (width < 840px){
- #app{--columns:3;--gutter:var(--space-6);--bar:72px;--hero-inset:var(--space-6);--radius-hero:var(--radius-panel)}
- header .wrap{display:flex}
- nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:var(--space-2) max(var(--space-2),var(--right)) calc(var(--space-2) + var(--foot)) max(var(--space-2),var(--left));background:var(--warm);border-top:1px solid var(--rule);justify-content:space-evenly}
- nav button{flex-direction:column;gap:2px;min-height:56px;font-size:var(--text-meta);min-width:72px;border-radius:var(--radius-cover)}
- nav button svg{width:var(--space-6);height:var(--space-6)}
- main{padding-bottom:calc(96px + var(--foot))}
- .grid:not(.all){display:flex;overflow:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--grid-gap);scrollbar-width:none;gap:var(--grid-gap);padding:var(--space-1) var(--grid-gap) var(--space-2);margin-inline:calc(-1 * var(--grid-gap))}
- .grid:not(.all) .card{flex:none;width:calc((100% + var(--grid-gap)) / var(--columns) - var(--grid-gap));scroll-snap-align:start}
- .intro{width:62%}
- .hero.classic .backdrop{width:62%}
- .hero.classic:before{background:linear-gradient(90deg,#fff1cf 0 38%,#fff1cfcf 46%,transparent 66%)}
- .kicker{font-size:15px}
+ #app{--columns:3;--gutter:var(--space-6);--bar:72px;}
  .row{margin-bottom:var(--space-2)}
  section+section,.group{margin-top:var(--space-5)}
  .rbar .prev,.rbar .next{padding:0 8px}
 }
 @container screen (width < 600px){
- #app{--columns:2;--gutter:var(--space-4);--hero-inset:var(--space-5);--brand-width:clamp(120px,36cqw,160px);--text-section:20px}
+ #app{--columns:2;--gutter:var(--space-4);--brand-width:clamp(120px,36cqw,160px);--text-section:20px}
  .grid.all{row-gap:var(--space-5)}
- .hero{min-height:clamp(264px,68cqw,336px);align-items:flex-start}
- .hero>img{object-position:64% 50%}
- .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fffbdf55,transparent 70%)}
- .hero.classic:before{background:linear-gradient(90deg,#fff1cf 0 15%,#fff1cfbd 28%,transparent 65%)}
- .hero.classic .backdrop{width:85%;object-position:58% 50%}
- .intro{padding:var(--space-5) 0 calc(var(--control) + var(--touch) + var(--space-6)) var(--hero-inset);width:62%}
- .details .subject{flex-basis:100%}
- .hero h1{font-size:clamp(41px,10cqw,61px);margin:var(--space-2) 0}
- .hero h1.long{font-size:clamp(34px,7.7cqw,48px)}
- .hero .buttons{position:absolute;left:var(--hero-inset);bottom:calc(var(--touch) + var(--space-2));margin:0}
- .intro p{font-size:var(--text-meta);max-width:92%}
- .hero .pill{padding-inline:var(--space-4);gap:var(--space-2)}
- .bed .intro{width:100%;padding-bottom:20px}
- .bed .rail{gap:var(--space-2);padding:0}
- .bed .rail button{font-size:var(--text-meta);padding-inline:var(--space-3)}
- .bed:before{background:linear-gradient(90deg,#122451cc,transparent)}
- .bed p{width:60%}
  .caption strong,.like{font-size:var(--text-label)}
  .row h1{font-size:var(--text-page)}
  .find{width:55%;padding-inline:var(--space-3);font-size:var(--text-label)}
@@ -296,11 +216,6 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
  #spread.family img{max-height:44cqh}
 }
 @container screen (max-height:520px) and (orientation:landscape){
- header .wrap{height:64px}
- nav{flex-direction:row}nav button{min-height:var(--touch);flex-direction:row}
- .hero{min-height:248px}.intro{padding-top:var(--space-4)}
- .hero h1,.hero h1.long{font-size:36px}
- .intro p{font-size:var(--text-meta)}
  .buttons{margin-top:var(--space-3)}
  #reader{padding-block:0 var(--foot)}
  .rhead{padding-bottom:0}.rbar{padding-top:0}.rbar .play{min-height:var(--touch)}
@@ -312,11 +227,8 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
  #spread.plain #words{flex:1;font-size:17px}
 }
 @container screen (width < 360px){
- #app{--icon-size:var(--space-8);--brand-width:112px;--text-section:18px;--hero-inset:var(--space-4)}
+ #app{--icon-size:var(--space-8);--brand-width:112px;--text-section:18px;}
  .row,header .wrap{gap:var(--space-2)}.row .link{font-size:var(--text-meta);white-space:nowrap}
- .hero .pill{padding:0 var(--space-3);font-size:var(--text-meta)}
- .parent{padding-inline:var(--space-1);gap:var(--space-1)}
- nav button{min-width:68px;padding-inline:var(--space-1)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -366,14 +278,6 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 }
 
 @container screen (width < 600px){
- .hero:not(.classic) .backdrop{object-position:47% 50%}
- .hero:not(.bed):before{background:linear-gradient(90deg,#fffbdf75,transparent 63%)}
- .hero:not(.bed).classic:before{background:linear-gradient(90deg,#fff1cf 0 16%,#fff1cfd9 35%,transparent 75%)}
- .hero h1.long{max-width:93%;font-size:clamp(31px,7.4cqw,43px);text-wrap:balance}
- .bed:before{background:linear-gradient(90deg,#10234dde 0%,#10234d82 51%,transparent 91%)}
- .bed h1{font-size:clamp(32px,8.7cqw,46px)}
- .bed .intro p{width:67%;font-size:15px}
- .bed .rail{margin-top:28px}
  .row h1 small{font-size:var(--text-meta)}
 }
 @container screen (width < 360px){.row h1{font-size:20px}.row h1 small{font-size:var(--text-meta)}}
@@ -433,147 +337,25 @@ progress::-moz-progress-bar{background:var(--hot);border-radius:5px}
 @container screen (orientation:landscape) and (max-height:535px){
  #spread.daily.plain #words{font-size:clamp(15px,2.1cqw,21px);line-height:1.35}
 }
-.hero.morning,.hero.miniature{background:#e7f4f1}
-.hero.morning .backdrop{object-position:65% center}
-.hero.miniature .backdrop{left:auto;right:4%;max-width:46%;width:auto;height:92%;top:4%;border-radius:6% 4% 5% 4%;object-fit:contain}
-.hero.miniature .intro,.hero.morning .intro{width:54%}
-.hero.morning h1{font-size:clamp(42px,5.4cqw,76px)}
-@container screen (width < 840px){
- .hero.morning .backdrop{object-position:79% center}
-}
-@container screen (width < 600px){
- .hero.morning .backdrop{object-position:88% center}
- .hero.morning:before{background:linear-gradient(90deg,#f1fafff5 0%,#f1faffe6 23%,#f1faff00 65%)}
- .hero.morning h1,.hero.miniature h1.long{font-size:clamp(26px,7.8cqw,40px)}
- .hero.miniature .backdrop{top:9%;height:65%;right:2%}
- .hero.morning .intro,.hero.miniature .intro{width:60%}
- .hero .kicker{font-size:var(--text-meta)}
-}
-
-/* Keep the illustration visible in small tablet windows. */
-@container screen (width < 600px){
- .home .intro{padding-top:var(--space-4)}
- .home .hero .kicker{height:var(--touch)}
- .pager{top:var(--space-4);right:var(--space-2)}
- .home .hero .buttons{bottom:var(--space-5)}
- .home .intro{padding-bottom:calc(var(--control) + var(--space-10))}
-}
-@container screen (width < 360px){
- .home .kicker{gap:var(--space-1)}
- .home .hero .kicker{font-size:13px}
- .home .intro{padding-left:var(--space-3)}
-}
-/* Phone in landscape. Use one top bar and let children choose a cover beside today's story. */
 @container screen (orientation:landscape) and (max-height:520px){
  #app{
   --bar:clamp(56px,16cqh,64px);--icon-size:36px;--brand-width:132px;--gutter:var(--space-4);
-  --hero-inset:var(--space-5);--radius-hero:var(--radius-panel);--text-section:22px;
-  --shelf-height:max(264px,100cqh - var(--bar) - var(--top) - var(--foot) - var(--space-3));
+  --text-section:22px;
  }
- header .wrap{display:flex;height:var(--bar);gap:var(--space-2)}
- header nav{position:static;display:flex;flex-direction:row;gap:var(--space-1);padding:0;border:0;justify-content:center}
- header nav button{flex-direction:row;min-width:var(--touch);min-height:var(--touch);padding-inline:var(--space-2);gap:var(--space-1);font-size:var(--text-meta);border-radius:var(--radius-pill)}
- header nav svg{width:var(--space-5);height:var(--space-5)}
- header .actions{gap:var(--space-1)}
  main{padding-bottom:calc(var(--space-3) + var(--foot))}
- .home .hero{align-items:center;min-height:var(--shelf-height);border-radius:var(--radius-hero)}
- .home .hero .intro{width:62%;padding:64px 0 var(--space-5) var(--hero-inset)}
- .home .hero .kicker{position:absolute;top:var(--space-3);left:var(--hero-inset);height:var(--touch);font-size:var(--text-meta)}
- .home .hero .pager{top:var(--space-3);right:var(--space-3)}
- .home .hero h1{font-size:clamp(32px,4.6cqw,44px);margin:0 0 var(--space-2);line-height:1.05}
- .home .hero h1.long{font-size:clamp(26px,3.7cqw,36px)}
- .home .hero .details{max-width:100%;font-size:var(--text-meta)}
- .home .hero .details .subject{flex-basis:auto}
- .home .hero .buttons{position:static;width:max-content;margin-top:var(--space-5);gap:var(--space-2)}
- .home .hero .pill{min-height:var(--control);padding-inline:var(--space-4);font-size:var(--text-label)}
- .home .hero.morning .backdrop{object-position:54% 50%}
- .home .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbfcfdee 0%,#fbfcfdcc 32%,transparent 66%)}
- .home .hero.morning:before{background:linear-gradient(90deg,#f3fbffe6 0%,#f3fbffaa 32%,transparent 67%)}
- .home .hero.miniature .backdrop{top:12%;right:0;height:88%;width:46%}
  .grid.all{gap:var(--space-4)}
  .row{margin-bottom:var(--space-2)}
  .row h1{font-size:var(--text-page)}
  .row h1 small{font:400 var(--text-meta)/1.2 Text,sans-serif}
  .rail{padding-block:var(--space-1) var(--space-3)}
- .bed .intro{padding-block:var(--space-5)}
 }
 @container screen (orientation:landscape) and (max-height:520px) and (width < 760px){
- #app{--icon-size:var(--space-8);--brand-width:112px;--hero-inset:var(--space-4)}
- header nav button svg{display:none}
- header .parent{font-size:0;gap:0;padding:0}
- header .parent svg{width:var(--space-5);height:var(--space-5)}
- .home .hero .pill{padding-inline:var(--space-3);font-size:var(--text-meta)}
- .home .hero .buttons{margin-top:var(--space-3)}
- .home .hero .intro{padding-top:60px}
-}
-@container screen (orientation:landscape) and (max-height:520px) and (width < 560px){
- .word .wordmark{display:none}
- header nav button{padding-inline:var(--space-1)}
+ #app{--icon-size:var(--space-8);--brand-width:112px;}
 }
 @container screen (orientation:landscape) and (max-height:520px) and (width < 440px){
  #app{--gutter:var(--space-2);--grid-gap:var(--space-2)}
- header .wrap,header nav{gap:0}
- header nav button{font-size:0;padding:0;gap:0}
- header nav button svg{display:block}
 }
 
-/* B shelf. A spread-sized recommendation and four companion jackets. */
-.home .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap)}
-.home .collection .caption{text-align:center;padding-top:var(--space-2)}
-.home .collection strong{padding:0;text-wrap:balance}
-.home .collection .face{border-radius:var(--radius-sm);box-shadow:0 2px 0 #fff,0 3px 0 #cbd4d9,0 5px 0 #fff,0 6px 0 #cbd4d9,0 8px 12px #20344616}
-.home .card{--cover-ratio:1.48}
-.home .book:focus-visible{outline-offset:2px}
-#shell:has(main.home) header .actions button{width:var(--touch);height:var(--touch);padding:0;gap:0;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink)}
-#shell:has(main.home) header .parent{font-size:0}
-#shell:has(main.home) header .actions svg{width:var(--space-5);height:var(--space-5)}
-@container screen (min-width:840px) or ((orientation:landscape) and (max-height:520px)){
- #shell:has(main.home) header .wrap{display:flex}
- #shell:has(main.home) nav{margin-left:auto}
- #shell:has(main.home) nav [data-go=home]{display:none}
-}
-@container screen (orientation:landscape) and ((min-width:840px) or ((min-width:568px) and (max-height:520px))){
- #app{--shelf-height:min(100cqh - var(--bar) - var(--top) - var(--foot) - var(--space-4),42cqw,576px)}
- main.home{display:grid;grid-template-columns:minmax(0,1fr) 45%;grid-template-rows:var(--shelf-height);gap:var(--space-6)}
- .home .hero{min-height:0}
- .home .collection{margin:0;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));row-gap:var(--space-4)}
- .home .collection .card{min-height:0}
- .home .collection .book{display:flex;flex-direction:column;align-items:stretch;gap:0;height:100%;min-height:0}
- .home .collection .face{flex:auto;aspect-ratio:auto;min-height:0}
- .home .collection .caption{flex:none;padding-top:var(--space-3)}
- .home .collection strong{font-size:clamp(var(--text-meta),1.9cqw,var(--text-page));line-height:1.22}
-}
-@container screen (orientation:landscape) and (min-width:840px) and (min-height:521px){
- #app{--hero-inset:clamp(24px,3cqw,44px)}
- .home .hero .intro{padding-block:var(--space-10);width:62%}
- .home .hero .kicker{margin-bottom:var(--space-6)}
- .home .hero h1{font-size:clamp(38px,4.4cqw,62px)}
- .home .hero h1.long{font-size:clamp(33px,3.7cqw,54px)}
- .home .hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f8fbffea,#f8fbffad 33%,transparent 66%)}
- .home .hero .buttons{margin-top:var(--space-8)}
-}
-@container screen (orientation:landscape) and (max-height:520px){
- #app{--gutter:var(--space-5);--grid-gap:var(--space-4);--shelf-height:calc(100cqh - var(--bar) - var(--top) - var(--foot) - var(--space-4))}
- .home .collection{row-gap:var(--space-3)}
- .home .kicker{white-space:nowrap}
- .home .hero .details{column-gap:var(--space-2)}
- .home .collection .caption{padding-top:var(--space-2)}
- .home .hero .pill{gap:var(--space-1)}
-}
-@container screen (orientation:landscape) and (width < 760px) and (max-height:520px){
- #app{--gutter:var(--space-3);--hero-inset:var(--space-3);--grid-gap:var(--space-3)}
- main.home{column-gap:var(--space-3)}
- .home .hero .kicker,.home .hero .pager{top:var(--space-1)}
- .home .hero .pager{right:var(--space-1)}
- .home .hero .kicker{font-size:13px;gap:var(--space-1)}
- .home .hero .intro{padding-block:52px var(--space-2);width:69%}
- .home .hero h1,.home .hero h1.long{font-size:clamp(23px,4.4cqw,31px)}
- .home .hero .details{font-size:13px;gap:var(--space-1)}
- .home .collection strong{font-size:var(--text-meta)}
-}
-@container screen (orientation:landscape) and (width < 568px) and (max-height:520px){
- .home .hero{min-height:var(--shelf-height)}
-}
 .card[data-category="스스로"]{--binding:#27998e}
 .card[data-category="식사"]{--binding:#ed8a36}
 .card[data-category="청결"]{--binding:#4e95d4}
@@ -719,11 +501,6 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
  #spread.redrawn #words{padding:var(--space-4);line-height:1.45}
 }
 #spread.sourceBook #words p{font-weight:500;letter-spacing:-.02em}
-@container screen (orientation:landscape) and (min-width:568px) and (width < 680px){
- .home .hero .pill{padding-inline:var(--space-2);font-size:13px}
- .home .hero .intro{padding-bottom:var(--space-1)}
- .home .hero.morning .backdrop{object-position:50% center}
-}
 
 /* Fade only an overflowing line where the page continues below the fold. */
 .sourceBook #words.more{mask-image:linear-gradient(black calc(100% - 1.25em),transparent)}
@@ -731,43 +508,6 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
 .sourceBook #words.above:not(.more){mask-image:linear-gradient(transparent,black 1em)}
 @container screen (orientation:landscape) and (max-height:520px){
  .sourceBook #words{padding-left:var(--space-1)}
-}
-/* When the browser bars are open, protect all controls and let a long
-   recommendation grow with its title instead of cropping the buttons. */
-@container screen (orientation:landscape) and (max-height:520px){
- main.home{grid-template-rows:minmax(var(--shelf-height),auto)}
- .home .hero{overflow:visible}
- .home .hero>.backdrop{border-radius:inherit}
- .home .hero:before{border-radius:inherit}
- .home .hero .intro{min-width:0}
- .home .hero.miniature .intro{width:55%}
- .home .hero.miniature .backdrop{object-position:right center;top:17%;height:80%;right:var(--space-2);width:42%;border-radius:var(--radius-sm)}
- .home .hero.miniature:before{content:none}
- .home .hero.miniature h1{font-size:clamp(21px,3.4cqw,32px)}
- .home .hero .buttons{flex-wrap:nowrap}
- .home .pill{white-space:nowrap}
- .home .collection .face{flex:1 1 0;min-height:var(--space-10)}
-}
-@container screen (orientation:landscape) and (max-height:300px){
- #app{--bar:var(--control);--shelf-height:calc(100cqh - var(--bar) - var(--top) - var(--foot) - var(--space-2))}
- .home .hero .intro{padding-block:var(--control) var(--space-2)}
- .home .hero .kicker,.home .hero .pager{top:var(--space-1)}
- .home .hero .pager{right:var(--space-1)}
- .home .hero .buttons{margin-top:var(--space-2)}
- .home .hero .pill{min-height:var(--touch);padding-inline:var(--space-3);font-size:var(--text-meta)}
- .home .hero h1,.home .hero h1.long{font-size:clamp(21px,8cqh,24px);margin-bottom:var(--space-1)}
- .home .hero.miniature .backdrop{top:26%;height:72%}
- .home .collection .caption{padding-top:var(--space-1)}
- .home .collection strong{font-size:var(--text-meta)}
- .home .collection{row-gap:var(--space-2)}
-}
-@container screen (orientation:landscape) and (max-height:238px){
- .home .hero .intro .details{display:none}
- .home .hero .intro{padding-block:var(--control) var(--space-1)}
- .home .hero .buttons{margin-top:var(--space-1)}
- .home .hero h1,.home .hero h1.long{font-size:19px}
- .home .collection .face{min-height:var(--space-8)}
- .home .hero .kicker,.home .hero .pager{top:0}
 }
 @container screen (orientation:landscape) and (max-height:520px) and (min-width:550px){
  .filters{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-block:var(--space-1) var(--space-3)}
@@ -799,6 +539,169 @@ select.categories{flex:none;width:auto;min-height:var(--touch);padding:var(--spa
 }
 @container screen (orientation:landscape) and (min-height:301px) and (max-height:420px) and (min-width:550px) and (width < 600px){
  .grid.all{--columns:3}
+}
+
+/* 동화극장과 같은 탭. 휴대폰 회전 후의 실제 책장 크기를 기준으로 배치한다. */
+#shell{
+ --rail-width:92px;--tab-icon:30px;--hole-width:56px;--hole-height:38px;
+ --tab-height:80px;--tab-gap:var(--space-4);--tab-off:#535358;--tab-on:#24252f;
+ --lift:0 1px 3px #25263414,0 2px 9px #2526340d;
+ --inset:max(var(--gutter),var(--right));--covers:var(--columns);
+ display:grid;grid-template-areas:"tabs head" "tabs body";grid-template-rows:auto minmax(0,1fr);
+ grid-template-columns:calc(var(--rail-width) + var(--left)) minmax(0,1fr);
+ min-height:100cqh;background:#f5f5f3;align-items:start
+}
+.night #shell{--tab-off:var(--dim);--tab-on:var(--ink);background:var(--warm)}
+.shelfTabs{
+ grid-area:tabs;position:sticky;top:0;z-index:5;height:100cqh;
+ display:flex;flex-direction:column;align-items:center;gap:28px;
+ padding:max(var(--top),var(--space-6)) 0 max(var(--space-2),var(--foot)) var(--left);
+ background:var(--card);box-shadow:1px 0 0 #24252f0c
+}
+.railBrand{flex:none;width:48px;height:48px;border-radius:24%}
+nav{flex-direction:column;width:100%;gap:var(--tab-gap)}
+nav button{
+ flex-direction:column;gap:var(--space-1);height:var(--tab-height);width:100%;border-radius:var(--radius-cover);
+ font-size:var(--text-meta);line-height:1.2;white-space:nowrap;color:var(--tab-off)
+}
+nav button:focus-visible,.bookRow .book:focus-visible{outline-offset:-3px}
+.hole{
+ position:relative;display:grid;place-items:center;width:var(--hole-width);height:var(--hole-height);
+ border-radius:var(--radius-pill);transition:box-shadow .18s var(--ease),background-color .18s
+}
+.hole svg{position:relative;z-index:1;width:var(--tab-icon);height:var(--tab-icon);fill:currentColor;stroke:none}
+nav [aria-selected=true]{color:var(--tab-on);-webkit-text-stroke:.45px}
+.tabPill{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.tabPill,.resume{background:var(--card);box-shadow:var(--lift)}
+.night .tabPill{background:var(--soft)}
+header{grid-area:head;min-width:0}
+header .ico{color:var(--tab-off)}
+header .ico svg{width:var(--space-6);height:var(--space-6)}
+.word img:first-child{display:none}
+.resume{padding:var(--space-1) var(--space-3) var(--space-1) var(--space-1);font-size:var(--text-label);border-radius:var(--radius-pill);white-space:nowrap}
+.resume img{width:var(--touch);height:36px;object-fit:cover;border-radius:var(--radius-pill)}
+.resume svg{width:var(--text-label);color:var(--hot)}
+main{grid-area:body;min-width:0}
+.shelfTitle,.shelfTitle h2,.rowArrows{display:flex;align-items:center}
+.shelfTitle{justify-content:space-between;min-height:var(--touch)}
+.shelfTitle h2{font-size:var(--text-section);gap:var(--space-2);color:var(--tab-on);-webkit-text-stroke:.45px}
+.shelfTitle h2 svg{color:var(--tab-off);width:1.15em;height:1.15em;stroke-width:2.25}
+.rowArrows button{color:var(--tab-off);border-radius:50%}
+.rowArrows svg{width:var(--space-5);height:var(--space-5)}
+.bookRow{
+ display:flex;gap:var(--grid-gap);align-items:flex-start;overflow-x:auto;scrollbar-width:none;
+ padding-block:var(--space-1);scroll-snap-type:x proximity;overscroll-behavior-x:contain
+}
+.bookRow::-webkit-scrollbar{display:none}
+.bookRow .card{
+ --cover-ratio:1.42;scroll-snap-align:start;
+ flex:0 0 calc((100% + var(--grid-gap)) / var(--covers) - var(--grid-gap))
+}
+.bookRow .face{box-shadow:var(--lift)}
+.bookRow .caption{padding-top:var(--space-2)}
+.bookRow .caption strong{padding:0;text-align:center;text-wrap:balance;font-size:clamp(var(--text-meta),9.4cqw,19px);-webkit-text-stroke:.25px}
+.shelfGroup+.shelfGroup{margin-top:var(--space-4)}
+@media (hover:hover){
+ .rowArrows button:enabled:hover,nav [aria-selected=false]:hover .hole{background:var(--soft)}
+}
+.bed{
+ display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap;position:relative;isolation:isolate;
+ padding:var(--space-6);background:#122451;border-radius:var(--radius-panel);overflow:hidden
+}
+.bed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.bed:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#10234df2 0%,#10234d94 50%,transparent 82%);z-index:-1}
+.bed h1{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-section);color:#fff2cf}
+.bed p{margin-top:var(--space-1);font-size:var(--text-meta)}
+.bed .rail{padding:0}
+.bed .rail button{padding-inline:var(--space-3)}
+.bed .rail [aria-pressed=true]{background:#ffe9a1;color:#25304c}
+@container screen (orientation:portrait){
+ #shell{display:block;--inset:max(var(--gutter),var(--left),var(--right));--hole-width:60px;--hole-height:36px;--tab-height:72px}
+ .shelfTabs{
+  position:fixed;inset:auto 0 0;height:auto;padding:var(--space-1) var(--right) calc(var(--foot) + var(--space-1)) var(--left);
+  box-shadow:0 -1px 0 #24252f10
+ }
+ .word img:first-child{display:block}
+ .railBrand{display:none}
+ nav{flex-direction:row;gap:0;justify-content:space-around}
+ nav button{flex:1;max-width:220px}
+ main{padding-bottom:calc(var(--tab-height) + var(--space-8) + var(--foot))}
+}
+@container screen (orientation:portrait) and (min-width:700px){
+ #shell{--tab-height:80px;--hole-width:72px;--hole-height:40px;--tab-icon:32px}
+ nav button{font-size:15px}
+}
+@container screen (orientation:landscape) and (max-height:520px){
+ #shell{
+  --rail-width:80px;--tab-icon:28px;--hole-width:52px;--hole-height:34px;
+  --tab-gap:var(--space-1);--tab-height:clamp(var(--touch),(100cqh - var(--foot) - var(--top) - 84px)/4,66px);
+  --bar:var(--control);--text-section:var(--text-body);--covers:4
+ }
+ .shelfTabs{gap:var(--space-4);padding-block:max(var(--top),var(--space-2)) max(var(--foot),var(--space-1))}
+ .railBrand{width:var(--space-10);height:var(--space-10)}
+ header .wrap{gap:var(--space-2)}
+ .word .wordmark{width:clamp(120px,16cqw,148px)}
+ .shelfGroup+.shelfGroup{margin-top:0}
+ .shelfTitle:has(.rowArrows[hidden]){min-height:var(--space-8)}
+ .bookRow{padding-top:0}
+ .bookRow .caption{padding-top:var(--space-1)}
+ .bookRow .card{--cover-ratio:1.95}
+ .bookRow .sampleBook{--cover-ratio:1.48}
+ .bookRow .caption strong{font-size:clamp(var(--text-meta),9cqw,var(--text-label));line-height:1.25}
+ .bed{padding:var(--space-3) var(--space-4);gap:var(--space-3);border-radius:var(--radius-cover)}
+ .bed+section{margin-top:var(--space-3)}
+ .bed p{display:none}
+ .bed .rail button,.filters .rail button{font-size:var(--text-meta);padding-inline:var(--space-2)}
+ .filters .find{min-width:0;padding-inline:var(--space-2);font-size:var(--text-label)}
+ .emptiness{gap:var(--space-3);padding-block:var(--space-4);font-size:var(--text-label)}
+ .emptiness img{width:clamp(64px,24cqh,112px)}
+}
+@container screen (orientation:landscape) and (width < 700px){
+ #shell{--grid-gap:var(--space-3);--gutter:var(--space-3)}
+ .filters{gap:var(--space-2)}
+ .filters .rail button{padding-inline:var(--space-2)}
+ .grid.all{column-gap:var(--space-3)}
+ .grid.all .caption strong{font-size:var(--text-meta)}
+ .bed .rail{gap:var(--space-1)}
+}
+@container screen (orientation:landscape) and (min-width:560px) and (width < 600px){
+ #shell{--grid-gap:var(--space-2);--gutter:var(--space-2);--bar:var(--touch)}
+ .bookRow .caption strong{letter-spacing:-.055em}
+}
+@container screen (orientation:landscape) and (width < 560px){
+ #shell{--covers:3}
+ .filters .find{width:50%}
+ .bed{gap:var(--space-2)}
+}
+@container screen (orientation:landscape) and (width < 440px){
+ #shell{--covers:2}
+}
+@container screen (orientation:landscape) and (max-height:360px){
+ #shell{--tab-icon:var(--space-6);--hole-height:28px;--bar:var(--control)}
+ .shelfTabs{gap:var(--space-2)}
+ nav button{gap:2px}
+ .bookRow .sampleBook{--cover-ratio:1.52}
+}
+@container screen (orientation:landscape) and (max-height:300px){
+ #shell{--tab-gap:0px;--tab-height:clamp(var(--touch),(100cqh - var(--top) - var(--foot) - 8px) / 4,62px)}
+ .railBrand{display:none}
+ .shelfTabs{padding-block:max(var(--top),var(--space-1)) max(var(--foot),var(--space-1))}
+ .bookRow .sampleBook{--cover-ratio:1.55}
+ .bookRow .caption strong{font-size:var(--text-meta)}
+ .emptiness{padding-block:0;gap:var(--space-2)}
+ .emptiness img{display:none}
+}
+@container screen (width < 520px){
+ header .actions{gap:0}
+ .resume{padding:var(--space-1)}
+ .resume img{width:36px}
+ .resume span,.resume svg{display:none}
+ .bed{padding:var(--space-4);gap:var(--space-2)}
+ .bed .rail button{padding-inline:var(--space-2);font-size:var(--text-meta)}
+}
+@container screen (width < 380px){
+ header .wrap,.word{gap:var(--space-1)}
+ .word .wordmark{width:clamp(88px,30cqw,112px)}
 }
 </style>
 <style>/* Shared by the native shelf, the Mac edition and the mobile web app. */
@@ -930,12 +833,15 @@ html:has(#launch){overflow:hidden;background:var(--paper,#fbfcfd)}
 </script>
 <!--/LAUNCH-->
 <div id="shell">
+<div class="shelfTabs">
+<img class="railBrand" src="brand.webp" width="46" height="46" alt="">
+<nav aria-label="책장 메뉴" role="tablist"></nav>
+</div>
 <header><div class="wrap">
 <button class="word" data-go="home"><img src="brand.webp" width="46" height="46" alt=""><img class="wordmark" src="wordmark.png" alt="톡톡 생활동화"></button>
-<nav aria-label="책장 메뉴"></nav>
-<div class="actions"><button class="ico" data-do="search" aria-label="동화 찾기"></button><button class="parent" aria-label="보호자" data-do="adult"></button></div>
+<div class="actions"><button class="resume" hidden></button><button class="ico" data-do="search" aria-label="동화 찾기"></button><button class="ico parent" aria-label="보호자" data-do="adult"></button></div>
 </div></header>
-<main class="wrap" tabindex="-1"></main>
+<main class="wrap" id="shelfPanel" role="tabpanel" tabindex="0"></main>
 </div>
 <article id="reader" tabindex="-1" hidden></article>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
@@ -8728,26 +8634,60 @@ const shapes={
  habit:'M9 19c1.5-3 4.5-3 6 0 2 4-2 2-3 2s-5 2-3-2Z M4 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M9 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0 M16 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
  info:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M12 11v5 M12 7v.3',
  home:'M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 1-5-3-9-1z M12 6v15',
- all:'M4 4h4v16H4z M11 4v16 M14 5l4-1 4 15-4 1z',
  night:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z M18 3v6m-3-3h6',
  heart:'M20 5c-2.5-2.5-6-1.7-8 1-2-2.7-5.5-3.5-8-1-6 6 3 13 8 16 5-3 14-10 8-16Z',
- adult:'M8 10V7a4 4 0 0 1 8 0v3 M5 10h14v11H5z M12 14v3',
  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM16 16l5 5',
  play:'M7 4l13 8-13 8Z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',
  sound:'M4 16v-5a8 8 0 1 1 16 0v5 M4 13h4v7H6q-2 0-2-2zM20 13h-4v7h2q2 0 2-2z',
  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',close:'M6 6l12 12M6 18L18 6',
+ pencil:'M4 16 16 4l4 4-12 12-5 1z M13 7l4 4 M4 16l4 4',
+ meal:'M4 3v6a3 3 0 0 0 6 0V3 M7 3v18 M19 3q-6 1-5 11h5 M19 3v18',
+ water:'M12 3c-2 4-7 7-7 12a7 7 0 0 0 14 0c0-5-5-8-7-12Z M9 15q0 2 2 2',
+ ball:'M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0Z M5 7q9 1 12 12 M17 5Q6 12 9 20 M12 3q0 9 9 10',
+ safe:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6',
  sunrise:'M2 17h20M6 17a6 6 0 0 1 12 0 M12 2v4M4 6l3 3m13-3-3 3M1.5 12l2 .8M22.5 12l-2 .8M6 21h12',
- gifts:'M3 8h18v4H3z M5 12v9h14v-9M12 8v13M12 8C3 8 5 0 9 3q2 1 3 5c9 0 7-8 3-5q-2 1-3 5',
  text:'M3 19l6-15 6 15 M5 14h8 M16 10h5m-2.5-2.5v5',
  save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
- clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l4 2',
  back:'M11 5l-7 7 7 7 M4 12h16'
 }
 const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path class="fill" '+(['play','pause'].includes(id)?'fill="currentColor" ':'')+'d="'+shapes[id]+'"/></svg>'
 const shelf=$('#shell'),reader=$('#reader'),main=$('main'),nav=$('nav'),dialog=$('#modal'),sound=$('audio')
 const phone=document.documentElement.classList.contains('phone')
 const scroller=phone?$('#app'):document.scrollingElement
-const tabs={home:'책장',all:'모든 책',heart:'좋아요',night:'잠자리'}
+const tabs={home:'동화 읽기',night:'읽어 주기',all:'모든 책',heart:'좋아요'}
+const tabIcons={
+ home:'M2.5 5.2c3.2-1.3 6.3-1.1 9 .9v14.2c-2.7-1.7-5.8-1.9-9-.7zM21.5 5.2c-3.2-1.3-6.3-1.1-9 .9v14.2c2.7-1.7 5.8-1.9 9-.7z',
+ night:'M21 13.2A9.2 9.2 0 1 1 10.8 3a7.4 7.4 0 0 0 10.2 10.2z M18.6 2.6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z',
+ all:'M2 4h5v16H2z M8.5 3h4v17h-4z M14 5l4.6-1.2 3.6 15.4-4.6 1.1z',heart:shapes.heart
+}
+nav.innerHTML=Object.entries(tabs).map(([k,t])=>'<button role="tab" id="tab-'+k+'" data-go="'+k+'" aria-controls="shelfPanel">'+
+ '<span class="hole"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+tabIcons[k]+'"/></svg></span>'+t+'</button>').join('')
+const tabPill=document.createElement('span')
+tabPill.className='tabPill'
+tabPill.setAttribute('aria-hidden','true')
+function selectTab(){
+ const previous=nav.querySelector('[aria-selected=true]'),next=$('#tab-'+tab)
+ if(previous===next)return
+ for(const item of nav.children){
+  item.setAttribute('aria-selected',String(item===next))
+  item.tabIndex=item===next?0:-1
+ }
+ main.setAttribute('aria-labelledby',next.id)
+ next.querySelector('.hole').prepend(tabPill)
+ if(previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // Use logical positions even when the entire phone viewport is rotated.
+  const x=previous.offsetLeft-next.offsetLeft,y=previous.offsetTop-next.offsetTop
+  tabPill.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'})
+ }
+}
+new ResizeObserver(()=>nav.setAttribute('aria-orientation',getComputedStyle(nav).flexDirection==='column'?'vertical':'horizontal')).observe(nav)
+nav.addEventListener('keydown',e=>{
+ const keys=Object.keys(tabs),i=keys.indexOf(tab)
+ const next={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1,Home:0,End:keys.length-1}[e.key]
+ if(next===undefined)return
+ e.preventDefault()
+ go(keys[(next+keys.length)%keys.length]);$('#tab-'+tab).focus({preventScroll:true})
+})
 const groups={any:'전체',habit:'생활동화',original:'창작동화'}
 const storyIDs=['cloud-factory','red-car','unicorn','witch-candy']
 const bridge=window.webkit?.messageHandlers?.shelf
@@ -8825,11 +8765,8 @@ const isGroup=(b,name)=>name==='any'||name===b.origin
 const progressKey=b=>b.sourceCover?b.id+'@'+b.edition:b.id
 const position=b=>state.positions[progressKey(b)]
 const playLabel=b=>b?.wordless?'자동 넘김':'듣기'
-const startTitle=b=>position(b)?'이어 읽기':'읽기'
-let tab='home',filter='any',query='',active=0,returnY=0,returnFocus,book,index=0,panels=[],large=!!state.large
+let tab='home',filter='any',query='',returnY=0,rowOffsets=[],returnFocus,book,index=0,panels=[],large=!!state.large
 let deadline=0,interval,focusBeforeDialog,hasEnded=false,remainingTime=0
-// Keep the continuation and morning book first, then include every edition.
-const picked=()=>[...new Set([get(state.last),habits[0],...books].filter(Boolean))]
 function card(b){
  const pos=position(b), pct=pos?.of?Math.round(100*(pos.page+1)/pos.of):0
  const preview=tab==='home'
@@ -8841,54 +8778,40 @@ function card(b){
   (pct?'<i style="width:'+pct+'%"></i>':'')+'</span><span class="caption"><strong>'+esc(displayTitle(b))+'</strong>'+
   (preview?'':'<small>'+group+hint+'</small>')+'</span></button>'+(preview?'':heart(b))+'</div>'
 }
-function pager(set){
- return '<div class="pager" role="group" aria-label="책장 넘기기">'+
-  '<button data-pick="-1" aria-label="이전 동화">'+icon('left')+'</button>'+
-  '<button data-do="choose" aria-haspopup="dialog" aria-label="책 고르기, '+set.length+'권 중 '+(active+1)+'번째">'+
-  '<span class="chooseLabel">책 고르기</span><span>'+(active+1)+'/'+set.length+'</span>'+icon('right')+'</button>'+
-  '<button data-pick="1" aria-label="다음 동화">'+icon('right')+'</button></div>'
-}
-function choose(){
- const set=picked()
- modal('책 고르기 <small class="muted">'+set.length+'권</small>','<div class="choices">'+set.map((b,i)=>
-  '<button data-feature="'+esc(b.id)+'" '+(active===i?'aria-current="true" autofocus':'')+'>'+
-  '<img alt="" src="'+esc(cover(b))+'"><span>'+esc(displayTitle(b))+'</span></button>'
- ).join('')+'</div>')
- dialog.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
-}
-function pick(index,focus){
- const length=picked().length
- active=(index+length)%length
- main.innerHTML=home()
- if(focus)$(focus).focus({preventScroll:true})
-}
-function feature(set,b){
- const old=position(b)
- const morning=b.id==='habit-01'
- const duration=b.wordless?'글 없는 그림책':b.duration>=60000?Math.ceil(b.duration/60000)+'분':b.duration?Math.round(b.duration/1000)+'초':''
- const subtitle=habit(b)?(morning?'아침 준비':b.category)+' '+b.pages.length+'쪽':'16쪽'
- const details='<span class="subject">'+esc(subtitle)+'</span>'+
-  (duration?'<span class="duration">'+icon('clock')+duration+'</span>':'')
- return '<section class="hero '+(morning?'morning':habit(b)?'miniature':'')+'" aria-label="추천 동화">'+
-  '<img class="backdrop" alt="" src="'+(morning?'habits/morning.webp':cover(b))+'"><div class="intro"><span class="kicker">'+icon(old?'clock':'sunrise')+(old?'읽던 곳부터':(active?'':'<span class="today">오늘의</span>')+groups[b.origin])+'</span>'+
-  '<h1 aria-live="polite" class="'+(displayTitle(b).length>7?'long':'')+'">'+esc(displayTitle(b))+'</h1><p class="details">'+details+'</p><div class="buttons">'+
-  '<button class="pill main" data-read="'+esc(b.id)+'">'+icon('home')+startTitle(b)+'</button>'+
-  ('<button class="pill" data-listen="'+esc(b.id)+'">'+icon(b.wordless?'play':'sound')+playLabel(b)+'</button>')+'</div></div>'+
-  pager(set)+'</section>'
-}
+const shelves=[
+ ['스스로','스스로 척척','sunrise'],['original','창작동화','pencil'],
+ ['식사','즐거운 식사','meal'],['청결','깨끗이 씻어요','water'],
+ ['마음','마음과 친구','heart'],['놀이','신나는 놀이','ball'],
+ ['휴식','포근한 휴식','night'],['안전','안전 약속','safe']
+]
 function home(){
- const set=picked(),featured=set[active]||set[0]
- const nearby=set.slice(active+1).concat(set.slice(0,active))
- const daily=nearby.filter(habit)
- // Several personalised editions can share a cover. Show each design once.
- const seen=new Set([featured.story])
- const stories=nearby.filter(b=>{
-  if(!original(b)||seen.has(b.story))return false
-  seen.add(b.story)
-  return true
- }).slice(0,2)
- const covers=[...daily.slice(0,4-stories.length),...stories]
- return feature(set,featured)+'<section class="collection" aria-label="함께 읽을 책">'+covers.map(card).join('')+'</section>'
+ return shelves.map(([key,title,symbol],i)=>{
+  const set=books.filter(b=>key==='original'?original(b):habit(b)&&b.category===key)
+  if(!set.length)return ''
+  return '<section class="shelfGroup" aria-labelledby="shelf-'+i+'"><div class="shelfTitle"><h2 id="shelf-'+i+'">'+icon(symbol)+title+'</h2>'+
+   '<div class="rowArrows" hidden><button data-shift="-1" aria-label="'+title+' 앞쪽 책">'+icon('left')+'</button>'+
+   '<button data-shift="1" aria-label="'+title+' 뒤쪽 책">'+icon('right')+'</button></div></div>'+
+   '<div class="bookRow">'+set.map(card).join('')+'</div></section>'
+ }).join('')
+}
+function updateArrows(row){
+ const arrows=row.previousElementSibling.lastElementChild
+ const end=row.scrollWidth-row.clientWidth
+ arrows.hidden=end<=1
+ arrows.firstElementChild.disabled=row.scrollLeft<=1
+ arrows.lastElementChild.disabled=row.scrollLeft>=end-1
+}
+// The heading gets shorter when both arrows disappear. Only the viewport
+// determines the number of covers, so avoid observing the height we change.
+new ResizeObserver(()=>main.querySelectorAll('.bookRow').forEach(updateArrows)).observe($('#viewport'))
+main.addEventListener('scroll',e=>{if(e.target.matches('.bookRow'))updateArrows(e.target)},true)
+function resumeButton(){
+ const last=get(state.last),button=$('.resume')
+ button.hidden=tab!=='home'||!last||!position(last)
+ if(button.hidden){delete button.dataset.read;button.replaceChildren();return}
+ button.dataset.read=last.id
+ button.setAttribute('aria-label',displayTitle(last)+' 이어 읽기')
+ button.innerHTML='<img alt="" src="'+cover(last)+'"><span>이어 읽기</span>'+icon('right')
 }
 function empty(msg){return '<div class="emptiness"><img src="brand.webp" alt=""><p>'+msg+'</p><button class="pill main" data-go="all">모든 책 보기</button></div>'}
 function results(){
@@ -8915,30 +8838,32 @@ function all(){
 }
 function bedtime(){
  const list=books.slice().sort((a,b)=>(a.duration||300000)-(b.duration||300000))
- return '<section class="hero bed"><img src="jacket-bedtime.jpg" alt=""><div class="intro"><span class="kicker">'+icon('night')+'잠자리 듣기</span><h1>잘 자, 좋은 꿈 꿔</h1><p>한 권이 끝나거나 정한 시간이 되면 멈춰요.</p><div class="rail">'+
- [0,5,10,20].map(n=>'<button aria-pressed="'+(state.timer===n)+'" data-timer="'+n+'">'+(n?n+'분':'한 권')+'</button>').join('')+'</div></div></section>'+
+ return '<section class="bed"><img src="jacket-bedtime.jpg" alt=""><div><h1>'+icon('night')+'잠자리 타이머</h1><p>한 권이 끝나거나 정한 시간이 되면 멈춰요.</p></div><div class="rail" role="group" aria-label="낭독 시간">'+
+ [0,5,10,20].map(n=>'<button aria-pressed="'+(state.timer===n)+'" data-timer="'+n+'">'+(n?n+'분':'한 권')+'</button>').join('')+'</div></section>'+
  '<section><div class="row"><h2>오늘 밤 들을 이야기</h2></div><div class="grid all">'+list.map(card).join('')+'</div></section>'
 }
 function render(){
  document.documentElement.classList.toggle('night',tab==='night')
  document.title=tabs[tab]+' · 톡톡 생활동화'
  $('[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()
- nav.innerHTML=Object.entries(tabs).map(([k,t])=>'<button data-go="'+k+'" '+(tab===k?'aria-current="page"':'')+'>'+icon(k)+t+'</button>').join('')
+ selectTab()
+ resumeButton()
  const favorites=books.filter(like)
  main.classList.toggle('home',tab==='home')
  main.innerHTML=tab==='home'?home():tab==='night'?bedtime():tab==='all'?all():
  '<div class="row"><h1>'+icon('heart')+tabs.heart+'</h1></div>'+(favorites.length?'<div class="grid all">'+favorites.map(card).join('')+'</div>':empty('책 옆의 하트를 누르면 여기에 모여요.'))
  if(tab==='all')results()
+ if(tab==='home')main.querySelectorAll('.bookRow').forEach(updateArrows)
 }
 window.setNativeBooks=rows=>{
  const nativeBooks=rows.filter(b=>storyIDs.includes(b.story)).map(b=>({...b,origin:'original',native:true}))
  books=[...nativeBooks,...originals,...habits]
- if(!book){active=0;render()}
+ if(!book)render()
 }
 function go(t,g='any'){
  if(t==='all'&&!books.some(original))g='habit'
  if(g==='habit'||location.hash==='#habits')history.replaceState(null,'',location.href.split('#')[0]+(g==='habit'?'#habits':''))
- protagonist='';category='';tab=t;filter=g;active=0;query='';render();scroller.scrollTop=0;main.focus({preventScroll:true})
+ protagonist='';category='';tab=t;filter=g;query='';render();scroller.scrollTop=0;main.focus({preventScroll:true})
  if(g!=='any'&&g!=='habit')$('[data-chip="'+g+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function flip(id){
@@ -8978,6 +8903,7 @@ function openBook(b,listen,replace=false){
  // A restored history entry or an old card may point at a retired book.
  if(!b||get(b.id)!==b)return
  if(b.native){bridge.postMessage({action:'open',id:b.id,listen,bedtime:tab==='night',timer:tab==='night'?state.timer:0});return}
+ if(!book)rowOffsets=Array.from(main.querySelectorAll('.bookRow'),row=>row.scrollLeft)
  returnY=scroller.scrollTop;returnFocus=document.activeElement
  if(!replace)history.pushState({reader:true},'',location.href.split('#')[0]+'#read-'+b.id)
  book=b;panels=b.pages;index=Math.max(0,Math.min(position(b)?.page||0,panels.length-1))
@@ -9001,9 +8927,11 @@ function leave(){
  textSize.disconnect()
  sceneSize.disconnect()
  book=null;reader.hidden=true;reader.innerHTML='';shelf.hidden=false
- active=0;render();scroller.scrollTop=returnY
+ render()
+ main.querySelectorAll('.bookRow').forEach((row,i)=>{row.scrollLeft=rowOffsets[i]||0;updateArrows(row)})
+ scroller.scrollTop=returnY
  const key=returnFocus?.dataset||{}
- const target=[...shelf.querySelectorAll('button')].find(n=>['listen','read'].some(k=>key[k]&&key[k]===n.dataset[k]))
+ const target=returnFocus===$('.resume')?returnFocus:[...main.querySelectorAll('.book')].find(n=>n.dataset.read===key.read)
  ;(target||main).focus({preventScroll:true})
 }
 function back(){
@@ -9017,7 +8945,7 @@ function deepLink(){
  const reading=location.hash.startsWith('#read-')
  const b=reading&&get(location.hash.slice(6))
  if(reading&&!b)history.replaceState(null,'',location.href.split('#')[0])
- if(location.hash==='#habits'||(b&&habit(b))||(!bridge&&!books.some(original))){
+ if(location.hash==='#habits'||(b&&habit(b))){
   tab='all';filter='habit';protagonist='';category='';render()
  }
  if(b&&!b.native)openBook(b,false,true)
@@ -9440,7 +9368,7 @@ const actions={
  photos(){if(window.localPhotoStudio)window.open(window.localPhotoStudio,'_blank','noopener,noreferrer')},
  clear(){modal('기록을 지울까요?','<p>이 브라우저의 읽던 쪽과 하트를 지워요. 책은 그대로 남아요.</p><div class="actions"><button data-do="close">취소</button><button class="pill main" data-do="confirm">지우기</button></div>')},
  confirm(){state.likes=[];state.positions={};state.complete=[];delete state.last;save();dialog.close();go('home')},
- back,jump,choose,
+ back,jump,
  readerName(){
   modal('누구의 책으로 읽을까?', '<div class="list">'+readingFamily.map((r,i)=>
    '<button class="readerOption" data-reader="'+i+'" aria-pressed="'+(i===readerIndex)+'"><img alt="" src="'+r.lead+'">'+esc(r.name)+'</button>').join('')+'</div>')
@@ -9495,10 +9423,9 @@ function onShelfClick(e){
  if(!el||el.disabled)return
  const a=el.dataset
  if(a.go)go(a.go)
- else if(a.feature){
-  const i=picked().findIndex(b=>b.id===a.feature)
-  dialog.close()
-  if(i>=0)pick(i,'[data-do=choose]')
+ else if(a.shift){
+  const row=el.closest('.shelfGroup').querySelector('.bookRow')
+  row.scrollBy({left:Number(a.shift)*row.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
  else if(a.kid!==undefined){
   protagonist=a.kid
@@ -9509,8 +9436,6 @@ function onShelfClick(e){
   filter=a.chip
   document.querySelectorAll('[data-chip]').forEach(c=>c.setAttribute('aria-pressed',String(c===el)))
   results()
- }else if(a.pick!==undefined){
-  pick(active+Number(a.pick),'[data-pick="'+a.pick+'"]')
  }else if(a.like)flip(a.like)
  else if(a.timer!==undefined){
   state.timer=Number(a.timer);save()
@@ -9524,11 +9449,8 @@ main.addEventListener('input',e=>{if(e.target.matches('.find')){query=e.target.v
 main.addEventListener('change',e=>{
  if(e.target.matches('.categories')){category=e.target.value;results()}
 })
-horizontalSwipe(main,el=>el.closest('.home .hero')&&!el.closest('button,.pager'),dir=>{
- if(tab==='home')pick(active+dir)
-})
 $('[data-do=search]').innerHTML=icon('search')
-$('[data-do=adult]').innerHTML=icon('adult')+'보호자'
+$('[data-do=adult]').innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M10 2h4l.7 2.8 1.8.8 2.6-1.4 2.7 2.7-1.4 2.6.8 1.8 2.3.7v2l-2.7.7-.8 1.8 1.4 2.6-2.7 2.7-2.6-1.4-1.8.8L14 23h-4l-.7-2.7-1.8-.8-2.6 1.4-2.7-2.7 1.4-2.6-.8-1.8L.5 13v-2l2.7-.7.8-1.8-1.4-2.6 2.7-2.7 2.6 1.4 1.8-.8z M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>'
 render()
 deepLink()
 </script>
